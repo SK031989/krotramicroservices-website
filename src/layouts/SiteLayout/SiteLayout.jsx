@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import krotraMark from '../../assets/logo/krotra-mark.svg';
 
-const portalUrl = import.meta.env.VITE_PORTAL_URL || 'http://localhost:5173/login';
+const portalUrl = import.meta.env.VITE_PORTAL_URL || '/login';
 
 const links = [
   ['Home', '/'],
