@@ -283,3 +283,127 @@ html[data-theme="dark"] .site-nav .nav-link.active {
 html[data-theme="dark"] .site-nav {
   border-color: #30443a;
 }
+
+/* Bootstrap 5 alignment & theme integration */
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--ink);
+  background-color: #fbfaf7;
+}
+
+.top-bar .container-xl,
+.site-header .container-xl,
+.site-footer .container-xl {
+  max-width: 1200px;
+}
+
+.top-bar-inner {
+  width: 100%;
+}
+
+.site-header {
+  display: block;
+  height: auto;
+  padding: 0;
+  border-bottom: 1px solid #e9ebe4;
+  background: #fbfaf7;
+}
+
+.site-header .navbar {
+  min-height: 82px;
+}
+
+.site-header .navbar-nav .nav-link {
+  padding: 0.45rem 0.5rem;
+  color: #536b63;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.site-header .navbar-nav .nav-link:hover,
+.site-header .navbar-nav .nav-link.active {
+  color: #1e654f;
+}
+
+.site-header .header-cta {
+  display: inline-flex;
+  min-height: 42px;
+  padding: 0 18px;
+}
+
+.site-header .navbar-toggler {
+  border-color: #dce5dc;
+  border-radius: 9px;
+  padding: 0.35rem 0.55rem;
+}
+
+.site-header .navbar-toggler:focus {
+  box-shadow: 0 0 0 3px #94b96d40;
+}
+
+.site-footer {
+  display: block;
+  padding: 44px 0 25px;
+}
+
+@media (max-width: 991.98px) {
+  .site-header .navbar {
+    min-height: 68px;
+  }
+
+  .site-header .navbar-collapse {
+    padding-top: 10px;
+    padding-bottom: 12px;
+    border-top: 1px solid #e5eae2;
+    margin-top: 10px;
+  }
+
+  .site-header .navbar-nav .nav-link {
+    padding: 9px 12px;
+    border-radius: 8px;
+    background: #f2f5ee;
+    margin-bottom: 4px;
+  }
+
+  .site-header .navbar-nav .nav-link.active {
+    background: #e7efdf;
+  }
+}
+
+html[data-theme="dark"] .site-header {
+  border-color: #2b4036;
+  background: #172720;
+}
+
+html[data-theme="dark"] .site-header .navbar-nav .nav-link {
+  color: #b6c8bc;
+}
+
+html[data-theme="dark"] .site-header .navbar-nav .nav-link:hover,
+html[data-theme="dark"] .site-header .navbar-nav .nav-link.active {
+  color: #d9ed9b;
+}
+
+html[data-theme="dark"] .site-header .navbar-toggler {
+  border-color: #405548;
+  background: #1c2d25;
+}
+
+@media (max-width: 991.98px) {
+  html[data-theme="dark"] .site-header .navbar-collapse {
+    border-color: #30443a;
+  }
+
+  html[data-theme="dark"] .site-header .navbar-nav .nav-link {
+    background: #203329;
+    color: #c8d6cb;
+  }
+
+  html[data-theme="dark"] .site-header .navbar-nav .nav-link.active {
+    background: #2b4436;
+    color: #e7f0d8;
+  }
+}
+
