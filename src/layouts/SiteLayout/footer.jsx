@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router-dom';
-import krotraMark from '../../assets/logo/krotra-light-logo.svg';
+import krotraLightLogo from '../../assets/logo/krotra-light-logo.svg';
+import krotraDarkLogo from '../../assets/logo/krotra-dark-logo.svg';
 
 export default function Footer() {
   return (
@@ -8,7 +9,8 @@ export default function Footer() {
         <div className="row g-4">
           <div className="col-12 col-md-6 col-lg-4 footer-branding">
             <NavLink className="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none" to="/">
-              <img className="footer-mark" src={krotraMark} alt="" />
+              <img className="footer-mark theme-logo-light" src={krotraLightLogo} alt="" />
+              <img className="footer-mark theme-logo-dark" src={krotraDarkLogo} alt="" />
               <span>KROTRA</span>
             </NavLink>
             <p className="footer-blurb">A little more room to move. Get in touch to explore your next step.</p>

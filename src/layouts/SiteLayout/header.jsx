@@ -1,21 +1,66 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import krotraMark from '../../assets/logo/krotra-light-logo.svg';
-import "../../styles/header.css";
+import krotraLightLogo from '../../assets/logo/krotra-light-logo.svg';
+import krotraDarkLogo from '../../assets/logo/krotra-dark-logo.svg';
+import krotraMobileLogo from '../../assets/logo/krotra-mark.svg';
+import '../../styles/header.css';
+
 const portalUrl = import.meta.env.VITE_PORTAL_URL || '/login';
+
+const featureItems = [
+    ['Personal Loan Calculator', '/loan-products'],
+    ['Loan Eligibility', '/eligibility'],
+    ['Home Loan Calculator', '/loan-products'],
+    ['Home Loan Eligibility', '/eligibility'],
+    ['Compare Loan EMI', '/loan-products'],
+    ['Monthly Calculator', '/how-it-works'],
+];
 
 const links = [
     ['Home', '/'],
     ['About', '/about'],
-    ['Loan options', '/loan-products'],
+    // Features handled separately as a dropdown
     ['How it works', '/how-it-works'],
-    ['FAQ', '/faq'],
+    ['Loan', '/loan-products'],
     ['Contact', '/contact'],
 ];
 
 export default function Header() {
     const location = useLocation();
     const [menuOpen, setMenuOpen] = useState(false);
+    const [featuresOpen, setFeaturesOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const featuresRef = useRef(null);
+    const drawerRef = useRef(null);
+
+    // Fix header on scroll & hide top-bar
+    useEffect(() => {
+        function handleScroll() {
+            setScrolled(window.scrollY > 10);
+        }
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
+    // Lock body scroll when drawer open
+    useEffect(() => {
+        document.body.style.overflow = menuOpen ? 'hidden' : '';
+        return () => { document.body.style.overflow = ''; };
+    }, [menuOpen]);
+
+    // Close features dropdown on outside click
+    useEffect(() => {
+        function handleOutsideClick(e) {
+            if (featuresRef.current && !featuresRef.current.contains(e.target)) {
+                setFeaturesOpen(false);
+            }
+        }
+        if (featuresOpen) {
+            document.addEventListener('mousedown', handleOutsideClick);
+        }
+        return () => document.removeEventListener('mousedown', handleOutsideClick);
+    }, [featuresOpen]);
+
     const [theme, setTheme] = useState(() => {
         try {
             return window.localStorage.getItem('krotra-theme') === 'dark' ? 'dark' : 'light';
@@ -35,13 +80,19 @@ export default function Header() {
         }
     }, [theme]);
 
+    // Close drawer on route change
     useEffect(() => {
         setMenuOpen(false);
+        setFeaturesOpen(false);
     }, [location.pathname]);
 
+    const desktopLogo = theme === 'dark' ? krotraDarkLogo : krotraLightLogo;
+    const closeDrawer = () => { setMenuOpen(false); setFeaturesOpen(false); };
+
     return (
-        <header>
-            <div className="top-bar py-2 py-md-0">
+        <header className={`site-header-wrap${scrolled ? ' scrolled' : ''}`}>
+            {/* ── Top bar ─────────────────────────────── */}
+            <div className={`top-bar py-2 py-md-0${scrolled ? ' top-bar-hidden' : ''}`}>
                 <div className="container-xl top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div className="top-bar-contact d-flex flex-wrap align-items-center">
                         <a href="tel:+919888891465" className="d-inline-flex align-items-center gap-2 text-decoration-none">
@@ -74,49 +125,153 @@ export default function Header() {
                 </div>
             </div>
 
-            <div className="site-header sticky-top">
-                <nav className="navbar navbar-expand-lg py-2 py-lg-0" aria-label="Main navigation">
+            {/* ── Navbar ──────────────────────────────── */}
+            <div className="site-header-navbar">
+                <nav className="navbar py-2 py-lg-0" aria-label="Main navigation">
                     <div className="container-xl">
-                        <NavLink className="my-brand d-inline-flex align-items-center gap-2 m-0" to="/" aria-label="Krotra home">
-                            <img className="w-100 h-100 object-cover" src={krotraMark} alt="brand-name" />
-
+                        {/* Logo */}
+                        <NavLink className="my-brand d-inline-flex align-items-center gap-2 m-0 text-decoration-none" to="/" aria-label="Krotra home">
+                            <img
+                                className="brand-logo-desktop d-none d-md-block w-100 h-100 object-fit-contain"
+                                src={desktopLogo}
+                                alt="Krotra Micro Service Foundation"
+                            />
+                            <img
+                                className="brand-logo-mobile d-block d-md-none object-fit-contain"
+                                src={krotraMobileLogo}
+                                alt="Krotra"
+                            />
                         </NavLink>
 
-                        <button
-                            className="navbar-toggler"
-                            type="button"
-                            aria-controls="primary-navigation"
-                            aria-expanded={menuOpen}
-                            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-                            onClick={() => setMenuOpen((open) => !open)}
-                        >
-                            <span className="navbar-toggler-icon" />
-                        </button>
+                        {/* Desktop nav links — hidden on mobile */}
+                        <div className="d-none d-lg-flex align-items-center gap-3 mx-auto">
+                            <NavLink to="/" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>Home</NavLink>
+                            <NavLink to="/about" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>About</NavLink>
 
-                        <div className={`collapse navbar-collapse${menuOpen ? ' show' : ''}`} id="primary-navigation">
-                            <ul className="navbar-nav mx-lg-auto mb-2 mb-lg-0 gap-lg-3">
-                                {links.map(([label, to]) => (
-                                    <li className="nav-item" key={to}>
-                                        <NavLink
-                                            to={to}
-                                            onClick={() => setMenuOpen(false)}
-                                            className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-                                        >
-                                            {label}
-                                        </NavLink>
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <div className="d-grid d-lg-flex mt-2 mt-lg-0 ms-lg-3">
-                                <NavLink className="button button-primary header-cta" to="/contact" onClick={() => setMenuOpen(false)}>
-                                    Apply now <span aria-hidden="true">↗</span>
-                                </NavLink>
+                            {/* Features dropdown — desktop only */}
+                            <div className={`features-dropdown${featuresOpen ? ' open' : ''}`} ref={featuresRef}>
+                                <button
+                                    type="button"
+                                    className="nav-link features-toggle d-inline-flex align-items-center gap-1"
+                                    onClick={() => setFeaturesOpen((o) => !o)}
+                                    aria-expanded={featuresOpen}
+                                >
+                                    Features
+                                    <svg className="features-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
+                                        <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+                                    </svg>
+                                </button>
+                                <ul className={`features-menu${featuresOpen ? ' show' : ''}`}>
+                                    {featureItems.map(([label, to]) => (
+                                        <li key={label}>
+                                            <NavLink to={to} className="features-menu-link" onClick={() => setFeaturesOpen(false)}>
+                                                {label}
+                                            </NavLink>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
+
+                            {links.filter(([, to]) => to !== '/' && to !== '/about').map(([label, to]) => (
+                                <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+                                    {label}
+                                </NavLink>
+                            ))}
                         </div>
+
+                        {/* Desktop CTA */}
+                        <NavLink className="button button-primary header-cta d-none d-lg-inline-flex" to="/contact">
+                            Apply now <span aria-hidden="true">↗</span>
+                        </NavLink>
+
+                        {/* Hamburger — mobile only */}
+                        <button
+                            className="drawer-toggle d-flex d-lg-none ms-auto"
+                            type="button"
+                            aria-controls="mobile-drawer"
+                            aria-expanded={menuOpen}
+                            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+                            onClick={() => setMenuOpen((o) => !o)}
+                        >
+                            <span /><span /><span />
+                        </button>
                     </div>
                 </nav>
             </div>
+
+            {/* ── Mobile drawer overlay ────────────────── */}
+            <div
+                className={`drawer-overlay${menuOpen ? ' visible' : ''}`}
+                aria-hidden="true"
+                onClick={closeDrawer}
+            />
+
+            {/* ── Mobile drawer panel ──────────────────── */}
+            <nav
+                id="mobile-drawer"
+                className={`mobile-drawer${menuOpen ? ' open' : ''}`}
+                aria-label="Mobile navigation"
+                ref={drawerRef}
+            >
+                {/* Drawer header */}
+                <div className="drawer-head">
+                    <NavLink to="/" onClick={closeDrawer} aria-label="Krotra home">
+                        <img src={krotraMobileLogo} width="36" height="36" alt="Krotra" />
+                    </NavLink>
+                    <button className="drawer-close" type="button" onClick={closeDrawer} aria-label="Close menu">
+                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                        </svg>
+                    </button>
+                </div>
+
+                {/* Drawer links */}
+                <ul className="drawer-nav">
+                    <li><NavLink to="/" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>Home</NavLink></li>
+                    <li><NavLink to="/about" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>About</NavLink></li>
+
+                    {/* Features accordion */}
+                    <li className="drawer-accordion">
+                        <button
+                            type="button"
+                            className={`drawer-link drawer-accordion-toggle${featuresOpen ? ' open' : ''}`}
+                            onClick={() => setFeaturesOpen((o) => !o)}
+                            aria-expanded={featuresOpen}
+                        >
+                            Features
+                            <svg className="features-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
+                                <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+                            </svg>
+                        </button>
+                        <ul className={`drawer-sub${featuresOpen ? ' open' : ''}`}>
+                            {featureItems.map(([label, to]) => (
+                                <li key={label}>
+                                    <NavLink to={to} className="drawer-sub-link" onClick={closeDrawer}>{label}</NavLink>
+                                </li>
+                            ))}
+                        </ul>
+                    </li>
+
+                    {links.filter(([, to]) => to !== '/' && to !== '/about').map(([label, to]) => (
+                        <li key={to}>
+                            <NavLink to={to} onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>
+                                {label}
+                            </NavLink>
+                        </li>
+                    ))}
+                </ul>
+
+                {/* Drawer footer */}
+                <div className="drawer-footer">
+                    <NavLink className="button button-primary w-100 justify-content-center" to="/contact" onClick={closeDrawer}>
+                        Apply now <span aria-hidden="true">↗</span>
+                    </NavLink>
+                    <div className="drawer-contacts">
+                        <a href="tel:+919888891465">📞 9888891465</a>
+                        <a href="mailto:help@krotramicroservices.com">✉ help@krotramicroservices.com</a>
+                    </div>
+                </div>
+            </nav>
         </header>
     );
 }
