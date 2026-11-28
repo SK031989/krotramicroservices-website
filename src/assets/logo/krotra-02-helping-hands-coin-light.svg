@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 220" width="480" height="220" fill="none" role="img" aria-label="Krotra Micro Service Foundation - Helping Hands &amp; Gold Coin K (light mode)">
+  <!-- Helping Hands &amp; Gold Coin K | Deep Emerald &amp; Warm Gold -->
+  <g transform="translate(177, 14) scale(1.05)">
+    
+        <defs>
+          <linearGradient id="hc-gold-light" x1="36" y1="18" x2="84" y2="68" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#D97706"/>
+          </linearGradient>
+          <linearGradient id="hc-h1-light" x1="14" y1="54" x2="58" y2="106" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#047857"/><stop offset="100%" stop-color="#065F46"/>
+          </linearGradient>
+          <linearGradient id="hc-h2-light" x1="106" y1="54" x2="62" y2="106" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#10B981"/><stop offset="100%" stop-color="#059669"/>
+          </linearGradient>
+        </defs>
+        <!-- Golden Coin -->
+        <circle cx="60" cy="44" r="27" fill="url(#hc-gold-light)"/>
+        <circle cx="60" cy="44" r="22" stroke="#FFFBEB" stroke-width="1.5" stroke-opacity="0.5" fill="none"/>
+        <!-- K inside Coin -->
+        <rect x="49" y="30" width="6.5" height="28" rx="2" fill="#064E3B"/>
+        <path d="M 57 43 L 68 30 H 75 L 63 44 L 75 58 H 68 L 57 45 Z" fill="#064E3B"/>
+        <!-- Left & Right Cradling Hands -->
+        <path d="M 16 54 C 14 82, 30 102, 57 106 C 46 95, 32 82, 27 56 C 24 50, 17 49, 16 54 Z" fill="url(#hc-h1-light)"/>
+        <path d="M 104 54 C 106 82, 90 102, 63 106 C 74 95, 88 82, 93 56 C 96 50, 103 49, 104 54 Z" fill="url(#hc-h2-light)"/>
+  </g>
+  <text x="240.3" y="179" text-anchor="middle" fill="#064E3B" font-family="'Plus Jakarta Sans', 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="24" font-weight="700" letter-spacing="0.6">Krotra Micro Service Foundation</text>
+</svg>
