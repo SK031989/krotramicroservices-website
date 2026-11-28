@@ -14,6 +14,7 @@ const links = [
 ];
 
 export default function SiteLayout() {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
       return window.localStorage.getItem('krotra-theme') === 'dark' ? 'dark' : 'light';
@@ -51,15 +52,25 @@ export default function SiteLayout() {
           </div>
         </div>
       </div>
-      <header className="site-header">
+      <header className={`site-header${menuOpen ? ' menu-open' : ''}`}>
         <NavLink className="brand" to="/" aria-label="Krotra home"><img className="brand-mark" src={krotraMark} alt="" />KROTRA</NavLink>
-        <nav aria-label="Main navigation" className="site-nav">
+        <nav id="primary-navigation" aria-label="Main navigation" className="site-nav">
           {links.map(([label, to]) => (
-            <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
+            <NavLink key={to} to={to} onClick={() => setMenuOpen(false)} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
               {label}
             </NavLink>
           ))}
         </nav>
+        <button
+          className="nav-toggle"
+          type="button"
+          aria-controls="primary-navigation"
+          aria-expanded={menuOpen}
+          aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          <span /><span /><span />
+        </button>
         <NavLink className="button button-primary header-cta" to="/contact">Apply now <span aria-hidden="true">↗</span></NavLink>
       </header>
       <div id="main-content"><Outlet /></div>
