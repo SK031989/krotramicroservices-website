@@ -5,7 +5,7 @@ const notices = [
   ['Website information', 'This website provides general information about Krotra and its developing platform. It is not personal financial, legal or tax advice, and it is not an offer or recommendation to borrow.'],
   ['Illustrative calculator', 'The homepage calculator divides a chosen amount evenly across a chosen period. It excludes interest, fees and charges, so it is not a repayment quote or an offer of credit.'],
   ['Products and decisions', 'Product categories on this website are examples only. No loan products, rates, fees or terms are confirmed here. Any future credit decision would be made by the relevant lender under its own requirements.'],
-  ['Enquiries and personal information', 'The contact form prepares a draft in your device’s email application; it does not send or store the message. You must review and send it from that application. Phone and email links also open your device’s calling or email application. Do not send passwords, identity documents, bank details or other sensitive information by email.'],
+  ['Enquiries and personal information', 'If you submit the contact form, Krotra receives and stores the details you provide to respond to your enquiry. Phone and email links open your device’s calling or email application. Do not include passwords, identity documents, bank details or other sensitive information in enquiries.'],
 ];
 
 export default function LegalPage() {

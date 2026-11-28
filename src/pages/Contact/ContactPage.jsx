@@ -2,20 +2,37 @@ import { useState } from 'react';
 import ContentPage from '../../components/ContentPage.jsx';
 
 export default function ContactPage() {
-  const [prepared, setPrepared] = useState(false);
+  const [status, setStatus] = useState({ state: 'idle', message: '', reference: '' });
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
-    const name = formData.get('name').trim();
-    const email = formData.get('email').trim();
-    const phone = formData.get('phone').trim() || 'Not provided';
-    const topic = formData.get('topic');
-    const message = formData.get('message').trim();
-    const subject = encodeURIComponent(`Website enquiry: ${topic}`);
-    const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${phone}\nTopic: ${topic}\n\n${message}`);
-    setPrepared(true);
-    window.location.href = `mailto:help@krotramicroservices.com?subject=${subject}&body=${body}`;
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1').replace(/\/$/, '');
+    setStatus({ state: 'sending', message: '', reference: '' });
+
+    try {
+      const response = await fetch(`${apiBase}/contact/enquiries`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: formData.get('name').trim(),
+          email: formData.get('email').trim(),
+          phone: formData.get('phone').trim() || null,
+          topic: formData.get('topic'),
+          message: formData.get('message').trim(),
+        }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const firstError = Object.values(result.errors || {}).flat()[0];
+        throw new Error(firstError || result.message || 'We could not submit your enquiry. Please try again.');
+      }
+      form.reset();
+      setStatus({ state: 'sent', message: result.message || 'Your enquiry has been received.', reference: result.data?.reference || '' });
+    } catch (error) {
+      setStatus({ state: 'error', message: error.message || 'We could not reach the enquiry service. Please try again or email help@krotramicroservices.com.', reference: '' });
+    }
   }
 
   return (
@@ -26,19 +43,19 @@ export default function ContactPage() {
       </div>
 
       <div className="contact-form-layout">
-        <aside className="contact-form-aside"><span className="aside-mark" aria-hidden="true">✳</span><p className="eyebrow">Before you send</p><h3>A quick heads-up</h3><p>This form prepares an email on your device. It doesn’t submit an application or save your details on this website.</p><hr /><p>Online loan applications aren’t open yet. We can answer general questions and share updates as services are confirmed.</p></aside>
+        <aside className="contact-form-aside"><span className="aside-mark" aria-hidden="true">✳</span><p className="eyebrow">Before you send</p><h3>A quick heads-up</h3><p>Your enquiry is sent to Krotra for follow-up. This form does not submit a loan application.</p><hr /><p>Please don’t include passwords, identity documents, bank details or other sensitive information.</p></aside>
         <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="form-heading"><p className="eyebrow">Send an enquiry</p><h2>How can we help?</h2><p>Fill in the details below. Your email app will open so you can review and send your message.</p></div>
+          <div className="form-heading"><p className="eyebrow">Send an enquiry</p><h2>How can we help?</h2><p>Fill in the details below and we’ll get back to you.</p></div>
           <div className="form-fields">
             <label className="form-field">Name <span aria-hidden="true">*</span><input name="name" type="text" autoComplete="name" maxLength="120" required /></label>
             <label className="form-field">Email address <span aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" maxLength="254" required /></label>
             <label className="form-field">Phone number <small>Optional</small><input name="phone" type="tel" autoComplete="tel" maxLength="30" /></label>
-            <label className="form-field">What is your enquiry about? <span aria-hidden="true">*</span><select name="topic" defaultValue="General enquiry" required><option>General enquiry</option><option>Loan information</option><option>Website feedback</option><option>Other</option></select></label>
+            <label className="form-field">What is your enquiry about? <span aria-hidden="true">*</span><select name="topic" defaultValue="general" required><option value="general">General enquiry</option><option value="loan_information">Loan information</option><option value="website_feedback">Website feedback</option><option value="other">Other</option></select></label>
             <label className="form-field form-field-full">Message <span aria-hidden="true">*</span><textarea name="message" rows="5" maxLength="2000" required /></label>
           </div>
-          <p className="form-privacy">Please don’t include passwords, identity documents, bank details or other sensitive information.</p>
-          <button className="button button-primary form-submit" type="submit">Open email to send <span aria-hidden="true">↗</span></button>
-          {prepared && <p className="form-status" role="status">Your email app should open with your message ready. Please send it there to complete your enquiry.</p>}
+          <p className="form-privacy">By submitting, you agree that Krotra may use these details to respond to your enquiry. Please don’t include passwords, identity documents, bank details or other sensitive information.</p>
+          <button className="button button-primary form-submit" type="submit" disabled={status.state === 'sending'}>{status.state === 'sending' ? 'Sending…' : 'Send enquiry'} <span aria-hidden="true">→</span></button>
+          {status.message && <p className="form-status" role={status.state === 'error' ? 'alert' : 'status'}>{status.message}{status.reference && <> Reference: <strong>{status.reference}</strong></>}{status.state === 'error' && <> You can also <a href="mailto:help@krotramicroservices.com">email us</a>.</>}</p>}
         </form>
       </div>
     </ContentPage>

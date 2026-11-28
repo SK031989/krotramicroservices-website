@@ -3,7 +3,7 @@ import ContentPage from '../../components/ContentPage.jsx';
 
 const services = [
   ['Public information', 'A place to learn about Krotra’s developing platform and find current contact details.'],
-  ['Customer enquiries', 'A contact form that prepares a message in your email app, plus direct phone and email links.'],
+  ['Customer enquiries', 'A contact form that securely sends general enquiries to Krotra for follow-up, plus direct phone and email links.'],
   ['Digital customer journeys', 'Customer and staff portals are in development. Account access and application workflows are not available yet.'],
 ];
 
