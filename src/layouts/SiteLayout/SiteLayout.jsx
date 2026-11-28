@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet } from 'react-router-dom';
+import { NavLink, Outlet, useLocation } from 'react-router-dom';
 import krotraMark from '../../assets/logo/krotra-mark.svg';
 
-const portalUrl = import.meta.env.VITE_PORTAL_URL || 'http://localhost:5173/customer';
+const portalUrl = import.meta.env.VITE_PORTAL_URL || 'http://localhost:5173/login';
 
 const links = [
   ['Home', '/'],
@@ -14,6 +14,7 @@ const links = [
 ];
 
 export default function SiteLayout() {
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
     try {
@@ -32,6 +33,10 @@ export default function SiteLayout() {
       // The toggle still works for this page when storage is unavailable.
     }
   }, [theme]);
+
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location.pathname]);
 
   return (
     <div className="site-shell">
@@ -60,6 +65,9 @@ export default function SiteLayout() {
               {label}
             </NavLink>
           ))}
+          <NavLink className="button button-primary mobile-nav-cta" to="/contact" onClick={() => setMenuOpen(false)}>
+            Apply now <span aria-hidden="true">↗</span>
+          </NavLink>
         </nav>
         <button
           className="nav-toggle"
