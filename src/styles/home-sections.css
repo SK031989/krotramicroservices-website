@@ -660,6 +660,29 @@ html[data-theme="dark"] .home-loan-card-car {
   background: #302f25;
 }
 
+html[data-theme="dark"] .home-review-card {
+  border: 1px solid #385644;
+  background: #1c2d25;
+  color: #edf3ec;
+  box-shadow: 0 5px 14px rgba(0, 0, 0, 0.2);
+}
+
+html[data-theme="dark"] .home-review-quote {
+  color: #c8e58e;
+}
+
+html[data-theme="dark"] .home-review-copy {
+  color: #c5d2c8;
+}
+
+html[data-theme="dark"] .home-review-author strong {
+  color: #edf3ec;
+}
+
+html[data-theme="dark"] .home-review-author small {
+  color: #b6c5bb;
+}
+
 html[data-theme="dark"] .home-loan-card h3,
 html[data-theme="dark"] .home-why-content li strong,
 html[data-theme="dark"] .home-process-steps strong {
