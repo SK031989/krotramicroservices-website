@@ -96,7 +96,7 @@ export default function SiteLayout() {
           <div className="footer-links"><NavLink to="/">Home</NavLink><NavLink to="/about">About</NavLink><NavLink to="/contact">Contact Krotra</NavLink></div>
         </div>
         <div>
-          <p className="footer-heading">Address1</p>
+          <p className="footer-heading">Address</p>
           <address className="footer-address">Krotra Micro Service Foundation<br />Postal address to be confirmed.</address>
         </div>
         <div className="footer-legal">Information on this website is general in nature and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you and review any applicable product terms, conditions, fees and charges before making a decision. Credit is subject to assessment and approval.</div>
