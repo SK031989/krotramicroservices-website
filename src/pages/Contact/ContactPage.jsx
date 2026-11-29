@@ -8,7 +8,9 @@ export default function ContactPage() {
     event.preventDefault();
     const form = event.currentTarget;
     const formData = new FormData(form);
-    const apiBase = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000/api/v1').replace(/\/$/, '');
+    const apiBase = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
+      ? 'http://localhost:8000/api/v1'
+      : 'https://api.krotramicroservices.com/api/v1')).replace(/\/$/, '');
     setStatus({ state: 'sending', message: '', reference: '' });
 
     try {
