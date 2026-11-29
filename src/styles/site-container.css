@@ -1,0 +1,33 @@
+:root {
+  --site-container-max-width: 1200px;
+  --site-container-gutter: 32px;
+}
+
+.page,
+.content-page.page,
+.home-page .home-sections-container,
+.home-page .home-process-bar,
+.about-container {
+  width: min(calc(100% - var(--site-container-gutter) * 2), var(--site-container-max-width));
+  max-width: var(--site-container-max-width);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.content-body {
+  width: 100%;
+  max-width: var(--site-container-max-width);
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.hero.home-hero {
+  padding-right: max(var(--site-container-gutter), calc((100% - var(--site-container-max-width)) / 2));
+  padding-left: max(var(--site-container-gutter), calc((100% - var(--site-container-max-width)) / 2));
+}
+
+@media (max-width: 650px) {
+  :root {
+    --site-container-gutter: 16px;
+  }
+}
