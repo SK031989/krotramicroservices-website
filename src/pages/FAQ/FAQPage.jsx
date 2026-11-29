@@ -9,7 +9,7 @@ const questions = [
   ['Does contacting Krotra submit an application?', 'No. Calling or emailing us is only a general enquiry. It does not create an application or trigger a credit check.'],
   ['Does the contact form send my message automatically?', 'Yes. When you submit the form, your enquiry is sent to Krotra and stored so the team can respond. Do not include passwords, identity documents, bank details or other sensitive information.'],
   ['What should I include in an email?', 'Please include only your general question and the best way to reply. Do not email identity documents, passwords, bank details or other sensitive information.'],
-  ['Where can I get help?', 'Call 9888891465 or email suport@krotramicroservices.com.'],
+  ['Where can I get help?', 'Call +91-9888891465 or email suport@krotramicroservices.com.'],
 ];
 
 export default function FAQPage() {

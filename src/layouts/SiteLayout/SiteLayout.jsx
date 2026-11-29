@@ -44,7 +44,7 @@ export default function SiteLayout() {
       <div className="top-bar">
         <div className="top-bar-inner">
           <div className="top-bar-contact">
-            <a href="tel:+919888891465"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 8l-1.7 1.7a14 14 0 0 0 6.6 6.6l1.7-1.7 4.2 2.4-.7 3.1a2 2 0 0 1-2 1.5A17.7 17.7 0 0 1 2.4 6.8a2 2 0 0 1 1.5-2L7 3.8Z" /></svg><span>9888891465</span></a>
+            <a href="tel:+919888891465"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 8l-1.7 1.7a14 14 0 0 0 6.6 6.6l1.7-1.7 4.2 2.4-.7 3.1a2 2 0 0 1-2 1.5A17.7 17.7 0 0 1 2.4 6.8a2 2 0 0 1 1.5-2L7 3.8Z" /></svg><span>+91-9888891465</span></a>
             <a href="mailto:suport@krotramicroservices.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg><span>suport@krotramicroservices.com</span></a>
           </div>
           <div className="top-bar-links">
@@ -100,7 +100,7 @@ export default function SiteLayout() {
           <address className="footer-address">Krotra Micro Service Foundation<br />Postal address to be confirmed.</address>
         </div>
         <div className="footer-legal">Information on this website is general in nature and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you and review any applicable product terms, conditions, fees and charges before making a decision. Credit is subject to assessment and approval.</div>
-        <div className="footer-bottom"><span>© {new Date().getFullYear()} Krotra. All rights reserved.</span><a href="tel:+919888891465">Powered by 9888891465</a></div>
+        <div className="footer-bottom"><span>© {new Date().getFullYear()} Krotra. All rights reserved.</span><a href="tel:+919888891465">Powered by +91-9888891465</a></div>
       </footer>
     </div>
   );
