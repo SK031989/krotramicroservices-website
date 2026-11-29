@@ -1,0 +1,65 @@
+name: Build and deploy React site
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build React site
+        run: npm run build
+
+      - name: Verify Hostinger SSH host key
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+          EXPECTED: ${{ secrets.HOSTINGER_FINGERPRINT }}
+        run: |
+          set -e
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "$PORT" -t ed25519 "$HOST" > ~/.ssh/known_hosts
+          ACTUAL=$(ssh-keygen -lf ~/.ssh/known_hosts -E sha256 | awk 'NR==1 {print $2}')
+          test "$ACTUAL" = "$EXPECTED"
+
+      - name: Publish dist to public_html
+        env:
+          HOST: ${{ secrets.HOSTINGER_HOST }}
+          USER: ${{ secrets.HOSTINGER_USER }}
+          PORT: ${{ secrets.HOSTINGER_PORT }}
+          TARGET: ${{ secrets.HOSTINGER_PATH }}
+          SSH_KEY: ${{ secrets.HOSTINGER_SSH_KEY }}
+        run: |
+          set -e
+          install -m 600 /dev/null "$RUNNER_TEMP/deploy_key"
+          printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/deploy_key"
+          rsync -az --delete \
+            --exclude='api/' \
+            --exclude='.htaccess' \
+            --exclude='.well-known/' \
+            -e "ssh -i $RUNNER_TEMP/deploy_key -p $PORT -o IdentitiesOnly=yes" \
+            dist/ "$USER@$HOST:$TARGET/"
+          rm -f "$RUNNER_TEMP/deploy_key"
