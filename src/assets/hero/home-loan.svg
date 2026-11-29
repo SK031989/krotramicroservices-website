@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="400" y1="0" x2="400" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D6EAE0"/>
+      <stop offset="1" stop-color="#F4F1DF"/>
+    </linearGradient>
+    <linearGradient id="house" x1="300" y1="230" x2="500" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDF6"/>
+      <stop offset="1" stop-color="#E9EEDD"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v640H0z"/>
+  <circle cx="640" cy="128" r="68" fill="#DCE873"/>
+  <path fill="#C5DDAE" d="M0 382c111-75 219-77 323-6 133 90 264 90 477-25v289H0V382Z"/>
+  <path fill="#9DBF8C" d="M0 464c143-83 282-58 405 12 111 63 238 73 395-5v169H0V464Z"/>
+  <path fill="#D9C7A7" d="M0 568c147-52 270-48 402 13 119 55 252 54 398-6v65H0v-72Z"/>
+  <ellipse cx="405" cy="531" fill="#315C4430" rx="186" ry="25"/>
+  <path fill="#1E604E" d="m250 302 151-128 152 128v22H250v-22Z"/>
+  <path fill="#194B3D" d="m400 174 153 128h-41L400 209l-112 93h-41l153-128Z"/>
+  <path fill="url(#house)" d="M282 310h237v211H282z"/>
+  <path fill="#DCE8D5" d="M308 335h72v67h-72z"/>
+  <path fill="#99BCA5" d="M316 343h56v51h-56z"/>
+  <path fill="#F6F4E9" d="M343 343h8v51h-8zM316 364h56v8h-56z"/>
+  <path fill="#DCE8D5" d="M424 335h72v67h-72z"/>
+  <path fill="#99BCA5" d="M432 343h56v51h-56z"/>
+  <path fill="#F6F4E9" d="M459 343h8v51h-8zM432 364h56v8h-56z"/>
+  <path fill="#C67E58" d="M365 425h70v96h-70z"/>
+  <circle cx="421" cy="475" r="5" fill="#F3DC91"/>
+  <path fill="#6C956B" d="M144 488c0-57 32-103 71-103s71 46 71 103v55H144v-55Z"/>
+  <path fill="#4F7D5B" d="M157 487c0-44 26-80 58-80s58 36 58 80v56H157v-56Z"/>
+  <path fill="#6C956B" d="M570 470c0-66 37-119 82-119s82 53 82 119v74H570v-74Z"/>
+  <path fill="#4F7D5B" d="M585 470c0-52 30-94 67-94s67 42 67 94v74H585v-74Z"/>
+  <circle cx="172" cy="365" r="13" fill="#DCE873"/>
+  <circle cx="665" cy="300" r="9" fill="#D68A5B"/>
+</svg>

@@ -1,5 +1,61 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import homeLoanImage from '../../assets/hero/home-loan-scene.png';
+import carLoanImage from '../../assets/hero/car-loan-scene.png';
+import weddingLoanImage from '../../assets/hero/wedding-loan-scene.png';
+import personalLoanImage from '../../assets/hero/personal-loan-scene.png';
+import '../../styles/home-hero.css';
+
+const heroSlides = [
+  {
+    id: 'home',
+    label: 'Home Loan',
+    heading: 'Find a place to call',
+    highlight: 'home.',
+    copy: 'Explore home loan options for your plans and learn what to consider before taking the next step.',
+    action: 'Explore Home Loans',
+    secondaryAction: 'See how it works',
+    features: ['Competitive Interest Rates', 'Quick Approval', 'Trusted Support', 'Secure & Transparent'],
+    tagline: 'Your Dream Home... Our Support...',
+    image: homeLoanImage,
+  },
+  {
+    id: 'car',
+    label: 'Car Loan',
+    heading: 'Drive Your Dream',
+    highlight: 'Car',
+    copy: 'Get a Car Loan with easy process, attractive interest rates and flexible repayment options.',
+    action: 'Apply for Car Loan',
+    secondaryAction: 'Learn More',
+    features: ['Quick Approval', 'Attractive Interest Rate', 'Flexible Repayment', '100% Secure'],
+    tagline: 'Your Dream Drive Starts Here...',
+    image: carLoanImage,
+  },
+  {
+    id: 'wedding',
+    label: 'Wedding Loan',
+    heading: 'Make Your Dream Wedding',
+    highlight: 'a Reality',
+    copy: 'Get easy and affordable Wedding Loan to plan your special day without financial worries.',
+    action: 'Apply for Wedding Loan',
+    secondaryAction: 'Learn More',
+    features: ['Quick Approval', 'Attractive Interest Rate', 'Flexible Repayment', '100% Secure'],
+    tagline: 'Because Every Celebration Matters...',
+    image: weddingLoanImage,
+  },
+  {
+    id: 'personal',
+    label: 'Personal Loan',
+    heading: 'Turn Your Dreams',
+    highlight: 'Into Reality',
+    copy: 'Get quick and easy Personal Loan with flexible terms and minimal documentation.',
+    action: 'Apply for Personal Loan',
+    secondaryAction: 'Learn More',
+    features: ['Quick Approval', 'Low Interest Rate', 'Flexible Repayment', '100% Secure'],
+    tagline: 'Trusted by Thousands. Your Financial Partner.',
+    image: personalLoanImage,
+  },
+];
 
 const loanOptions = [
   { icon: '↗', title: 'Personal loans', copy: 'Flexible funding for the plans, projects and moments that matter.', href: '/loan-products' },
@@ -17,31 +73,59 @@ const steps = [
 export default function HomePage() {
   const [amount, setAmount] = useState(25000);
   const [years, setYears] = useState(4);
+  const [activeSlide, setActiveSlide] = useState(0);
   const monthlyPrincipal = useMemo(() => Math.round(amount / (years * 12)), [amount, years]);
+  const slide = heroSlides[activeSlide];
+  const featureSymbols = ['⌂', '↯', '♧', '✓'];
+  const goToSlide = (index) => {
+    setActiveSlide((index + heroSlides.length) % heroSlides.length);
+  };
 
   return (
     <main className="home-page">
-      <section className="hero page">
-        <div className="hero-content">
-          <p className="eyebrow"><span className="eyebrow-dot" /> A little more room to move</p>
-          <h1>Good things happen when <em>you can move forward.</em></h1>
-          <p className="hero-copy">Straightforward support for life’s next big thing. Explore your options with Krotra and find a path that feels right for you.</p>
+      <section className="hero home-hero" aria-roledescription="carousel" aria-label="Loan options">
+        <div className="hero-content home-hero-content" key={slide.id} aria-live="polite">
+          <p className="eyebrow"><span className="eyebrow-dot" /> {slide.label}</p>
+          <h1>{slide.heading} <em>{slide.highlight}</em></h1>
+          <p className="hero-copy">{slide.copy}</p>
+          <ul className="hero-feature-list">
+            {slide.features.map((feature, index) => (
+              <li key={feature}>
+                <span className="hero-feature-icon" aria-hidden="true">{featureSymbols[index]}</span>
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
           <div className="actions">
-            <Link className="button button-primary" to="/contact">Talk to our team <span aria-hidden="true">↗</span></Link>
-            <Link className="text-link" to="/how-it-works">See how it works <span aria-hidden="true">→</span></Link>
+            <Link className="button button-primary" to="/loan-products">{slide.action} <span aria-hidden="true">→</span></Link>
+            <Link className="button button-secondary" to="/how-it-works">{slide.secondaryAction} <span aria-hidden="true">→</span></Link>
           </div>
-          <div className="hero-reassurance"><span className="checkmark">✓</span> A real conversation, at your pace</div>
+          <p className="hero-tagline">{slide.tagline}</p>
+          <div className="hero-slider-controls" aria-label="Choose a loan slide">
+            <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide - 1)} aria-label="Previous loan slide">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <div className="hero-slider-dots" role="group" aria-label="Loan slides">
+              {heroSlides.map((item, index) => (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={index === activeSlide ? 'hero-slider-dot active' : 'hero-slider-dot'}
+                  onClick={() => goToSlide(index)}
+                  aria-label={`Show ${item.label} slide`}
+                  aria-pressed={index === activeSlide}
+                />
+              ))}
+            </div>
+            <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide + 1)} aria-label="Next loan slide">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+            <span className="hero-slide-count" aria-hidden="true">0{activeSlide + 1} / 0{heroSlides.length}</span>
+          </div>
         </div>
 
-        <div className="hero-art" aria-label="Illustration of a person planning their next move" role="img">
-          <div className="art-sun" />
-          <div className="art-stem stem-one" /><div className="art-stem stem-two" />
-          <div className="art-card art-card-top"><span className="art-card-label">A fresh start</span><span className="art-spark">✳</span></div>
-          <div className="art-window"><div className="window-sky"><span className="window-cloud" /><span className="window-cloud cloud-two" /></div><div className="window-hill" /><div className="window-floor" /></div>
-          <div className="art-plant"><i /><i /><i /><b /></div>
-          <div className="art-person"><div className="person-head" /><div className="person-body" /><div className="person-arm" /><div className="person-leg leg-one" /><div className="person-leg leg-two" /></div>
-          <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-          <div className="art-caption"><span className="caption-spark">✳</span><span>Here’s to your<br /><strong>next chapter.</strong></span></div>
+        <div className={`hero-art home-hero-art home-hero-art-${slide.id}`}>
+          <img key={slide.id} className="home-hero-image" src={slide.image} alt={slide.label} />
         </div>
       </section>
 

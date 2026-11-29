@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="400" y1="0" x2="400" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#D8E9E0"/>
+      <stop offset="1" stop-color="#F4F1DF"/>
+    </linearGradient>
+    <linearGradient id="car" x1="250" y1="300" x2="570" y2="470" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#4F9275"/>
+      <stop offset="1" stop-color="#1E604E"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h800v640H0z"/>
+  <circle cx="631" cy="125" r="66" fill="#DCE873"/>
+  <path fill="#C3D9B3" d="M0 360c133-84 247-91 369-17 127 77 251 84 431-22v319H0V360Z"/>
+  <path fill="#A2C08F" d="M0 439c123-68 234-51 355 16 132 73 272 83 445 9v181H0V439Z"/>
+  <path fill="#E9E2CC" d="M0 523c181-25 342 2 496 49 102 31 204 35 304 15v53H0v-117Z"/>
+  <path stroke="#C9B997" stroke-linecap="round" stroke-width="8" d="M61 585h102m74 0h102m75 0h102m75 0h102m75 0h37"/>
+  <ellipse cx="419" cy="474" fill="#274A3D30" rx="204" ry="22"/>
+  <path fill="url(#car)" d="M212 384c13-23 32-40 59-50l82-31 60-80c13-17 33-27 54-27h72c21 0 41 11 53 28l54 77c31 7 53 28 62 56l16 53c7 21-9 42-31 42H205c-20 0-35-20-29-39l17-55c4-13 10-24 19-34Z"/>
+  <path fill="#DCEAE2" d="m375 321 59-78c8-11 20-17 33-17h69c14 0 26 7 34 18l51 77H375Z"/>
+  <path fill="#9CC3B0" d="m397 309 44-58c6-8 15-13 25-13h26v71H397Zm109-71h9c11 0 21 5 27 14l39 57h-75v-71Z"/>
+  <path fill="#DCE873" d="M193 386h48v19h-48zm503 0h44v19h-44z"/>
+  <circle cx="284" cy="446" r="48" fill="#243E35"/>
+  <circle cx="284" cy="446" r="27" fill="#D8E2D6"/>
+  <circle cx="284" cy="446" r="12" fill="#8EA397"/>
+  <circle cx="631" cy="446" r="48" fill="#243E35"/>
+  <circle cx="631" cy="446" r="27" fill="#D8E2D6"/>
+  <circle cx="631" cy="446" r="12" fill="#8EA397"/>
+  <path fill="#F4F1DF" d="M344 511c19-20 42-28 68-24 16 3 28 12 37 26-33-10-66-10-105-2Z"/>
+  <circle cx="113" cy="299" r="10" fill="#D68A5B"/>
+  <path stroke="#6D966E" stroke-linecap="round" stroke-width="7" d="m114 426 13-38m-13 38 29-20m-29 20-24-20"/>
+</svg>
