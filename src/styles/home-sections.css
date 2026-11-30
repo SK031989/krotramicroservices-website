@@ -1,5 +1,5 @@
 .home-sections-container {
-  width: min(100% - 64px, 1200px);
+  width: min(calc(100% - var(--container-gutter) * 2), var(--container-max-width));
   margin: 0 auto;
 }
 
@@ -19,7 +19,7 @@
 .home-section-heading .eyebrow,
 .home-partners-heading .eyebrow {
   color: #438054;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.1em;
 }
 
@@ -27,7 +27,7 @@
   margin: 4px 0 0;
   color: #173d32;
   font-family: Manrope, sans-serif;
-  font-size: clamp(20px, 2.4vw, 30px);
+  font-size: clamp(var(--font-xl), 2.4vw, 30px);
   font-weight: 750;
   letter-spacing: -0.05em;
   line-height: 1.1;
@@ -49,7 +49,7 @@
   border: 1px solid #78b981;
   border-radius: 999px;
   color: #1d5e43;
-  font-size: 9px;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -108,7 +108,7 @@ height: 100%;
   min-height: 25px;
   margin: 0;
   color: #596c61;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -122,7 +122,7 @@ height: 100%;
   border-radius: 999px;
   background: #e2f2c4;
   color: #24583d;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
@@ -186,7 +186,7 @@ height: 100%;
 .home-emi-heading p {
   margin: 2px 0 0;
   color: #d2e8d8;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .home-emi-body {
@@ -205,7 +205,7 @@ height: 100%;
 
 .home-emi-fields label {
   color: #e6f0e9;
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .home-emi-fields select {
@@ -217,7 +217,7 @@ height: 100%;
   border-radius: 7px;
   background: #fff;
   color: #263d32;
-  font: 600 8px Manrope, sans-serif;
+  font: 600 12px Manrope, sans-serif;
 }
 
 .home-emi-result {
@@ -234,7 +234,7 @@ height: 100%;
 }
 
 .home-emi-result > span {
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 700;
 }
 
@@ -262,7 +262,7 @@ height: 100%;
   border-radius: 999px;
   background: #ffbf00;
   color: #1d3c2d;
-  font: 700 8px Manrope, sans-serif;
+  font: 700 12px Manrope, sans-serif;
   cursor: pointer;
 }
 
@@ -325,7 +325,7 @@ height: 100%;
 
 .home-why-content li strong {
   color: #243f32;
-  font-size: 8px;
+  font-size: 12px;
   font-weight: 750;
 }
 
@@ -441,7 +441,7 @@ height: 100%;
 
 .home-reviews-heading .eyebrow,
 .home-partners-heading .eyebrow {
-  font-size: 8px;
+  font-size: 12px;
   letter-spacing: 0.12em;
 }
 
@@ -457,7 +457,7 @@ height: 100%;
 .home-reviews-heading > p:last-child,
 .home-partners-heading > p:last-child {
   margin: 0;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -533,7 +533,7 @@ height: 100%;
   display: block;
   margin-left: 11px;
   color: #f5ad16;
-  font-size: 9px;
+  font-size: 12px;
   letter-spacing: 0.06em;
   line-height: 1;
 }
@@ -776,7 +776,7 @@ html[data-theme="dark"] .home-partner-logo {
 
   .home-loan-card p {
     min-height: 27px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-finance-section {
@@ -803,12 +803,12 @@ html[data-theme="dark"] .home-partner-logo {
   }
 
   .home-emi-fields label {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-emi-fields select {
     height: 30px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-emi-result {
@@ -857,7 +857,7 @@ html[data-theme="dark"] .home-partner-logo {
   }
 
   .home-process-steps strong {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .home-process-steps small {
@@ -890,7 +890,7 @@ html[data-theme="dark"] .home-partner-logo {
 
   .home-review-copy {
     min-height: 43px;
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .home-review-author strong {
@@ -1219,7 +1219,7 @@ html[data-theme="dark"] .home-partner-logo {
 }
 
 .home-review-author small {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .home-partners-section {
@@ -1429,11 +1429,11 @@ html[data-theme="dark"] .home-partner-logo {
   }
 
   .home-review-author strong {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .home-review-author small {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-partners-section {
@@ -1493,7 +1493,7 @@ html[data-theme="dark"] .home-partner-logo {
 .home-section-heading .eyebrow,
 .home-partners-heading .eyebrow,
 .home-reviews-heading .eyebrow {
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .home-section-heading h2 {
@@ -1503,7 +1503,7 @@ html[data-theme="dark"] .home-partner-logo {
 .home-section-link {
   min-height: 30px;
   padding: 0 12px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .home-loan-grid {
@@ -1523,7 +1523,7 @@ html[data-theme="dark"] .home-partner-logo {
 
 .home-loan-card p {
   min-height: 29px;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -1531,7 +1531,7 @@ html[data-theme="dark"] .home-partner-logo {
   min-height: 23px;
   margin-top: 7px;
   padding: 0 10px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .home-finance-section {
@@ -1567,7 +1567,7 @@ html[data-theme="dark"] .home-partner-logo {
 
 .home-emi-heading p {
   margin-top: 3px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .home-emi-body {
@@ -1581,13 +1581,13 @@ html[data-theme="dark"] .home-partner-logo {
 }
 
 .home-emi-fields label {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .home-emi-fields select {
   height: 25px;
   padding: 0 7px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .home-emi-result {
@@ -1596,7 +1596,7 @@ html[data-theme="dark"] .home-partner-logo {
 }
 
 .home-emi-result > span {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .home-emi-result strong {
@@ -1604,14 +1604,14 @@ html[data-theme="dark"] .home-partner-logo {
 }
 
 .home-emi-result small {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .home-emi-result button {
   min-height: 23px;
   margin-top: 6px;
   padding: 0 8px;
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .home-why-card {
@@ -1676,7 +1676,7 @@ html[data-theme="dark"] .home-partner-logo {
 
 .home-process-intro p {
   margin-top: 4px;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.35;
 }
 
@@ -1704,7 +1704,7 @@ html[data-theme="dark"] .home-partner-logo {
 
 .home-process-steps small {
   margin-top: 3px;
-  font-size: 8px;
+  font-size: 12px;
   line-height: 1.3;
 }
 
@@ -1748,13 +1748,13 @@ html[data-theme="dark"] .home-partner-logo {
 .home-review-copy {
   min-height: 46px;
   margin: 0 0 5px 12px;
-  font-size: 9px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
 .home-review-stars {
   margin-left: 12px;
-  font-size: 10px;
+  font-size: 12px;
 }
 
 .home-review-author {
@@ -1769,11 +1769,11 @@ html[data-theme="dark"] .home-partner-logo {
 }
 
 .home-review-author strong {
-  font-size: 9px;
+  font-size: 12px;
 }
 
 .home-review-author small {
-  font-size: 8px;
+  font-size: 12px;
 }
 
 .home-partners-section {
@@ -1874,7 +1874,7 @@ html[data-theme="dark"] .home-partner-logo {
   }
 
   .hero-feature-list li {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .hero-feature-icon {
@@ -1887,7 +1887,7 @@ html[data-theme="dark"] .home-partner-logo {
   .hero.home-hero .actions .button {
     min-height: 32px;
     padding: 0 11px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .home-page .home-process-bar {
@@ -1962,7 +1962,7 @@ html[data-theme="dark"] .home-partner-logo {
 
   .home-apply-link {
     min-height: 28px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .home-page .home-finance-grid {
@@ -2019,11 +2019,11 @@ html[data-theme="dark"] .home-partner-logo {
   }
 
   .home-process-steps strong {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .home-process-steps small {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-reviews-section {
@@ -2042,7 +2042,7 @@ html[data-theme="dark"] .home-partner-logo {
   }
 
   .home-review-copy {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .home-partners-section {
@@ -2137,7 +2137,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   .site-shell:has(.home-page) .top-bar-inner {
     width: min(calc(100% - 80px), 1200px);
     min-height: 22px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .site-shell:has(.home-page) .site-header-navbar .navbar {
@@ -2190,37 +2190,37 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 
   .site-shell:has(.home-page) .footer-blurb {
     margin: 5px 0 0;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
   }
 
   .site-shell:has(.home-page) .footer-heading {
     margin-bottom: 6px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .site-shell:has(.home-page) .footer-links {
     gap: 4px !important;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.3;
   }
 
   .site-shell:has(.home-page) .footer-address {
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.4;
   }
 
   .site-shell:has(.home-page) .footer-legal {
     margin-top: 8px !important;
     padding-top: 7px !important;
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.35;
   }
 
   .site-shell:has(.home-page) .footer-bottom {
     margin-top: 7px !important;
     padding-top: 7px !important;
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 
@@ -2256,7 +2256,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 
   .home-loan-card p {
     min-height: 26px;
-    font-size: 9px;
+    font-size: 12px;
     line-height: 1.3;
   }
 
@@ -2274,7 +2274,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 
 
   .home-why-content li small {
-    font-size: 8px;
+    font-size: 12px;
   }
 
 
@@ -2289,14 +2289,14 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-process-intro p {
-    font-size: 8px;
+    font-size: 12px;
     line-height: 1.2;
   }
 
 
 
   .home-process-steps strong {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .home-process-steps small {
@@ -2315,7 +2315,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 
   .home-reviews-heading > p:last-child,
   .home-partners-heading > p:last-child {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-reviews-row {
@@ -2329,7 +2329,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 
   .home-review-copy {
     min-height: 34px;
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .home-review-author {
@@ -2343,7 +2343,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-review-author strong {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .home-review-author small {
@@ -2388,7 +2388,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .site-shell:has(.home-page) .top-bar-contact a {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .site-shell:has(.home-page) .top-bar-contact a + a {
@@ -2463,7 +2463,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-emi-heading p {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-emi-fields {
@@ -2473,7 +2473,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 
   .home-emi-fields select {
     height: 20px;
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-emi-result {
@@ -2483,7 +2483,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   .home-emi-result button {
     min-height: 20px;
     margin-top: 4px;
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .home-why-content h2 {
@@ -2527,7 +2527,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 
   .home-reviews-heading > p:last-child,
   .home-partners-heading > p:last-child {
-    font-size: 8px;
+    font-size: 12px;
   }
 
   .home-review-card {
@@ -2542,7 +2542,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-review-stars {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-review-author {
@@ -2762,7 +2762,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
 .home-emi-disclaimer {
   margin: 10px 0 0;
   color: #74767e;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.4;
 }
 
@@ -2776,7 +2776,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-emi-range-limits {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .home-emi-summary-row {
@@ -2796,7 +2796,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-emi-disclaimer {
-    font-size: 8px;
+    font-size: 12px;
   }
 }
 
@@ -2832,7 +2832,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-emi-disclaimer {
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .home-review-grid {
@@ -2913,7 +2913,7 @@ html[data-theme="dark"] .hero.home-hero .home-hero-art::before {
   }
 
   .home-review-author small {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 

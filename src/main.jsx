@@ -2,6 +2,7 @@ import React from 'react';
 import { createRoot } from 'react-dom/client';
 import 'bootstrap/dist/css/bootstrap.min.css';
 import 'bootstrap/dist/js/bootstrap.bundle.min.js';
+import './styles/common.css';
 import './styles/index.css';
 import './styles/responsive.css';
 import PublicRoutes from './routes/PublicRoutes.jsx';

@@ -1,0 +1,100 @@
+:root {
+  /* Layout */
+  --container-max-width: 1200px;
+  --container-gutter: 32px;
+  --container-gutter-mobile: 16px;
+
+  /* Typography */
+  --font-body: "DM Sans", sans-serif;
+  --font-heading: "Manrope", sans-serif;
+  --font-xs: 12px;
+  --font-sm: 12px;
+  --font-base: 14px;
+  --font-md: 16px;
+  --font-lg: 18px;
+  --font-xl: 20px;
+  --font-2xl: 24px;
+  --font-3xl: 32px;
+  --font-hero: clamp(43px, 5.6vw, 72px);
+
+  /* Brand colors */
+  --color-ink: #193c34;
+  --color-muted: #657871;
+  --color-green: #1f604e;
+  --color-green-dark: #123e34;
+  --color-lime: #ddf078;
+  --color-cream: #f5f2e8;
+  --color-line: #e4e8df;
+  --color-white: #ffffff;
+  --color-page: #fbfaf7;
+  --color-link: #1e654f;
+  --color-nav: #536b63;
+
+  /* Shared borders and radius */
+  --border-light: #e4e8df;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+
+  /* Existing names kept for compatibility */
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --green: var(--color-green);
+  --green-dark: var(--color-green-dark);
+  --lime: var(--color-lime);
+  --cream: var(--color-cream);
+  --line: var(--color-line);
+  --site-container-max-width: var(--container-max-width);
+  --site-container-gutter: var(--container-gutter);
+  --about-width: var(--container-max-width);
+}
+
+.container-common {
+  width: min(calc(100% - var(--container-gutter) * 2), var(--container-max-width));
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.font-xs {
+  font-size: var(--font-xs);
+}
+
+.font-sm {
+  font-size: var(--font-sm);
+}
+
+.font-base {
+  font-size: var(--font-base);
+}
+
+.font-md {
+  font-size: var(--font-md);
+}
+
+.font-lg {
+  font-size: var(--font-lg);
+}
+
+.color-ink {
+  color: var(--color-ink);
+}
+
+.color-muted {
+  color: var(--color-muted);
+}
+
+.color-green {
+  color: var(--color-green);
+}
+
+@media (max-width: 650px) {
+  :root {
+    --container-gutter: var(--container-gutter-mobile);
+    --site-container-gutter: var(--container-gutter-mobile);
+  }
+
+  .container-common {
+    width: min(calc(100% - var(--container-gutter-mobile) * 2), var(--container-max-width));
+  }
+}

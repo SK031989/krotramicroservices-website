@@ -1,8 +1,3 @@
-:root {
-  --site-container-max-width: 1200px;
-  --site-container-gutter: 32px;
-}
-
 .page,
 .content-page.page,
 .home-page .home-sections-container,

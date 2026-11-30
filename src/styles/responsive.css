@@ -158,7 +158,7 @@ svg {
     min-width: 0;
     max-width: 100%;
     gap: 6px;
-    font-size: 9px;
+    font-size: 12px;
     overflow-wrap: anywhere;
   }
 
@@ -217,7 +217,7 @@ svg {
   }
 
   .top-bar-links > a {
-    font-size: 9px;
+    font-size: 12px;
   }
 
   .top-bar-contact {
@@ -225,7 +225,7 @@ svg {
   }
 
   .top-bar-contact a {
-    font-size: 8.5px;
+    font-size: 12px;
   }
 
   .site-header {
@@ -253,7 +253,7 @@ svg {
   .header-cta {
     min-height: 34px;
     padding: 0 9px;
-    font-size: 10px;
+    font-size: 12px;
   }
 
   .site-footer {
@@ -297,7 +297,7 @@ body {
 .top-bar .container-xl,
 .site-header .container-xl,
 .site-footer .container-xl {
-  max-width: 1200px;
+  max-width: var(--container-max-width);
 }
 
 .top-bar-inner {
