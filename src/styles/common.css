@@ -1,9 +1,4 @@
 :root {
-  /* Layout */
-  --container-max-width: 1200px;
-  --container-gutter: 32px;
-  --container-gutter-mobile: 16px;
-
   /* Typography */
   --font-body: "DM Sans", sans-serif;
   --font-heading: "Manrope", sans-serif;
@@ -45,15 +40,6 @@
   --lime: var(--color-lime);
   --cream: var(--color-cream);
   --line: var(--color-line);
-  --site-container-max-width: var(--container-max-width);
-  --site-container-gutter: var(--container-gutter);
-  --about-width: var(--container-max-width);
-}
-
-.container-common {
-  width: min(calc(100% - var(--container-gutter) * 2), var(--container-max-width));
-  margin-right: auto;
-  margin-left: auto;
 }
 
 .font-xs {
@@ -88,13 +74,16 @@
   color: var(--color-green);
 }
 
-@media (max-width: 650px) {
-  :root {
-    --container-gutter: var(--container-gutter-mobile);
-    --site-container-gutter: var(--container-gutter-mobile);
-  }
-
-  .container-common {
-    width: min(calc(100% - var(--container-gutter-mobile) * 2), var(--container-max-width));
+@media (max-width: 991px) {
+  .container{
+    max-width:750px !important;
   }
 }
+
+
+@media (max-width: 767px) {
+  .container{
+    max-width:100% !important;
+  }
+}
+

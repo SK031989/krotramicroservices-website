@@ -12,38 +12,45 @@ const products = [
     title: 'Business Loan',
     image: businessImage,
     alt: 'Business owner standing in his shop',
-    copy: 'Explore financing ideas that could support your business plans.',
-    details: ['Business needs and costs', 'Repayment options to compare', 'Eligibility depends on assessment'],
+    copy: 'Business finance.',
+    details: ['Explore funding', 'Repayment terms', 'Check eligibility'],
   },
   {
     title: 'Car Loan',
     image: carImage,
     alt: 'Silver car on a tree-lined road',
-    copy: 'Learn what to consider when planning to finance a vehicle.',
-    details: ['Vehicle and upfront costs', 'Compare the total cost', 'Terms vary by provider'],
+    copy: 'Vehicle finance.',
+    details: ['New or used car', 'Upfront costs', 'Review total cost'],
   },
   {
     title: 'Home Loan',
     image: homeImage,
     alt: 'Modern home with a green lawn',
-    copy: 'Understand common finance considerations for a home purchase.',
-    details: ['Plan for associated costs', 'Review repayment schedules', 'Check eligibility requirements'],
+    copy: 'Home finance.',
+    details: ['Plan extra costs', 'Repayment terms', 'Check eligibility'],
   },
   {
     title: 'Personal Loan',
     image: personalImage,
     alt: 'Man holding a phone and smiling',
-    copy: 'See what to look at when exploring finance for personal needs.',
-    details: ['Borrow only what you need', 'Compare fees and interest', 'Consider your repayments'],
+    copy: 'Personal finance.',
+    details: ['Choose amount', 'Compare fees', 'Plan repayments'],
   },
 ];
 
 const benefits = [
-  ['✓', 'Clear information', 'Understand costs and conditions before deciding.'],
-  ['↗', 'Compare carefully', 'Review the full repayment amount, not just the monthly figure.'],
-  ['▱', 'More than one option', 'Explore categories that may suit different needs.'],
-  ['◌', 'Guided support', 'Contact our team if you have questions.'],
+  ['shield', 'Trusted & Reliable', 'Dependable guidance.'],
+  ['clock', 'Quick Process', 'Simple, faster steps.'],
+  ['layers', 'Multiple Options', 'Options for your needs.'],
+  ['support', 'Customer Support', 'Help when you need it.'],
 ];
+
+const benefitIcons = {
+  shield: <><path d="M12 3 19 6v5c0 4.7-2.8 8-7 10-4.2-2-7-5.3-7-10V6l7-3Z" /><path d="m9 12 2 2 4-5" /></>,
+  clock: <><circle cx="13" cy="12" r="8" /><path d="M13 8v4l3 2M5 4 2.5 6.5M2.5 6.5H6" /></>,
+  layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
+  support: <><path d="M4 13v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="12" width="4" height="7" rx="2" /><rect x="17" y="12" width="4" height="7" rx="2" /><path d="M17 19a5 5 0 0 1-5 3h-1" /></>,
+};
 
 function calculateEmi(amount, months, annualRate) {
   const monthlyRate = annualRate / 1200;
@@ -61,14 +68,21 @@ function formatRupees(amount) {
 export default function LoanProductsPage() {
   const [amount, setAmount] = useState(1000000);
   const [years, setYears] = useState(3);
-  const annualRate = 10.5;
-  const months = years * 12;
-  const monthlyEmi = calculateEmi(amount, months, annualRate);
+  const [annualRate, setAnnualRate] = useState('10.50');
+  const [calculatedEmi, setCalculatedEmi] = useState(32502);
+  const rateValue = Number(annualRate);
+  const isRateValid = annualRate !== '' && Number.isFinite(rateValue) && rateValue >= 0 && rateValue <= 100;
+
+  function handleCalculate(event) {
+    event.preventDefault();
+    if (!isRateValid) return;
+    setCalculatedEmi(calculateEmi(amount, years * 12, rateValue));
+  }
 
   return (
     <main className="loan-products-page">
-      <section className="loan-products-hero" aria-labelledby="loan-products-title">
-        <div className="loan-products-hero-inner">
+      <section className="loan-products-hero pb-0" aria-labelledby="loan-products-title">
+        <div className="container loan-products-hero-inner">
           <div className="loan-products-hero-copy">
             <p className="loan-products-badge">Loan Products</p>
             <h1 id="loan-products-title">
@@ -77,24 +91,24 @@ export default function LoanProductsPage() {
               for Your <span>Every Need</span>
             </h1>
             <p className="loan-products-hero-description">
-              Explore common finance categories and learn what to consider
-              before choosing an option.
+              Choose from a range of loan options designed to support your
+              personal, business and lifestyle needs.
             </p>
             <ul className="loan-products-highlights" aria-label="What to expect">
-              <li><span aria-hidden="true">↯</span> Clear information</li>
-              <li><span aria-hidden="true">✓</span> Compare with care</li>
-              <li><span aria-hidden="true">◌</span> Guided support</li>
+              <li><span aria-hidden="true">ϟ</span> Simple Process</li>
+              <li><span aria-hidden="true">♢</span> Clear &amp; Transparent</li>
+              <li><span aria-hidden="true">◌</span> Guided Support</li>
             </ul>
           </div>
           <div className="loan-products-hero-art">
-            <div className="loan-products-hero-orbit" aria-hidden="true" />
+            
             <img src={supportImage} alt="Krotra customer support representative" />
           </div>
         </div>
       </section>
 
       <section className="loan-products-options" id="loan-options" aria-labelledby="loan-options-title">
-        <div className="loan-products-container">
+        <div className="container loan-products-container">
           <div className="loan-products-heading">
             <p className="loan-products-eyebrow"><span /> Our loan products <span /></p>
             <h2 id="loan-options-title">Explore Our Loan Options</h2>
@@ -113,37 +127,29 @@ export default function LoanProductsPage() {
                     ))}
                   </ul>
                   <Link className="loan-product-link" to="/contact">
-                    Ask about this category <span aria-hidden="true">→</span>
+                    Explore options <span aria-hidden="true">→</span>
                   </Link>
                 </div>
               </article>
             ))}
           </div>
 
-          <aside className="loan-products-notice" aria-label="Important loan product information">
-            <span className="loan-products-notice-icon" aria-hidden="true">i</span>
-            <p>
-              These categories are for general information only. No loan offers,
-              lenders, rates, fees, limits or repayment terms have been confirmed
-              for applications through this website.
-            </p>
-          </aside>
         </div>
       </section>
 
       <section className="loan-products-calculator" aria-labelledby="loan-calculator-title">
-        <div className="loan-products-container loan-calculator-layout">
+        <div className="container loan-products-container loan-calculator-layout">
           <div className="loan-calculator-intro">
             <span className="loan-calculator-icon" aria-hidden="true">▦</span>
             <h2 id="loan-calculator-title">EMI Calculator</h2>
-            <p>Adjust the example amount and term to see an indicative estimate.</p>
+            <p>Estimate your monthly EMI.</p>
             <span className="loan-calculator-accent" aria-hidden="true" />
           </div>
 
-          <div className="loan-calculator-controls">
+          <form className="loan-calculator-controls" id="loan-emi-calculator" onSubmit={handleCalculate}>
             <div className="loan-calculator-amount">
               <div className="loan-calculator-label">
-                <label htmlFor="loan-products-amount">Example loan amount</label>
+                <label htmlFor="loan-products-amount">Loan Amount</label>
                 <output htmlFor="loan-products-amount" aria-live="polite">{formatRupees(amount)}</output>
               </div>
               <input
@@ -156,43 +162,60 @@ export default function LoanProductsPage() {
                 onChange={(event) => setAmount(Number(event.target.value))}
                 aria-valuetext={formatRupees(amount)}
               />
-              <div className="loan-calculator-range"><span>₹1 lakh</span><span>₹50 lakh</span></div>
             </div>
 
-            <div className="loan-calculator-terms">
-              <span className="loan-calculator-term-label">Term</span>
-              <div role="group" aria-label="Example loan term">
-                {[1, 2, 3, 4, 5].map((term) => (
-                  <button
-                    className={years === term ? 'selected' : ''}
-                    type="button"
-                    key={term}
-                    aria-pressed={years === term}
-                    onClick={() => setYears(term)}
-                  >
-                    {term} {term === 1 ? 'Yr' : 'Yrs'}
-                  </button>
-                ))}
+            <div className="loan-calculator-options">
+              <div className="loan-calculator-terms">
+                <span className="loan-calculator-term-label">Tenure</span>
+                <div role="group" aria-label="Loan tenure">
+                  {[1, 2, 3, 4, 5].map((term) => (
+                    <button
+                      className={years === term ? 'selected' : ''}
+                      type="button"
+                      key={term}
+                      aria-pressed={years === term}
+                      onClick={() => setYears(term)}
+                    >
+                      {term} Yr
+                    </button>
+                  ))}
+                </div>
               </div>
-              <p>Example annual rate: {annualRate}%</p>
+              <label className="loan-rate-field" htmlFor="loan-products-rate">
+                <span>Interest Rate (p.a.)</span>
+                <span className="loan-rate-input-wrap">
+                  <input
+                    id="loan-products-rate"
+                    type="number"
+                    min="0"
+                    max="100"
+                    step="0.01"
+                    value={annualRate}
+                    onChange={(event) => setAnnualRate(event.target.value)}
+                    aria-invalid={!isRateValid}
+                  />
+                  <span aria-hidden="true">%</span>
+                </span>
+              </label>
             </div>
-          </div>
+          </form>
 
           <div className="loan-calculator-result" aria-live="polite">
-            <p>Indicative EMI</p>
-            <strong>{formatRupees(monthlyEmi)}<span> / month</span></strong>
-            <small>Illustrative estimate only</small>
+            <p>Estimated EMI</p>
+            <strong>{formatRupees(calculatedEmi)}<span> / month</span></strong>
+            <button type="submit" form="loan-emi-calculator" disabled={!isRateValid}>
+              Calculate EMI <span aria-hidden="true">›</span>
+            </button>
           </div>
 
           <p className="loan-calculator-disclaimer">
-            This example uses a fixed 10.5% annual rate for illustration. It is not a
-            quote or loan offer; actual eligibility, rates, fees and repayments may differ.
+            Estimate only; the illustrative rate is not an offer. No lenders or products are confirmed.
           </p>
         </div>
       </section>
 
       <section className="loan-products-benefits" aria-labelledby="loan-benefits-title">
-        <div className="loan-products-container">
+        <div className="container loan-products-container">
           <div className="loan-products-heading loan-products-heading-compact">
             <p className="loan-products-eyebrow"><span /> Why choose Krotra <span /></p>
             <h2 id="loan-benefits-title" className="visually-hidden">Why choose Krotra</h2>
@@ -200,7 +223,9 @@ export default function LoanProductsPage() {
           <ul className="loan-benefits-grid">
             {benefits.map(([icon, title, copy]) => (
               <li key={title}>
-                <span className="loan-benefit-icon" aria-hidden="true">{icon}</span>
+                <span className="loan-benefit-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" focusable="false">{benefitIcons[icon]}</svg>
+                </span>
                 <span><strong>{title}</strong><small>{copy}</small></span>
               </li>
             ))}

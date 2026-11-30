@@ -144,53 +144,55 @@ export default function HomePage() {
   return (
     <main className="home-page">
       <section className="hero home-hero" aria-roledescription="carousel" aria-label="Loan options">
-        <div className="hero-content home-hero-content" key={slide.id} aria-live="polite">
-          <p className="eyebrow"><span className="eyebrow-dot" /> {slide.label}</p>
-          <h1>{slide.heading} <em>{slide.highlight}</em></h1>
-          <p className="hero-copy">{slide.copy}</p>
-          <ul className="hero-feature-list">
-            {slide.features.map((feature, index) => (
-              <li key={feature}>
-                <span className="hero-feature-icon" aria-hidden="true">{featureSymbols[index]}</span>
-                <span>{feature}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="actions">
-            <Link className="button button-primary" to="/loan-products">{slide.action} <span aria-hidden="true">→</span></Link>
-            <Link className="button button-secondary" to="/how-it-works">{slide.secondaryAction} <span aria-hidden="true">→</span></Link>
-          </div>
-          <p className="hero-tagline">{slide.tagline}</p>
-          <div className="hero-slider-controls" aria-label="Choose a loan slide">
-            <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide - 1)} aria-label="Previous loan slide">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-            </button>
-            <div className="hero-slider-dots" role="group" aria-label="Loan slides">
-              {heroSlides.map((item, index) => (
-                <button
-                  type="button"
-                  key={item.id}
-                  className={index === activeSlide ? 'hero-slider-dot active' : 'hero-slider-dot'}
-                  onClick={() => goToSlide(index)}
-                  aria-label={`Show ${item.label} slide`}
-                  aria-pressed={index === activeSlide}
-                />
+        <div className="home-hero-inner container">
+          <div className="hero-content home-hero-content" key={slide.id} aria-live="polite">
+            <p className="eyebrow"><span className="eyebrow-dot" /> {slide.label}</p>
+            <h1>{slide.heading} <em>{slide.highlight}</em></h1>
+            <p className="hero-copy">{slide.copy}</p>
+            <ul className="hero-feature-list">
+              {slide.features.map((feature, index) => (
+                <li key={feature}>
+                  <span className="hero-feature-icon" aria-hidden="true">{featureSymbols[index]}</span>
+                  <span>{feature}</span>
+                </li>
               ))}
+            </ul>
+            <div className="actions">
+              <Link className="button button-primary" to="/loan-products">{slide.action} <span aria-hidden="true">→</span></Link>
+              <Link className="button button-secondary" to="/how-it-works">{slide.secondaryAction} <span aria-hidden="true">→</span></Link>
             </div>
-            <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide + 1)} aria-label="Next loan slide">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-            </button>
-            <span className="hero-slide-count" aria-hidden="true">0{activeSlide + 1} / 0{heroSlides.length}</span>
+            <p className="hero-tagline">{slide.tagline}</p>
+            <div className="hero-slider-controls" aria-label="Choose a loan slide">
+              <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide - 1)} aria-label="Previous loan slide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <div className="hero-slider-dots" role="group" aria-label="Loan slides">
+                {heroSlides.map((item, index) => (
+                  <button
+                    type="button"
+                    key={item.id}
+                    className={index === activeSlide ? 'hero-slider-dot active' : 'hero-slider-dot'}
+                    onClick={() => goToSlide(index)}
+                    aria-label={`Show ${item.label} slide`}
+                    aria-pressed={index === activeSlide}
+                  />
+                ))}
+              </div>
+              <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide + 1)} aria-label="Next loan slide">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+              <span className="hero-slide-count" aria-hidden="true">0{activeSlide + 1} / 0{heroSlides.length}</span>
+            </div>
           </div>
-        </div>
 
-        <div className={`hero-art home-hero-art home-hero-art-${slide.id}`}>
-          <img key={slide.id} className="home-hero-image" src={slide.image} alt={slide.label} />
+          <div className={`hero-art home-hero-art home-hero-art-${slide.id}`}>
+            <img key={slide.id} className="home-hero-image" src={slide.image} alt={slide.label} />
+          </div>
         </div>
       </section>
 
       <section className="home-solutions-section" aria-labelledby="home-solutions-title">
-        <div className="page home-sections-container">
+        <div className="container home-sections-container">
           <div className="home-section-heading">
             <div>
               <p className="eyebrow">Our Loan Solutions</p>
@@ -217,7 +219,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-finance-section" aria-label="EMI calculator and Krotra benefits">
-        <div className="page home-sections-container home-finance-grid">
+        <div className="container home-sections-container home-finance-grid">
           <div className="home-emi-card">
             <div className="home-emi-heading">
               <span className="home-emi-icon" aria-hidden="true">▦</span>
@@ -295,7 +297,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-process-section" aria-labelledby="home-process-title">
-        <div className="page home-process-bar">
+        <div className="container home-process-bar">
           <div className="home-process-intro">
             <h2 id="home-process-title">A Simple<br />Loan Process</h2>
             <p>Get your loan in a few easy steps.</p>
@@ -312,7 +314,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-reviews-section" aria-labelledby="home-reviews-title">
-        <div className="page home-sections-container">
+        <div className="container home-sections-container">
           <div className="home-reviews-heading">
             <p className="eyebrow">Customer Reviews</p>
             <h2 id="home-reviews-title">What Our Customers Say</h2>
@@ -342,7 +344,7 @@ export default function HomePage() {
       </section>
 
       <section className="home-partners-section" aria-labelledby="home-partners-title">
-        <div className="page home-sections-container">
+        <div className="container home-sections-container">
           <div className="home-partners-heading">
             <p className="eyebrow">Our Partners</p>
             <h2 id="home-partners-title">Trusted Financial Partners</h2>

@@ -294,12 +294,6 @@ body {
   background-color: #fbfaf7;
 }
 
-.top-bar .container-xl,
-.site-header .container-xl,
-.site-footer .container-xl {
-  max-width: var(--container-max-width);
-}
-
 .top-bar-inner {
   width: 100%;
 }

@@ -73,7 +73,7 @@ export default function AboutPage() {
     <main className="about-page">
       <section className="about-hero" aria-labelledby="about-title">
         <img className="about-hero-image" src={facilityImage} alt="Krotra Micro Service Foundation office building" />
-        <div className="about-container about-hero-content">
+        <div className="container about-container about-hero-content">
           <nav className="about-breadcrumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link><span aria-hidden="true">/</span><span>About Us</span>
           </nav>
@@ -86,7 +86,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <div className="about-container about-content">
+      <div className="container about-container about-content">
         <section className="about-story" aria-labelledby="about-story-title">
           <div className="about-story-visual">
             <img src={teamImage} alt="Krotra team members discussing financial solutions together" />

@@ -13,11 +13,6 @@
   font-family: var(--font-body);
 }
 
-.loan-products-container {
-  width: min(calc(100% - var(--container-gutter) * 2), var(--container-max-width));
-  margin-inline: auto;
-}
-
 .loan-products-hero {
   position: relative;
   overflow: hidden;
@@ -53,15 +48,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(280px, 0.75fr);
   align-items: center;
-  width: min(calc(100% - var(--container-gutter) * 2), var(--container-max-width));
-  min-height: 286px;
-  margin-inline: auto;
+  min-height: 210px;
 }
 
 .loan-products-hero-copy {
   position: relative;
   z-index: 2;
-  padding: 32px 0;
+  
 }
 
 .loan-products-badge {
@@ -79,7 +72,7 @@
   margin: 0;
   color: #fff;
   font-family: var(--font-heading);
-  font-size: clamp(36px, 4.2vw, 56px);
+  font-size: clamp(30px, 4.2vw, 56px);
   font-weight: 800;
   letter-spacing: -0.055em;
   line-height: 1.08;
@@ -90,18 +83,18 @@
 }
 
 .loan-products-hero-description {
-  max-width: 500px;
-  margin: 12px 0 0;
+  max-width: 430px;
+  margin: 9px 0 0;
   color: #e0ece5;
-  font-size: var(--font-base);
-  line-height: 1.55;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .loan-products-highlights {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px 26px;
-  margin: 19px 0 0;
+  gap: 10px 22px;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
@@ -111,7 +104,7 @@
   align-items: center;
   gap: 7px;
   color: #f2f5e8;
-  font-size: var(--font-xs);
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -123,26 +116,15 @@
 .loan-products-hero-art {
   position: relative;
   align-self: stretch;
-  min-height: 286px;
+  min-height: 210px;
 }
 
-.loan-products-hero-orbit {
-  position: absolute;
-  right: 4%;
-  bottom: -42%;
-  width: min(91%, 355px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--products-gold);
-}
+
 
 .loan-products-hero-art img {
-  position: absolute;
-  z-index: 1;
-  right: 2%;
-  bottom: 0;
+  
   display: block;
-  width: min(96%, 355px);
+  width: 100%;
   height: 100%;
   max-height: 100%;
   object-fit: contain;
@@ -150,12 +132,12 @@
 }
 
 .loan-products-options {
-  padding: 21px 0 19px;
+  padding: 16px 0 17px;
   background: var(--products-surface);
 }
 
 .loan-products-heading {
-  margin-bottom: 19px;
+  margin-bottom: 15px;
   text-align: center;
 }
 
@@ -183,7 +165,7 @@
   margin: 0;
   color: var(--products-ink);
   font-family: var(--font-heading);
-  font-size: clamp(25px, 3vw, 34px);
+  font-size: clamp(25px, 3vw, 31px);
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 1.2;
@@ -213,39 +195,39 @@
 .loan-product-image {
   display: block;
   width: 100%;
-  height: 116px;
+  height: clamp(80px, 11vw, 126px);
   object-fit: cover;
 }
 
 .loan-product-content {
   display: flex;
-  min-height: 162px;
+  min-height: 154px;
   flex-direction: column;
   align-items: flex-start;
-  padding: 10px 12px 11px;
+  padding: 8px 10px 10px;
 }
 
 .loan-product-content h3 {
   margin: 0 0 3px;
   color: var(--products-ink);
   font-family: var(--font-heading);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.035em;
 }
 
 .loan-product-content > p {
-  min-height: 34px;
+  min-height: 30px;
   margin: 0;
   color: var(--products-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
 .loan-product-content ul {
   display: grid;
-  gap: 5px;
-  margin: 9px 0 10px;
+  gap: 4px;
+  margin: 7px 0 9px;
   padding: 0;
   list-style: none;
 }
@@ -253,28 +235,29 @@
 .loan-product-content li {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
   color: var(--products-ink);
   font-size: 12px;
-  line-height: 1.35;
+  line-height: 1.2;
 }
 
 .loan-product-content li span {
   display: inline-grid;
-  width: 13px;
-  height: 13px;
-  flex: 0 0 13px;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
   place-items: center;
   border-radius: 50%;
   background: #e3f0d7;
   color: #2c703e;
   font-size: 12px;
+  line-height: 1;
   font-weight: 800;
 }
 
 .loan-product-link {
   display: flex;
-  min-height: 32px;
+  min-height: 30px;
   align-items: center;
   justify-content: center;
   gap: 7px;
@@ -328,15 +311,18 @@
 }
 
 .loan-products-calculator {
-  padding: 16px 0 13px;
-  background: var(--products-soft);
+  padding: 0 0 12px;
+  background: var(--products-surface);
 }
 
 .loan-calculator-layout {
   display: grid;
-  grid-template-columns: minmax(150px, 0.82fr) minmax(300px, 1.65fr) minmax(200px, 0.9fr);
+  grid-template-columns: minmax(130px, 0.8fr) minmax(0, 1.65fr) minmax(160px, 0.9fr);
   align-items: center;
-  gap: 18px;
+  gap: 14px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--products-soft);
 }
 
 .loan-calculator-intro {
@@ -359,7 +345,7 @@
   margin: 0;
   color: var(--products-ink);
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.045em;
 }
@@ -368,7 +354,7 @@
   max-width: 220px;
   margin: 3px 0 8px;
   color: var(--products-muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.45;
 }
 
@@ -383,10 +369,11 @@
 .loan-calculator-controls {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 11px;
-  padding: 13px 15px;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 12px;
   border: 1px solid var(--products-border);
-  border-radius: 13px;
+  border-radius: 12px;
   background: var(--products-surface);
 }
 
@@ -409,7 +396,7 @@
   display: block;
   width: 100%;
   height: 5px;
-  margin: 11px 0 5px;
+  margin: 8px 0 2px;
   accent-color: var(--products-green);
   cursor: pointer;
 }
@@ -421,11 +408,20 @@
   font-size: 12px;
 }
 
+.loan-calculator-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding-top: 7px;
+  border-top: 1px solid var(--products-border);
+}
+
 .loan-calculator-terms {
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 7px;
+  flex-wrap: nowrap;
+  gap: 5px;
 }
 
 .loan-calculator-term-label {
@@ -438,18 +434,18 @@
 .loan-calculator-terms [role="group"] {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: 4px;
 }
 
 .loan-calculator-terms button {
-  min-width: 38px;
-  min-height: 27px;
-  padding: 3px 6px;
+  min-width: 34px;
+  min-height: 25px;
+  padding: 2px 5px;
   border: 1px solid var(--products-border);
   border-radius: 7px;
   background: var(--products-surface);
   color: var(--products-muted);
-  font: 600 12px var(--font-body);
+  font: 700 12px var(--font-body);
   cursor: pointer;
 }
 
@@ -459,27 +455,61 @@
   color: #fff;
 }
 
-.loan-calculator-terms p {
-  margin: 0 0 0 auto;
-  color: var(--products-muted);
+.loan-rate-field {
+  display: grid;
+  gap: 3px;
+  color: var(--products-ink);
   font-size: 12px;
+  font-weight: 700;
+}
+
+.loan-rate-input-wrap {
+  display: inline-flex;
+  min-height: 25px;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid var(--products-border);
+  border-radius: 6px;
+  background: var(--products-surface);
+  color: var(--products-ink);
+}
+
+.loan-rate-input-wrap input {
+  width: 54px;
+  min-width: 0;
+  padding: 2px 5px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: 700 12px var(--font-body);
+}
+
+.loan-rate-input-wrap input::-webkit-inner-spin-button,
+.loan-rate-input-wrap input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.loan-rate-input-wrap > span {
+  padding: 0 5px 0 1px;
 }
 
 .loan-calculator-result {
   display: flex;
-  min-height: 91px;
+  min-height: 96px;
   flex-direction: column;
   justify-content: center;
-  padding: 12px 14px;
+  padding: 11px 13px;
   border-radius: 12px;
   background: var(--products-green-dark);
   color: #fff;
 }
 
 .loan-calculator-result p {
-  margin: 0 0 3px;
+  margin: 0 0 2px;
   color: #f5f4e9;
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .loan-calculator-result strong {
@@ -499,27 +529,46 @@
   letter-spacing: 0;
 }
 
-.loan-calculator-result small {
-  margin-top: 3px;
-  color: #d3e2d9;
-  font-size: 12px;
+.loan-calculator-result button {
+  display: flex;
+  min-height: 26px;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-top: 6px;
+  padding: 2px 12px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--products-gold);
+  color: #173c2d;
+  font: 700 12px var(--font-body);
+  cursor: pointer;
+}
+
+.loan-calculator-result button:hover:not(:disabled) {
+  background: #ffd45b;
+}
+
+.loan-calculator-result button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .loan-calculator-disclaimer {
   grid-column: 1 / -1;
-  margin: -8px 0 0;
+  margin: -5px 0 0;
   color: var(--products-muted);
   font-size: 12px;
-  line-height: 1.5;
+  line-height: 1.4;
 }
 
 .loan-products-benefits {
-  padding: 13px 0 19px;
-  background: #e8f0de;
+  padding: 8px 0 12px;
+  background: var(--products-surface);
 }
 
 .loan-products-heading-compact {
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .loan-benefits-grid {
@@ -534,8 +583,8 @@
   display: flex;
   min-width: 0;
   align-items: center;
-  gap: 10px;
-  padding: 4px 14px;
+  gap: 9px;
+  padding: 3px 12px;
 }
 
 .loan-benefits-grid li + li {
@@ -544,13 +593,21 @@
 
 .loan-benefit-icon {
   display: grid;
-  width: 35px;
-  height: 35px;
-  flex: 0 0 35px;
+  width: 33px;
+  height: 33px;
+  flex: 0 0 33px;
   place-items: center;
   color: #4da532;
-  font-size: 28px;
-  font-weight: 700;
+}
+
+.loan-benefit-icon svg {
+  width: 31px;
+  height: 31px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .loan-benefits-grid strong,
@@ -568,7 +625,7 @@
   margin-top: 2px;
   color: var(--products-muted);
   font-size: 12px;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 .loan-products-page a:focus-visible,
@@ -584,32 +641,34 @@
   }
 
   .loan-products-hero h1 {
-    font-size: clamp(34px, 5vw, 46px);
+    font-size: clamp(30px, 4.2vw, 40px);
   }
 
   .loan-products-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .loan-product-image {
-    height: clamp(120px, 19vw, 170px);
+    height: clamp(80px, 11vw, 110px);
   }
 
   .loan-product-content {
-    min-height: 172px;
-    padding: 12px 14px;
+    min-height: 154px;
+    padding: 8px 9px 10px;
   }
 
   .loan-product-content > p {
-    min-height: 0;
+    min-height: 30px;
   }
 
   .loan-calculator-layout {
-    grid-template-columns: minmax(140px, 0.75fr) minmax(0, 1.5fr);
+    grid-template-columns: minmax(125px, 0.8fr) minmax(220px, 1.8fr) minmax(145px, 1fr);
+    gap: 10px;
+    padding: 10px;
   }
 
   .loan-calculator-result {
-    grid-column: 2;
+    grid-column: auto;
   }
 
   .loan-calculator-disclaimer {
@@ -618,16 +677,15 @@
   }
 
   .loan-benefits-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    row-gap: 13px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .loan-benefits-grid li:nth-child(3) {
-    border-left: 0;
+    border-left: 1px solid var(--products-border);
   }
 }
 
-@media  (max-width:767px) {
+@media (max-width: 650px) {
   .loan-products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -635,11 +693,11 @@
 
 @media (max-width: 599px) {
   .loan-products-hero-inner {
-    grid-template-columns: minmax(0, 1fr) 120px;
-    min-height: 280px;
+    grid-template-columns: minmax(0, 1fr);
+    
   }
   .loan-products-grid {
-    grid-template-columns: repeat(1, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
   .loan-products-hero-copy {
     padding: 24px 0;
@@ -674,23 +732,11 @@
     font-size: 15px;
   }
 
-  .loan-products-hero-art {
-    min-height: 0;
-    align-self: end;
-    height: 205px;
-  }
 
-  .loan-products-hero-orbit {
-    right: -62%;
-    bottom: -8%;
-    width: 190px;
-  }
 
-  .loan-products-hero-art img {
-    right: -60%;
-    width: 190px;
-    max-width: none;
-  }
+
+
+
 
   .loan-products-options {
     padding: 20px 0 15px;
@@ -790,6 +836,7 @@
 
   .loan-benefits-grid {
     gap: 13px 4px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .loan-benefits-grid li {
@@ -814,19 +861,8 @@
 }
 
 @media (max-width: 380px) {
-  .loan-products-container,
-  .loan-products-hero-inner {
-    width: calc(100% - 24px);
-  }
 
-  .loan-products-hero-inner {
-    grid-template-columns: minmax(0, 1fr) 120px;
-  }
 
-  .loan-products-hero-art img {
-    right: -45%;
-    width: 170px;
-  }
 
   .loan-products-highlights {
     gap: 5px 9px;
@@ -847,6 +883,361 @@
     width: 100%;
     margin-left: 0;
   }
+}
+
+.site-shell-loan-products > .site-footer {
+  display: block;
+  margin-top: 0 !important;
+  padding: 22px 0 14px;
+  border: 0;
+  background: #064531;
+  color: #e2ece5;
+  font-size: 12px;
+}
+
+.site-shell-loan-products .footer-logo {
+  width: 190px;
+  height: 48px;
+}
+
+.site-shell-loan-products .footer-logo.theme-logo-light {
+  display: none;
+}
+
+.site-shell-loan-products .footer-logo.theme-logo-dark {
+  display: block;
+}
+
+.site-shell-loan-products .footer-blurb {
+  max-width: 250px;
+  margin: 4px 0 0;
+  color: #d3e2d9;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.site-shell-loan-products .footer-heading {
+  margin: 0 0 6px;
+  color: #f3d16b;
+  font-size: 12px;
+}
+
+.site-shell-loan-products .footer-links {
+  gap: 4px !important;
+}
+
+.site-shell-loan-products .footer-links a,
+.site-shell-loan-products .footer-address,
+.site-shell-loan-products .footer-bottom a {
+  color: #e2ece5;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.site-shell-loan-products .footer-links a:hover,
+.site-shell-loan-products .footer-bottom a:hover {
+  color: #f3d16b;
+}
+
+.site-shell-loan-products .footer-legal {
+  margin-top: 7px !important;
+  padding-top: 6px;
+  border-color: #ffffff35;
+  color: #c5d6cb;
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+.site-shell-loan-products .footer-bottom {
+  margin-top: 4px !important;
+  padding-top: 6px;
+  border-color: #ffffff35;
+  color: #c5d6cb;
+  font-size: 12px;
+}
+
+@media (min-width: 650px) and (max-width: 991.98px) {
+  .site-shell-loan-products .top-bar {
+    height: 28px;
+    max-height: 28px;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
+  .site-shell-loan-products .top-bar .top-bar-inner {
+    height: 28px;
+    min-height: 28px;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .site-shell-loan-products .top-bar .top-bar-contact {
+    width: auto;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+
+  .site-shell-loan-products .top-bar .top-bar-links {
+    width: auto;
+    justify-content: flex-end;
+    gap: 12px;
+    flex-wrap: nowrap;
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .site-shell-loan-products .site-header-navbar .container {
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+
+
+  .site-shell-loan-products .my-brand {
+    width: 135px;
+    height: 38px;
+  }
+
+  .site-shell-loan-products .loan-products-hero-inner {
+    min-height: 210px;
+  }
+
+  .site-shell-loan-products .loan-products-hero-copy {
+    padding-top: 14px;
+    padding-bottom: 12px;
+  }
+
+  .site-shell-loan-products .loan-products-highlights {
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .site-shell-loan-products .loan-products-highlights li {
+    gap: 2px;
+  }
+
+  .site-shell-loan-products .loan-products-highlights li span {
+    font-size: 12px;
+  }
+
+  .site-shell-loan-products .loan-products-options {
+    padding-bottom: 12px;
+  }
+
+  .site-shell-loan-products .loan-products-heading h2 {
+    font-size: 23px;
+  }
+
+  .site-shell-loan-products .navbar .d-none.d-lg-flex {
+    display: flex !important;
+    gap: 8px !important;
+    margin-right: auto !important;
+    margin-left: auto !important;
+  }
+
+  .site-shell-loan-products .navbar .d-none.d-lg-flex > .nav-link,
+  .site-shell-loan-products .features-toggle {
+    padding: 0;
+    color: var(--products-ink);
+    font-size: 12px;
+  }
+
+  .site-shell-loan-products .header-controls {
+    gap: 6px !important;
+    margin-left: 0 !important;
+  }
+
+  .site-shell-loan-products .header-actions {
+    gap: 6px !important;
+  }
+
+  .site-shell-loan-products .drawer-toggle.d-lg-none {
+    display: none !important;
+  }
+
+  .site-shell-loan-products .loan-product-content {
+    min-height: 154px;
+    padding: 8px 8px 9px;
+  }
+
+  .site-shell-loan-products .loan-product-content ul {
+    gap: 3px;
+    margin: 5px 0 6px;
+  }
+
+  .site-shell-loan-products .loan-product-content li {
+    line-height: 1.1;
+  }
+
+  .site-shell-loan-products .loan-product-content h3 {
+    font-size: 15px;
+  }
+
+  .site-shell-loan-products .loan-product-link {
+    min-height: 28px;
+    padding-right: 5px;
+    padding-left: 5px;
+  }
+
+  .site-shell-loan-products .loan-calculator-intro p {
+    margin-bottom: 6px;
+    line-height: 1.3;
+  }
+
+  .site-shell-loan-products .loan-calculator-layout {
+    grid-template-columns: minmax(115px, 0.8fr) minmax(310px, 2.1fr) minmax(140px, 0.9fr);
+    gap: 2px;
+    padding: 6px;
+  }
+
+  .site-shell-loan-products .loan-calculator-controls {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .site-shell-loan-products .loan-calculator-options {
+    gap: 2px;
+    padding-top: 4px;
+  }
+
+  .site-shell-loan-products .loan-calculator-terms {
+    gap: 2px;
+  }
+
+  .site-shell-loan-products .loan-calculator-terms [role="group"] {
+    flex-wrap: nowrap;
+    gap: 2px;
+  }
+
+  .site-shell-loan-products .loan-calculator-terms button {
+    min-width: 32px;
+    padding-right: 2px;
+    padding-left: 2px;
+    white-space: nowrap;
+  }
+
+  .site-shell-loan-products .loan-rate-field {
+    min-width: 104px;
+  }
+
+  .site-shell-loan-products .loan-calculator-result {
+    padding: 8px 10px;
+  }
+
+  .site-shell-loan-products .loan-calculator-result button {
+    min-height: 24px;
+    margin-top: 4px;
+  }
+
+  .site-shell-loan-products .loan-calculator-disclaimer {
+    line-height: 1.25;
+    margin-top: -8px;
+  }
+
+  .site-shell-loan-products .loan-products-calculator {
+    padding-bottom: 0;
+  }
+
+  .site-shell-loan-products .loan-products-benefits {
+    padding-top: 6px;
+    padding-bottom: 8px;
+  }
+
+  .site-shell-loan-products .loan-products-heading-compact {
+    margin-bottom: 5px;
+  }
+
+  .site-shell-loan-products .loan-benefits-grid li {
+    gap: 5px;
+    padding-right: 6px;
+    padding-left: 6px;
+  }
+
+  .site-shell-loan-products .loan-benefit-icon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+
+  .site-shell-loan-products .loan-benefits-grid small {
+    line-height: 1.2;
+  }
+
+  .site-shell-loan-products > .site-footer .row {
+    display: grid;
+    grid-template-columns: 1.1fr 0.8fr 1fr 1fr;
+    gap: 14px;
+    margin: 0;
+  }
+
+  .site-shell-loan-products > .site-footer .row > * {
+    width: auto;
+    padding: 0;
+    margin-top: 9px !important;
+  }
+
+  .site-shell-loan-products .footer-logo {
+    width: 125px;
+    height: 31px;
+  }
+
+  .site-shell-loan-products > .site-footer {
+    padding-top: 10px;
+    padding-bottom: 3px;
+  }
+
+  .site-shell-loan-products .footer-heading,
+  .site-shell-loan-products .footer-links a,
+  .site-shell-loan-products .footer-address {
+    line-height: 1.2;
+  }
+
+  .site-shell-loan-products .footer-legal {
+    margin-top: 5px !important;
+    padding-top: 4px !important;
+  }
+
+  .site-shell-loan-products .footer-bottom {
+    margin-top: 2px !important;
+    padding-top: 3px !important;
+    line-height: 1.2;
+  }
+}
+
+@media (max-width: 649.98px) {
+  .site-shell-loan-products > .site-footer .row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 14px;
+    margin: 0;
+  }
+
+  .site-shell-loan-products > .site-footer .row > * {
+    width: auto;
+    padding: 0;
+  }
+
+  .site-shell-loan-products > .site-footer .footer-branding {
+    grid-column: 1 / -1;
+  }
+
+  .site-shell-loan-products .footer-logo {
+    width: 175px;
+    height: 44px;
+  }
+
+  .site-shell-loan-products .footer-bottom {
+    gap: 8px 14px;
+  }
+}
+
+html[data-theme="dark"] .site-shell-loan-products > .site-footer {
+  background: #053b2d;
 }
 
 html[data-theme="dark"] .loan-products-page {

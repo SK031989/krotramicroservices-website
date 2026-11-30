@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.svg';
-import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.svg';
+import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.png';
+import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.png';
 import '../../styles/header.css';
 
 const portalUrl = import.meta.env.VITE_PORTAL_URL || '/login';
@@ -92,7 +92,7 @@ export default function Header() {
         <header className={`site-header-wrap${scrolled ? ' scrolled' : ''}`}>
             {/* ── Top bar ─────────────────────────────── */}
             <div className={`top-bar py-2 py-md-0${scrolled ? ' top-bar-hidden' : ''}`}>
-                <div className="container-xl top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
+                <div className="container top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div className="top-bar-contact d-flex flex-wrap align-items-center">
                         <a href="tel:+919888891465" className="d-inline-flex align-items-center gap-2 text-decoration-none">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 8l-1.7 1.7a14 14 0 0 0 6.6 6.6l1.7-1.7 4.2 2.4-.7 3.1a2 2 0 0 1-2 1.5A17.7 17.7 0 0 1 2.4 6.8a2 2 0 0 1 1.5-2L7 3.8Z" /></svg>
@@ -103,17 +103,13 @@ export default function Header() {
                             <span>help@krotramicroservices.com</span>
                         </a>
                     </div>
-                    <div className="top-bar-links d-flex align-items-center gap-3">
-                        <NavLink to="/eligibility">Eligibility</NavLink>
-                        <NavLink to="/legal">Legal information</NavLink>
-                    </div>
                 </div>
             </div>
 
             {/* ── Navbar ──────────────────────────────── */}
             <div className="site-header-navbar">
-                <nav className="navbar py-2 py-lg-0" aria-label="Main navigation">
-                    <div className="container-xl">
+                <nav className="navbar py-2" aria-label="Main navigation">
+                    <div className="container">
                         {/* Logo */}
                         <NavLink className="my-brand d-inline-flex align-items-center gap-2 m-0 text-decoration-none" to="/" aria-label="Krotra home">
                             <img

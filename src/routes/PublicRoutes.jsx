@@ -24,7 +24,7 @@ export default function PublicRoutes() {
           <Route path="contact" element={<ContactPage />} />
           <Route path="faq" element={<FAQPage />} />
           <Route path="legal" element={<LegalPage />} />
-          <Route path="*" element={<main className="page"><h1>Page not found</h1><p>The page you requested is not available.</p></main>} />
+          <Route path="*" element={<main className="container page"><h1>Page not found</h1><p>The page you requested is not available.</p></main>} />
         </Route>
       </Routes>
     </BrowserRouter>

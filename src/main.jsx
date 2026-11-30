@@ -7,6 +7,7 @@ import './styles/index.css';
 import './styles/responsive.css';
 import PublicRoutes from './routes/PublicRoutes.jsx';
 import './styles/site-container.css';
+import './styles/site-wide.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

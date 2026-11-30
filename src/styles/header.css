@@ -519,13 +519,6 @@ html[data-theme="dark"] .features-menu-link.active {
 }
 
 @media (max-width: 991.98px) {
-  .top-bar .container-xl {
-    width: 100%;
-    max-width: none;
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
   .top-bar .top-bar-inner {
     display: flex;
     width: 100%;
@@ -580,12 +573,6 @@ html[data-theme="dark"] .features-menu-link.active {
     font-size: 12px;
   }
 
-  .site-header-navbar .container-xl {
-    width: 100%;
-    padding-right: 16px;
-    padding-left: 16px;
-  }
-
   .header-login {
     min-height: 40px;
     padding: 0 13px;
@@ -607,11 +594,6 @@ html[data-theme="dark"] .features-menu-link.active {
 }
 
 @media (max-width: 575.98px) {
-  .site-header-navbar .container-xl {
-    padding-right: 12px;
-    padding-left: 12px;
-  }
-
   .header-controls,
   .header-actions {
     gap: 6px !important;
