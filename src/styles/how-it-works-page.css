@@ -1,0 +1,796 @@
+.how-design {
+  overflow: hidden;
+  color: #173c32;
+  background: #fff;
+}
+
+.how-hero {
+  overflow: hidden;
+  background: linear-gradient(108deg, #f4f4eb 0%, #fbfaf7 53%, #e9f1e5 100%);
+}
+
+.how-hero-inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: min(1120px, calc(100% - 64px));
+  min-height: 255px;
+  margin: 0 auto;
+}
+
+#main-content main.how-design > section {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+.how-hero-copy {
+  position: relative;
+  z-index: 1;
+  width: 51%;
+  padding: 42px 0 25px;
+}
+
+.how-title-pill {
+  display: inline-flex;
+  align-items: center;
+  min-height: 25px;
+  padding: 0 12px;
+  border-radius: 99px;
+  background: #dcefd3;
+  color: #245c41;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.how-hero-copy h1 {
+  max-width: 520px;
+  margin: 10px 0 8px;
+  color: #123e34;
+  font-family: var(--font-heading);
+  font-size: 39px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 0;
+}
+
+.how-hero-copy h1 span {
+  color: #087352;
+}
+
+.how-hero-copy > p {
+  max-width: 425px;
+  margin: 0;
+  color: #52685d;
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.how-title-rule {
+  display: block;
+  width: 34px;
+  height: 4px;
+  margin-top: 12px;
+  border-radius: 5px;
+  background: #efb400;
+}
+
+.how-hero-actions {
+  margin-top: 14px;
+}
+
+.how-hero-art {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 52%;
+}
+
+.how-hero-art::before {
+  position: absolute;
+  right: -40px;
+  bottom: -145px;
+  width: 430px;
+  height: 330px;
+  border-radius: 50%;
+  background: #dcefd0;
+  content: '';
+}
+
+.how-hero-art > img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 78%;
+  height: 85%;
+  border-radius: 105px 10px 0 0;
+  object-fit: cover;
+  object-position: center 43%;
+}
+
+.how-checklist {
+  position: absolute;
+  top: 48px;
+  left: -9px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 13px 15px;
+  border: 1px solid #f1e3ae;
+  border-radius: 13px;
+  background: #fffefa;
+  box-shadow: 0 8px 22px #274f3820;
+  transform: rotate(-5deg);
+}
+
+.how-checklist span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #263d32;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.how-checklist b {
+  display: grid;
+  width: 15px;
+  height: 15px;
+  place-items: center;
+  border-radius: 50%;
+  background: #26a746;
+  color: white;
+  font-size: 10px;
+}
+
+.how-content {
+  padding-top: 23px;
+  padding-bottom: 26px;
+}
+
+.how-process-section > .eyebrow,
+.how-info-panel > .eyebrow,
+.how-loans-heading > .eyebrow {
+  margin: 0 0 4px;
+  color: #15583f;
+  font-size: 10px;
+}
+
+.how-process-section h2,
+.how-info-panel h2,
+.how-loans-heading h2 {
+  margin: 0;
+  color: #173e33;
+  font-family: var(--font-heading);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+.how-section-intro {
+  margin: 4px 0 14px;
+  color: #5b6d63;
+  font-size: 12px;
+}
+
+.how-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.how-step-card {
+  position: relative;
+  display: flex;
+  min-height: 130px;
+  flex-direction: column;
+  align-items: center;
+  padding: 15px 13px 12px;
+  border: 1px solid #e4e9e3;
+  border-radius: 11px;
+  background: #fff;
+  text-align: center;
+}
+
+.how-step-number {
+  position: absolute;
+  top: -1px;
+  left: 16px;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 50%;
+  background: #d9f3c8;
+  color: #17613c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.how-step-icon {
+  display: grid;
+  height: 48px;
+  place-items: center;
+  color: #078239;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.how-step-icon-4 {
+  color: #e1ad00;
+}
+
+.how-step-card h3 {
+  margin: 4px 0 4px;
+  color: #173e33;
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.how-step-card p {
+  max-width: 190px;
+  margin: 0;
+  color: #596a61;
+  font-size: 10px;
+  line-height: 1.45;
+}
+
+.how-step-arrow {
+  position: absolute;
+  top: 46px;
+  right: -16px;
+  z-index: 1;
+  color: #138243;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.how-disclaimer {
+  margin: 12px 0 0;
+  padding: 9px 12px;
+  border-left: 3px solid #e8b500;
+  border-radius: 0 7px 7px 0;
+  background: #f8f7ed;
+  color: #52665a;
+  font-size: 10px;
+  line-height: 1.55;
+}
+
+.how-info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 19px;
+}
+
+.how-info-panel {
+  position: relative;
+  min-height: 162px;
+  overflow: hidden;
+  padding: 15px 17px;
+  border-radius: 12px;
+  background: #f5f6ec;
+}
+
+.how-info-panel h2 {
+  font-size: 19px;
+}
+
+.how-info-intro {
+  margin: 4px 0 9px;
+  color: #596c61;
+  font-size: 10px;
+}
+
+.how-info-panel ul {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-info-panel li {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  color: #34493e;
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.how-info-panel li b {
+  display: grid;
+  flex: 0 0 14px;
+  width: 14px;
+  height: 14px;
+  place-items: center;
+  border-radius: 50%;
+  background: #209a44;
+  color: #fff;
+  font-size: 9px;
+}
+
+.how-panel-illustration {
+  position: absolute;
+  right: 19px;
+  bottom: 12px;
+  display: grid;
+  width: 55px;
+  height: 67px;
+  place-items: center;
+  border: 4px solid #148c4b;
+  border-radius: 7px;
+  color: #e9b300;
+  font-size: 32px;
+  font-weight: 800;
+  opacity: .8;
+  transform: rotate(4deg);
+}
+
+.how-documents-panel {
+  background: #f2f5ee;
+}
+
+.how-documents-panel .how-panel-illustration {
+  right: 18px;
+  width: 58px;
+  height: 50px;
+  border: 0;
+  border-radius: 8px 8px 5px 5px;
+  background: #f2c42b;
+  color: #08744d;
+  font-size: 28px;
+  transform: rotate(-5deg);
+}
+
+.how-loans-section {
+  display: grid;
+  grid-template-columns: minmax(180px, .78fr) minmax(0, 1.72fr);
+  gap: 18px;
+  align-items: center;
+  padding: 25px 0 23px;
+}
+
+.how-loans-heading h2 {
+  max-width: 260px;
+  font-size: 21px;
+}
+
+.how-loans-heading > p:not(.eyebrow) {
+  max-width: 280px;
+  margin: 6px 0 0;
+  color: #5b6c62;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.how-loans-link {
+  display: inline-flex;
+  gap: 5px;
+  margin-top: 8px;
+  color: #146444;
+  font-size: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.how-loan-types {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.how-loan-card {
+  min-height: 112px;
+  padding: 10px 11px;
+  border: 1px solid #e5e9e2;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.how-loan-card > span {
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 8px;
+  background: #e9f4e0;
+  color: #14823f;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.how-loan-card h3 {
+  margin: 7px 0 3px;
+  color: #243f33;
+  font-family: var(--font-heading);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.how-loan-card p {
+  margin: 0;
+  color: #68786d;
+  font-size: 9px;
+  line-height: 1.4;
+}
+
+.how-contact-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 113px;
+  overflow: hidden;
+  padding: 17px 150px 17px 24px;
+  border-radius: 13px;
+  background: #07553e;
+  color: #fff;
+}
+
+.how-cta-copy {
+  max-width: 290px;
+}
+
+.how-cta-copy h2 {
+  margin: 0 0 5px;
+  font-family: var(--font-heading);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.how-cta-copy p {
+  margin: 0;
+  color: #e0ebe2;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.how-cta-contact {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 17px;
+  border-left: 1px solid #ffffff50;
+}
+
+.how-cta-contact > a:not(.button) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  text-decoration: none;
+}
+
+.how-cta-contact > a:not(.button) > span:first-child {
+  color: #f1ca15;
+  font-size: 17px;
+}
+
+.how-cta-contact > a:not(.button) > span:last-child {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.how-cta-contact strong {
+  font-size: 9px;
+}
+
+.how-cta-contact small {
+  color: #e0ebe2;
+  font-size: 8px;
+}
+
+.how-contact-cta .button-gold {
+  min-height: 34px;
+  padding: 0 13px;
+  border-radius: 99px;
+  background: #f2c500;
+  color: #124533;
+  font-size: 10px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.how-contact-cta > img {
+  position: absolute;
+  right: 0;
+  bottom: -48px;
+  width: 132px;
+  height: 165px;
+  object-fit: contain;
+  object-position: center top;
+}
+
+html[data-theme="dark"] .how-design {
+  color: #eaf1e9;
+  background: #14221c;
+}
+
+html[data-theme="dark"] .how-hero {
+  background: linear-gradient(108deg, #1d3127, #172820 55%, #20372a);
+}
+
+html[data-theme="dark"] .how-title-pill {
+  background: #344a38;
+  color: #d8e9b3;
+}
+
+html[data-theme="dark"] .how-hero-copy h1,
+html[data-theme="dark"] .how-process-section h2,
+html[data-theme="dark"] .how-info-panel h2,
+html[data-theme="dark"] .how-loans-heading h2,
+html[data-theme="dark"] .how-step-card h3,
+html[data-theme="dark"] .how-loan-card h3 {
+  color: #edf3ec;
+}
+
+html[data-theme="dark"] .how-hero-copy > p,
+html[data-theme="dark"] .how-section-intro,
+html[data-theme="dark"] .how-info-intro,
+html[data-theme="dark"] .how-info-panel li,
+html[data-theme="dark"] .how-loans-heading > p:not(.eyebrow),
+html[data-theme="dark"] .how-step-card p,
+html[data-theme="dark"] .how-loan-card p {
+  color: #b7c8bc;
+}
+
+html[data-theme="dark"] .how-step-card,
+html[data-theme="dark"] .how-loan-card {
+  border-color: #34483c;
+  background: #1c2d25;
+}
+
+html[data-theme="dark"] .how-info-panel,
+html[data-theme="dark"] .how-disclaimer {
+  background: #203329;
+  color: #c1d0c4;
+}
+
+html[data-theme="dark"] .how-loan-card > span {
+  background: #344a3b;
+  color: #d9edb7;
+}
+
+@media (max-width: 900px) {
+  .how-hero-inner,
+  .how-content {
+    width: calc(100% - 48px);
+  }
+
+  .how-hero-copy {
+    width: 55%;
+  }
+
+  .how-hero-copy h1 {
+    font-size: 34px;
+  }
+
+  .how-checklist {
+    left: -18px;
+  }
+
+  .how-steps-grid {
+    gap: 12px;
+  }
+
+  .how-step-arrow {
+    right: -13px;
+  }
+
+  .how-contact-cta {
+    padding-right: 112px;
+  }
+
+  .how-cta-contact {
+    gap: 9px;
+    padding-left: 11px;
+  }
+
+  .how-contact-cta > img {
+    width: 108px;
+  }
+}
+
+@media (max-width: 650px) {
+  .how-hero-inner,
+  .how-content {
+    width: calc(100% - 36px);
+  }
+
+  .how-hero-inner {
+    min-height: 258px;
+  }
+
+  .how-hero-copy {
+    width: 64%;
+    padding-top: 47px;
+  }
+
+  .how-hero-copy h1 {
+    font-size: 29px;
+  }
+
+  .how-hero-copy > p {
+    max-width: 250px;
+    font-size: 10px;
+  }
+
+  .how-hero-actions {
+    gap: 7px;
+  }
+
+  .how-hero-actions .button {
+    min-height: 34px;
+    padding: 0 10px;
+    font-size: 9px;
+  }
+
+  .how-hero-art {
+    right: -15px;
+    width: 47%;
+  }
+
+  .how-hero-art::before {
+    right: -86px;
+    width: 300px;
+    height: 240px;
+  }
+
+  .how-hero-art > img {
+    width: 93%;
+    height: 68%;
+    object-position: 44% center;
+  }
+
+  .how-checklist {
+    top: 58px;
+    left: -25px;
+    gap: 7px;
+    padding: 10px;
+  }
+
+  .how-checklist span {
+    gap: 5px;
+    font-size: 8px;
+  }
+
+  .how-checklist b {
+    width: 13px;
+    height: 13px;
+    font-size: 8px;
+  }
+
+  .how-content {
+    padding-top: 20px;
+  }
+
+  .how-process-section h2 {
+    font-size: 21px;
+  }
+
+  .how-steps-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .how-step-card {
+    min-height: 128px;
+  }
+
+  .how-step-arrow {
+    display: none;
+  }
+
+  .how-info-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    margin-top: 14px;
+  }
+
+  .how-info-panel {
+    min-height: 157px;
+    padding: 14px;
+  }
+
+  .how-info-panel li {
+    max-width: calc(100% - 54px);
+  }
+
+  .how-loans-section {
+    grid-template-columns: 1fr;
+    gap: 13px;
+    padding: 20px 0;
+  }
+
+  .how-loans-heading h2 {
+    max-width: 320px;
+    font-size: 20px;
+  }
+
+  .how-loan-types {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .how-loan-card {
+    min-height: 105px;
+  }
+
+  .how-contact-cta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding: 18px 95px 18px 17px;
+  }
+
+  .how-cta-copy h2 {
+    font-size: 18px;
+  }
+
+  .how-cta-contact {
+    flex-wrap: wrap;
+    gap: 9px 13px;
+    padding: 0;
+    border: 0;
+  }
+
+  .how-cta-contact > a:not(.button) {
+    gap: 5px;
+  }
+
+  .how-cta-contact > a:not(.button) > span:first-child {
+    font-size: 14px;
+  }
+
+  .how-contact-cta > img {
+    right: -15px;
+    bottom: -42px;
+    width: 100px;
+    height: 139px;
+  }
+}
+
+@media (max-width: 400px) {
+  .how-hero-inner,
+  .how-content {
+    width: calc(100% - 30px);
+  }
+
+  .how-hero-copy {
+    z-index: 2;
+    width: 70%;
+  }
+
+  .how-hero-copy h1 {
+    font-size: 24px;
+  }
+
+  .how-hero-art {
+    right: -12px;
+    width: 42%;
+  }
+
+  .how-checklist {
+    display: none;
+  }
+
+  .how-contact-cta {
+    padding-right: 78px;
+  }
+
+  .how-contact-cta > img {
+    right: -25px;
+    width: 88px;
+  }
+}

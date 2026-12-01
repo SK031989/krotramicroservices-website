@@ -1,5 +1,8 @@
 import { useState } from 'react';
-import ContentPage from '../../components/ContentPage.jsx';
+import { Link } from 'react-router-dom';
+import supportWomanImage from '../../assets/home/support-woman.png';
+import facilityImage from '../../assets/about/facility.png';
+import '../../styles/contact-page.css';
 
 export default function ContactPage() {
   const [status, setStatus] = useState({ state: 'idle', message: '', reference: '' });
@@ -33,33 +36,69 @@ export default function ContactPage() {
       form.reset();
       setStatus({ state: 'sent', message: result.message || 'Your enquiry has been received.', reference: result.data?.reference || '' });
     } catch (error) {
-      setStatus({ state: 'error', message: error.message || 'We could not reach the enquiry service. Please try again or email suport@krotramicroservices.com.', reference: '' });
+      setStatus({ state: 'error', message: error.message || 'We could not reach the enquiry service. Please try again or email help@krotramicroservices.com.', reference: '' });
     }
   }
 
   return (
-    <ContentPage eyebrow="Get in touch" title="We’re here to help." intro="Have a question about Krotra or the information on this website? Send us a message or reach us by phone.">
-      <div className="contact-card-grid">
-        <a className="contact-card" href="tel:+919888891465"><span className="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3.8 9.4 8l-1.7 1.7a14 14 0 0 0 6.6 6.6l1.7-1.7 4.2 2.4-.7 3.1a2 2 0 0 1-2 1.5A17.7 17.7 0 0 1 2.4 6.8a2 2 0 0 1 1.5-2L7 3.8Z" /></svg></span><span className="eyebrow">Call us</span><strong>+91-9888891465</strong><span className="contact-card-foot">Tap to call <span aria-hidden="true">↗</span></span></a>
-        <a className="contact-card" href="mailto:suport@krotramicroservices.com"><span className="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg></span><span className="eyebrow">Email us</span><strong>suport@krotramicroservices.com</strong><span className="contact-card-foot">Write an email <span aria-hidden="true">↗</span></span></a>
-      </div>
-
-      <div className="contact-form-layout">
-        <aside className="contact-form-aside"><span className="aside-mark" aria-hidden="true">✳</span><p className="eyebrow">Before you send</p><h3>A quick heads-up</h3><p>Your enquiry is sent to Krotra for follow-up. This form does not submit a loan application.</p><hr /><p>Please don’t include passwords, identity documents, bank details or other sensitive information.</p></aside>
-        <form className="contact-form" onSubmit={handleSubmit}>
-          <div className="form-heading"><p className="eyebrow">Send an enquiry</p><h2>How can we help?</h2><p>Fill in the details below and we’ll get back to you.</p></div>
-          <div className="form-fields">
-            <label className="form-field">Name <span aria-hidden="true">*</span><input name="name" type="text" autoComplete="name" maxLength="120" required /></label>
-            <label className="form-field">Email address <span aria-hidden="true">*</span><input name="email" type="email" autoComplete="email" maxLength="254" required /></label>
-            <label className="form-field">Phone number <small>Optional</small><input name="phone" type="tel" autoComplete="tel" maxLength="30" /></label>
-            <label className="form-field">What is your enquiry about? <span aria-hidden="true">*</span><select name="topic" defaultValue="general" required><option value="general">General enquiry</option><option value="loan_information">Loan information</option><option value="website_feedback">Website feedback</option><option value="other">Other</option></select></label>
-            <label className="form-field form-field-full">Message <span aria-hidden="true">*</span><textarea name="message" rows="5" maxLength="2000" required /></label>
+    <main className="contact-design">
+      <section className="contact-hero">
+        <div className="contact-hero-inner">
+          <nav className="breadcrumbs" aria-label="Breadcrumb"><Link to="/">Home</Link><span aria-hidden="true">/</span><span>Contact Us</span></nav>
+          <div className="contact-hero-copy">
+            <p className="eyebrow">Contact us</p>
+            <h1>We’re Here to <em>Help</em></h1>
+            <p>Have a question about our loan options, eligibility or process?<br className="contact-desktop-break" /> Get in touch with our team - we’re happy to assist you.</p>
+            <div className="contact-hero-actions">
+              <a className="button button-primary" href="#contact-form">Get in Touch <span aria-hidden="true">›</span></a>
+              <a className="button button-secondary" href="tel:+919888891465"><span aria-hidden="true">☎</span> Call Now</a>
+            </div>
           </div>
-          <p className="form-privacy">By submitting, you agree that Krotra may use these details to respond to your enquiry. Please don’t include passwords, identity documents, bank details or other sensitive information.</p>
-          <button className="button button-primary form-submit" type="submit" disabled={status.state === 'sending'}>{status.state === 'sending' ? 'Sending…' : 'Send enquiry'} <span aria-hidden="true">→</span></button>
-          {status.message && <p className="form-status" role={status.state === 'error' ? 'alert' : 'status'}>{status.message}{status.reference && <> Reference: <strong>{status.reference}</strong></>}{status.state === 'error' && <> You can also <a href="mailto:suport@krotramicroservices.com">email us</a>.</>}</p>}
-        </form>
+          <div className="contact-hero-image-wrap" aria-hidden="true"><span className="contact-hero-swoop" /><img src={supportWomanImage} alt="" /></div>
+        </div>
+      </section>
+
+      <div className="contact-content">
+        <section className="contact-message-section" aria-labelledby="contact-message-title">
+          <div className="contact-section-heading">
+            <p className="eyebrow">Get in touch</p>
+            <h2 id="contact-message-title">Send Us a Message</h2>
+            <p>Fill out the form below and our team will get back to you shortly.</p>
+          </div>
+          <div className="contact-main-grid">
+            <form className="contact-form" id="contact-form" onSubmit={handleSubmit}>
+              <div className="form-fields">
+                <label className="form-field contact-field"><span className="visually-hidden">Your Name <b aria-hidden="true">*</b></span><input name="name" type="text" autoComplete="name" maxLength="120" placeholder="Your Name *" required /></label>
+                <label className="form-field contact-field"><span className="visually-hidden">Your Email <b aria-hidden="true">*</b></span><input name="email" type="email" autoComplete="email" maxLength="254" placeholder="Your Email *" required /></label>
+                <label className="form-field contact-field"><span className="visually-hidden">Phone Number <b aria-hidden="true">*</b></span><input name="phone" type="tel" autoComplete="tel" maxLength="30" placeholder="Phone Number *" required /></label>
+                <label className="form-field contact-field"><span className="visually-hidden">Select enquiry topic</span><select name="topic" defaultValue="general" aria-label="Select enquiry topic"><option value="general">General enquiry</option><option value="loan_information">Loan information</option><option value="website_feedback">Website feedback</option><option value="other">Other</option></select></label>
+                <label className="form-field contact-field form-field-full"><span className="visually-hidden">Your Message <b aria-hidden="true">*</b></span><textarea name="message" rows="3" maxLength="2000" placeholder="Your Message *" required /></label>
+              </div>
+              <p className="form-privacy">Please don’t share passwords, ID documents or bank details.</p>
+              <button className="button button-primary form-submit" type="submit" disabled={status.state === 'sending'}>{status.state === 'sending' ? 'Sending...' : 'Send Message'} <span aria-hidden="true">›</span></button>
+              {status.message && <p className="form-status" role={status.state === 'error' ? 'alert' : 'status'}>{status.message}{status.reference && <> Reference: <strong>{status.reference}</strong></>}{status.state === 'error' && <> You can also <a href="mailto:help@krotramicroservices.com">email us</a>.</>}</p>}
+            </form>
+
+            <aside className="contact-connect-panel">
+              <div className="contact-connect-photo"><img src={facilityImage} alt="Krotra Micro Service Foundation office" /></div>
+              <div className="contact-connect-copy">
+                <p className="eyebrow">Our contact details</p>
+                <h3>Let’s Connect</h3>
+                <a className="contact-detail" href="tel:+919888891465"><span className="contact-detail-icon" aria-hidden="true">☎</span><span><strong>Call Us</strong><small>9888891465</small></span></a>
+                <a className="contact-detail" href="mailto:help@krotramicroservices.com"><span className="contact-detail-icon" aria-hidden="true">✉</span><span><strong>Email Us</strong><small>help@krotramicroservices.com</small></span></a>
+                <div className="contact-detail"><span className="contact-detail-icon" aria-hidden="true">◷</span><span><strong>Working Hours</strong><small>Mon - Sat: 9:30 AM - 6:30 PM<br />Sunday: Closed</small></span></div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section className="contact-location-section" aria-label="Our address and location">
+          <div className="contact-location-heading"><p className="eyebrow">Our address</p><h2>Find Us Here</h2></div>
+          <div className="contact-location-heading contact-map-heading"><p className="eyebrow">Location map</p><h2>Our Office Location</h2></div>
+          <div className="contact-address-card"><span className="contact-address-pin" aria-hidden="true">⌖</span><div><strong>Krotra Micro Service Foundation</strong><p>Manimajra, Chandigarh - 160101<br />India</p><a className="button button-secondary" href="https://maps.google.com/?q=Krotra+Micro+Service+Foundation+Manimajra+Chandigarh" target="_blank" rel="noreferrer">Get Directions <span aria-hidden="true">›</span></a></div></div>
+          <div className="contact-map-frame"><iframe title="Map showing Manimajra, Chandigarh" src="https://maps.google.com/maps?q=Manimajra%2C%20Chandigarh%20160101&t=&z=14&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
+        </section>
       </div>
-    </ContentPage>
+    </main>
   );
 }
