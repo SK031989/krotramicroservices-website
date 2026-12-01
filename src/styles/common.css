@@ -4,13 +4,13 @@
   --font-heading: "Manrope", sans-serif;
   --font-xs: 12px;
   --font-sm: 12px;
-  --font-base: 14px;
-  --font-md: 16px;
-  --font-lg: 18px;
+  --font-base: 12px;
+  --font-md: 14px;
+  --font-lg: 16px;
   --font-xl: 20px;
-  --font-2xl: 24px;
-  --font-3xl: 32px;
-  --font-hero: clamp(43px, 5.6vw, 72px);
+  --font-2xl: 20px;
+  --font-3xl: 20px;
+  --font-hero: 20px;
 
   /* Brand colors */
   --color-ink: #193c34;
