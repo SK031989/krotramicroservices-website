@@ -1,216 +1,307 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import homeLoanImage from '../../assets/hero/home-loan-scene.png';
-import carLoanImage from '../../assets/hero/car-loan-scene.png';
-import weddingLoanImage from '../../assets/hero/wedding-loan-scene.png';
-import personalLoanImage from '../../assets/hero/personal-loan-scene.png';
+import heroManImage from '../../assets/home/hero-man.jpg';
+import supportWomanImage from '../../assets/home/support-woman.png';
+import serviceMicrofinanceImg from '../../assets/home/service-microfinance.jpg';
+import serviceWomenImg from '../../assets/home/review-deepika.jpg';
+import serviceBusinessImg from '../../assets/home/service-business.png';
+import serviceEducationImg from '../../assets/home/service-education.png';
+import serviceRuralImg from '../../assets/home/service-rural.jpg';
 import homeCardImage from '../../assets/home/home-card.png';
 import carCardImage from '../../assets/home/car-card.png';
-import personalCardImage from '../../assets/home/personal-card.png';
-import businessCardImage from '../../assets/home/business-card.png';
-import supportWomanImage from '../../assets/home/support-woman.png';
-import reviewAnitaImage from '../../assets/home/review-anita.png';
-import reviewSimranImage from '../../assets/home/review-simran.png';
-import reviewRahulImage from '../../assets/home/review-rahul.png';
-import reviewNehaImage from '../../assets/home/review-neha.png';
-import partnerSbiImage from '../../assets/home/partner-sbi.png';
-import partnerHdfcImage from '../../assets/home/partner-hdfc.png';
-import partnerIciciImage from '../../assets/home/partner-icici.png';
-import partnerAxisImage from '../../assets/home/partner-axis.png';
-import partnerKotakImage from '../../assets/home/partner-kotak.png';
-import partnerPnbImage from '../../assets/home/partner-pnb.png';
+import reviewRakeshImg from '../../assets/home/review-rakesh.jpg';
+import reviewDeepikaImg from '../../assets/home/review-deepika.jpg';
+import reviewImranImg from '../../assets/home/review-imran.jpg';
+import partnerSbi from '../../assets/home/partner-sbi.png';
+import partnerHdfc from '../../assets/home/partner-hdfc.png';
+import partnerIcici from '../../assets/home/partner-icici.png';
+import partnerAxis from '../../assets/home/partner-axis.png';
+import partnerKotak from '../../assets/home/partner-kotak.png';
+import partnerPnb from '../../assets/home/partner-pnb.png';
 import '../../styles/home-hero.css';
 import '../../styles/home-sections.css';
 
-const heroSlides = [
-  {
-    id: 'home',
-    label: 'Home Loan',
-    heading: 'Find a place to call',
-    highlight: 'home.',
-    copy: 'Explore home loan options for your plans and learn what to consider before taking the next step.',
-    action: 'Explore Home Loans',
-    secondaryAction: 'See how it works',
-    features: ['Competitive Interest Rates', 'Quick Approval', 'Trusted Support', 'Secure & Transparent'],
-    tagline: 'Your Dream Home... Our Support...',
-    image: homeLoanImage,
-  },
-  {
-    id: 'car',
-    label: 'Car Loan',
-    heading: 'Drive Your Dream',
-    highlight: 'Car',
-    copy: 'Get a Car Loan with easy process, attractive interest rates and flexible repayment options.',
-    action: 'Apply for Car Loan',
-    secondaryAction: 'Learn More',
-    features: ['Quick Approval', 'Attractive Interest Rate', 'Flexible Repayment', '100% Secure'],
-    tagline: 'Your Dream Drive Starts Here...',
-    image: carLoanImage,
-  },
-  {
-    id: 'wedding',
-    label: 'Wedding Loan',
-    heading: 'Make Your Dream Wedding',
-    highlight: 'a Reality',
-    copy: 'Get easy and affordable Wedding Loan to plan your special day without financial worries.',
-    action: 'Apply for Wedding Loan',
-    secondaryAction: 'Learn More',
-    features: ['Quick Approval', 'Attractive Interest Rate', 'Flexible Repayment', '100% Secure'],
-    tagline: 'Because Every Celebration Matters...',
-    image: weddingLoanImage,
-  },
-  {
-    id: 'personal',
-    label: 'Personal Loan',
-    heading: 'Turn Your Dreams',
-    highlight: 'Into Reality',
-    copy: 'Get quick and easy Personal Loan with flexible terms and minimal documentation.',
-    action: 'Apply for Personal Loan',
-    secondaryAction: 'Learn More',
-    features: ['Quick Approval', 'Low Interest Rate', 'Flexible Repayment', '100% Secure'],
-    tagline: 'Trusted by Thousands. Your Financial Partner.',
-    image: personalLoanImage,
-  },
+const impactStats = [
+  { icon: 'chart', value: '10,000+', label: 'People Supported' },
+  { icon: 'people', value: '2,500+', label: 'Micro Loans' },
+  { icon: 'shop', value: '850+', label: 'Small Businesses' },
+  { icon: 'leaf', value: '50+', label: 'Communities' },
 ];
 
-const loanOptions = [
-  { title: 'Home Loan', copy: 'Own your dream home with easy loan options.', image: homeCardImage, alt: 'A modern home with a green lawn', tone: 'home' },
-  { title: 'Car Loan', copy: 'Drive your dream car with smart financing.', image: carCardImage, alt: 'A silver car on a tree-lined road', tone: 'car' },
-  { title: 'Personal Loan', copy: 'Meet your personal needs with flexible finance.', image: personalCardImage, alt: 'A man holding a phone and smiling', tone: 'personal' },
-  { title: 'Business Loan', copy: 'Grow your business with reliable financial support.', image: businessCardImage, alt: 'A business owner in an office', tone: 'business' },
+const highlights = [
+  { icon: 'wallet', title: '₹25 Cr+', copy: 'Financial Support' },
+  { icon: 'people', title: '10,000+', copy: 'Beneficiaries' },
+  { icon: 'pin', title: 'Kathua', copy: 'Operational Area' },
+  { icon: 'calendar', title: 'Weekly', copy: 'Repayment Option' },
+];
+
+const services = [
+  {
+    icon: 'home',
+    title: 'Microfinance Support',
+    copy: 'Flexible financial support for individual and family needs.',
+    image: serviceMicrofinanceImg,
+    route: '/services',
+  },
+  {
+    icon: 'people',
+    title: 'Women Empowerment',
+    copy: 'Financial support for women to start and grow their business.',
+    image: serviceWomenImg,
+    route: '/services',
+  },
+  {
+    icon: 'briefcase',
+    title: 'Small Business Loan',
+    copy: 'Support for local entrepreneurs, shops and self-employment.',
+    image: serviceBusinessImg,
+    route: '/loan-products',
+  },
+  {
+    icon: 'grad',
+    title: 'Education & Skill Development',
+    copy: 'Financial assistance for education and vocational training.',
+    image: serviceEducationImg,
+    route: '/services',
+  },
+  {
+    icon: 'rural',
+    title: 'Rural Livelihood',
+    copy: 'Support for dairy, agriculture and other rural income activities.',
+    image: serviceRuralImg,
+    route: '/services',
+  },
 ];
 
 const whyChoose = [
-  ['%', 'Competitive Interest Rates', 'Attractive and transparent rates.'],
-  ['↯', 'Quick & Simple Process', 'Hassle-free application and faster decisions.'],
-  ['✓', 'Secure & Reliable', 'Your data and documents are kept safe.'],
-  ['♧', 'Dedicated Support', 'Get help at every step of your loan journey.'],
+  { icon: 'shield', title: 'Secure & Reliable', copy: 'Your information is safe with us.' },
+  { icon: 'bolt', title: 'Quick & Simple Process', copy: 'Easy application and faster support.' },
+  { icon: 'support', title: 'Dedicated Support', copy: 'Our team is always ready to help you.' },
+  { icon: 'chart', title: 'Community Impact', copy: 'Creating sustainable growth in local communities.' },
 ];
 
-const steps = [
-  ['▤', '1. Apply Online', 'Fill in a simple application with basic details.'],
-  ['●', '2. Get Verified', 'Our team reviews your details for accurate information.'],
-  ['▣', '3. Loan Approval', 'Receive approval with suitable terms.'],
-  ['↗', '4. Get Disbursed', 'Amount is transferred to your account quickly.'],
+const processSteps = [
+  { icon: 'document', title: 'Apply Online', copy: 'Share basic details' },
+  { icon: 'check', title: 'Verification', copy: 'Our team reviews your request' },
+  { icon: 'handshake', title: 'Approval', copy: 'Get approval with clear terms' },
+  { icon: 'wallet', title: 'Disbursement', copy: 'Receive funds in your account' },
+  { icon: 'calendar', title: 'Repayment', copy: 'Pay weekly as per schedule' },
 ];
 
-const reviews = [
-  { quote: 'Smooth and transparent process. I got my home loan approved quickly.', name: 'Anita Sharma', product: 'Home Loan Customer', image: reviewAnitaImage },
-  { quote: 'Great support and competitive interest rates. Highly recommended!', name: 'Simran Kaur', product: 'Personal Loan Customer', image: reviewSimranImage },
-  { quote: 'The team was very helpful throughout my car loan journey.', name: 'Rahul Verma', product: 'Car Loan Customer', image: reviewRahulImage },
-  { quote: 'Hassle-free process for my wedding loan. Truly a supportive team.', name: 'Neha Thakur', product: 'Wedding Loan Customer', image: reviewNehaImage },
+const testimonials = [
+  {
+    quote: '“Krotra helped me expand my small shop with easy and timely support.”',
+    name: 'Rakesh Sharma',
+    role: 'Shop Owner, Kathua',
+    avatar: reviewRakeshImg,
+  },
+  {
+    quote: '“The support I received for my business gave me confidence and independence.”',
+    name: 'Deepika Verma',
+    role: 'Entrepreneur',
+    avatar: reviewDeepikaImg,
+  },
+  {
+    quote: '“A transparent and helpful process. The team is very supportive.”',
+    name: 'Imran Khan',
+    role: 'Individual Borrower',
+    avatar: reviewImranImg,
+  },
 ];
 
 const partners = [
-  ['SBI', partnerSbiImage],
-  ['HDFC Bank', partnerHdfcImage],
-  ['ICICI Bank', partnerIciciImage],
-  ['Axis Bank', partnerAxisImage],
-  ['Kotak Mahindra Bank', partnerKotakImage],
-  ['PNB', partnerPnbImage],
+  { name: 'SBI', logo: partnerSbi },
+  { name: 'HDFC BANK', logo: partnerHdfc },
+  { name: 'ICICI Bank', logo: partnerIcici },
+  { name: 'AXIS BANK', logo: partnerAxis },
+  { name: 'Kotak Mahindra Bank', logo: partnerKotak },
+  { name: 'Punjab National Bank', logo: partnerPnb },
 ];
 
-function calculateEmi(amount, months, annualRate) {
+function Icon({ name }) {
+  const paths = {
+    wallet: <><rect x="3" y="6" width="18" height="13" rx="2" /><path d="M3 9h18M15 14h3" /></>,
+    people: <><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></>,
+    pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></>,
+    calendar: <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M16 3v4M8 3v4M3 10h18M8 14h2M12 14h2M16 14h2M8 18h2M12 18h2" /></>,
+    shield: <><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z" /><path d="m9 12 2 2 4-4" /></>,
+    bolt: <path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z" />,
+    support: <><path d="M4 13v-1a8 8 0 0 1 16 0v1" /><rect x="2" y="13" width="4" height="6" rx="1.5" /><rect x="18" y="13" width="4" height="6" rx="1.5" /><path d="M18 19a4 4 0 0 1-4 3h-2" /></>,
+    chart: <><path d="M4 20h16M7 16v-4M12 16V8M17 16v-6" /></>,
+    shop: <><path d="M3 9 5 4h14l2 5" /><path d="M3 9a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0" /><path d="M5 12v8h14v-8M10 20v-5h4v5" /></>,
+    leaf: <><path d="M11 20A7 7 0 0 1 4 13c0-5 5-9 14-9 0 9-4 14-9 14h2Z" /><path d="M4 20c3-3 6-6 10-8" /></>,
+    home: <><path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V20h14V9.5" /><path d="M10 20v-6h4v6" /></>,
+    briefcase: <><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18" /></>,
+    grad: <><path d="m2 10 10-5 10 5-10 5-10-5Z" /><path d="M6 12v5c3 2.5 9 2.5 12 0v-5" /><path d="M22 10v6" /></>,
+    rural: <><path d="M12 21V9" /><path d="M12 13c-3.5 0-6-2.5-6-6 3.5 0 6 2.5 6 6Z" /><path d="M12 11c3.5 0 6-2.5 6-6-3.5 0-6 2.5-6 6Z" /><path d="M5 21h14" /></>,
+    calculator: <><rect x="4" y="2" width="16" height="20" rx="2" /><path d="M8 6h8M8 10h2M14 10h2M8 14h2M14 14h2M8 18h2M14 18h2" /></>,
+    document: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" /><path d="M14 2v6h6M8 13h8M8 17h5" /></>,
+    check: <><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></>,
+    handshake: <><path d="m11 17 2 2a1 1 0 1 0 3-3" /><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4" /><path d="m21 3 1 11h-2" /><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3" /><path d="M3 4h8" /></>,
+  };
+
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      {paths[name]}
+    </svg>
+  );
+}
+
+function calculateLoanBreakdown(amount, months) {
+  const annualRate = 24.98;
   const monthlyRate = annualRate / 1200;
-
-  if (monthlyRate === 0) return Math.round(amount / months);
-
-  const rateFactor = (1 + monthlyRate) ** months;
-  return Math.round((amount * monthlyRate * rateFactor) / (rateFactor - 1));
+  const factor = (1 + monthlyRate) ** months;
+  const monthlyEmi = (amount * monthlyRate * factor) / (factor - 1);
+  const totalRepayment = Math.round(monthlyEmi * months);
+  const totalInterest = Math.max(0, totalRepayment - amount);
+  const weeklyEmi = Math.round(totalRepayment / (months * (51.139 / 12)));
+  return { weeklyEmi, totalInterest, totalRepayment };
 }
 
 export default function HomePage() {
-  const [amount, setAmount] = useState(500000);
-  const [months, setMonths] = useState(8);
-  const [interestRate, setInterestRate] = useState(10.5);
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [reviewOffset, setReviewOffset] = useState(0);
-  const slide = heroSlides[activeSlide];
-  const featureSymbols = ['⌂', '↯', '♧', '✓'];
-  const monthlyEmi = calculateEmi(amount, months, interestRate);
-  const totalRepayment = monthlyEmi * months;
+  const [amount, setAmount] = useState(50000);
+  const [months, setMonths] = useState(12);
+  const [emiCalculated, setEmiCalculated] = useState(false);
+  const [testimonialOffset, setTestimonialOffset] = useState(0);
 
-  useEffect(() => {
-    const intervalId = window.setInterval(() => {
-      setActiveSlide((currentSlide) => (currentSlide + 1) % heroSlides.length);
-    }, 6000);
+  const { weeklyEmi, totalInterest, totalRepayment } = calculateLoanBreakdown(amount, months);
+  const minAmount = 10000;
+  const maxAmount = 500000;
+  const amountProgress = Math.min(100, Math.max(0, ((amount - minAmount) / (maxAmount - minAmount)) * 100));
 
-    return () => window.clearInterval(intervalId);
-  }, []);
+  const visibleTestimonials = testimonials.map((_, idx) => testimonials[(idx + testimonialOffset) % testimonials.length]);
 
-  const goToSlide = (index) => {
-    setActiveSlide((index + heroSlides.length) % heroSlides.length);
+  const handleAmountInput = (event) => {
+    const digitsOnly = event.target.value.replace(/[^0-9]/g, '');
+    if (!digitsOnly) {
+      setAmount(minAmount);
+      return;
+    }
+    const parsed = Math.min(maxAmount, Math.max(minAmount, Number(digitsOnly)));
+    setAmount(parsed);
   };
+
   return (
     <main className="home-page">
-      <section className="hero home-hero" aria-roledescription="carousel" aria-label="Loan options">
-        <div className="home-hero-inner container">
-          <div className="hero-content home-hero-content" key={slide.id} aria-live="polite">
-            <p className="eyebrow"><span className="eyebrow-dot" /> {slide.label}</p>
-            <h1>{slide.heading} <em>{slide.highlight}</em></h1>
-            <p className="hero-copy">{slide.copy}</p>
-            <ul className="hero-feature-list">
-              {slide.features.map((feature, index) => (
-                <li key={feature}>
-                  <span className="hero-feature-icon" aria-hidden="true">{featureSymbols[index]}</span>
-                  <span>{feature}</span>
-                </li>
-              ))}
+      {/* 1. Hero Section */}
+      <section className="home-hero" aria-labelledby="home-hero-title">
+        <div className="home-hero-photo" aria-hidden="true">
+          <img src={heroManImage} alt="" />
+        </div>
+
+        <svg className="home-hero-curve" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="heroLeftGrad" x1="0%" y1="0%" x2="100%" y2="85%">
+              <stop offset="0%" stopColor="var(--hero-grad-1, #e5f0d8)" />
+              <stop offset="55%" stopColor="var(--hero-grad-2, #f5f9ef)" />
+              <stop offset="100%" stopColor="var(--hero-grad-3, #ffffff)" />
+            </linearGradient>
+            <linearGradient id="heroGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stopColor="#f5c042" />
+              <stop offset="100%" stopColor="#d99616" />
+            </linearGradient>
+          </defs>
+          <path d="M0,0 L715,0 C588,128 538,312 608,520 L0,520 Z" fill="url(#heroLeftGrad)" />
+          <path d="M0,412 Q165,458 360,520 L0,520 Z" fill="var(--hero-wave-left, #d8e8c6)" opacity="0.72" />
+          <path d="M715,0 C588,128 538,312 608,520 L581,520 C516,312 574,128 707,0 Z" fill="url(#heroGoldGrad)" />
+          <polygon points="1225,520 1440,416 1440,468 1310,520" fill="url(#heroGoldGrad)" />
+          <polygon points="1285,520 1440,450 1440,520" fill="#075c42" />
+        </svg>
+
+        <div className="container home-hero-inner">
+          <div className="home-hero-content">
+            <p className="home-hero-label">Financial Inclusion for Everyone</p>
+            <h1 id="home-hero-title">
+              Empowering<br />
+              People with<br />
+              <span>Financial Support</span>
+            </h1>
+            <p className="home-hero-copy">
+              Accessible microfinance, business support and community development for a better tomorrow.
+            </p>
+            <div className="home-hero-actions">
+              <Link className="button button-primary" to="/contact">
+                Loan Enquiry <span aria-hidden="true">→</span>
+              </Link>
+              <Link className="button button-secondary" to="/services">
+                Explore Services
+              </Link>
+            </div>
+            <ul className="home-hero-features" aria-label="Our approach">
+              <li>
+                <span className="home-feature-icon"><Icon name="shield" /></span>
+                <strong>Transparent<br />Process</strong>
+              </li>
+              <li>
+                <span className="home-feature-icon"><Icon name="bolt" /></span>
+                <strong>Quick<br />Response</strong>
+              </li>
+              <li>
+                <span className="home-feature-icon"><Icon name="people" /></span>
+                <strong>Community<br />Focused</strong>
+              </li>
             </ul>
-            <div className="actions">
-              <Link className="button button-primary" to="/loan-products">{slide.action} <span aria-hidden="true">→</span></Link>
-              <Link className="button button-secondary" to="/how-it-works">{slide.secondaryAction} <span aria-hidden="true">→</span></Link>
-            </div>
-            <p className="hero-tagline">{slide.tagline}</p>
-            <div className="hero-slider-controls" aria-label="Choose a loan slide">
-              <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide - 1)} aria-label="Previous loan slide">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
-              </button>
-              <div className="hero-slider-dots" role="group" aria-label="Loan slides">
-                {heroSlides.map((item, index) => (
-                  <button
-                    type="button"
-                    key={item.id}
-                    className={index === activeSlide ? 'hero-slider-dot active' : 'hero-slider-dot'}
-                    onClick={() => goToSlide(index)}
-                    aria-label={`Show ${item.label} slide`}
-                    aria-pressed={index === activeSlide}
-                  />
-                ))}
-              </div>
-              <button type="button" className="hero-slider-arrow" onClick={() => goToSlide(activeSlide + 1)} aria-label="Next loan slide">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
-              </button>
-              <span className="hero-slide-count" aria-hidden="true">0{activeSlide + 1} / 0{heroSlides.length}</span>
-            </div>
           </div>
 
-          <div className={`hero-art home-hero-art home-hero-art-${slide.id}`}>
-            <img key={slide.id} className="home-hero-image" src={slide.image} alt={slide.label} />
+          <div className="home-hero-art">
+            <img className="home-hero-mobile-photo" src={heroManImage} alt="Krotra representative smiling in dark green blazer" />
+            <aside className="home-impact-card" aria-label="Our Impact">
+              <p><span className="impact-dot" aria-hidden="true">✦</span> Our Impact</p>
+              {impactStats.map((stat, idx) => (
+                <div className="impact-row" key={stat.label}>
+                  <span className={`impact-icon${idx === 0 ? ' is-accent' : ''}`}><Icon name={stat.icon} /></span>
+                  <span>
+                    <strong>{stat.value}</strong>
+                    <small>{stat.label}</small>
+                  </span>
+                </div>
+              ))}
+            </aside>
           </div>
         </div>
       </section>
 
+      {/* 2. Floating 4-Column Highlights Bar */}
+      <div className="container home-highlights-wrap">
+        <section className="home-highlights" aria-label="Krotra highlights">
+          {highlights.map((item) => (
+            <article key={item.title}>
+              <span className="home-highlight-icon"><Icon name={item.icon} /></span>
+              <span>
+                <strong>{item.title}</strong>
+                <small>{item.copy}</small>
+              </span>
+            </article>
+          ))}
+        </section>
+      </div>
+
+      {/* 3. Our Services */}
       <section className="home-solutions-section" aria-labelledby="home-solutions-title">
         <div className="container home-sections-container">
           <div className="home-section-heading">
             <div>
-              <p className="eyebrow">Our Loan Solutions</p>
-              <h2 id="home-solutions-title">Financial Support for Every Life <span>Plan</span></h2>
+              <p className="eyebrow"><span aria-hidden="true">—</span> Our Services</p>
+              <h2 id="home-solutions-title">Comprehensive Financial Support Solutions</h2>
             </div>
-            <Link className="home-section-link" to="/loan-products">Explore All Loan Options <span aria-hidden="true">→</span></Link>
+            <Link className="home-section-link" to="/services">
+              View All Services <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <div className="home-loan-grid">
-            {loanOptions.map((loan) => (
-              <article className={`home-loan-card home-loan-card-${loan.tone}`} key={loan.title}>
-                <div className="card-img">
 
-                <img className="home-loan-card-image" src={loan.image} alt={loan.alt} />
+          <div className="home-service-grid">
+            {services.map((service, index) => (
+              <article className={`home-service-card home-service-card-${index + 1}`} key={service.title}>
+                <div className="home-service-copy">
+                  <span className="home-service-icon"><Icon name={service.icon} /></span>
+                  <h3>{service.title}</h3>
+                  <p>{service.copy}</p>
                 </div>
-                <div className="home-loan-card-content">
-                  <h3>{loan.title}</h3>
-                  <p>{loan.copy}</p>
-                  <Link to="/loan-products" className="home-apply-link">Apply Now <span aria-hidden="true">→</span></Link>
+                <Link className="home-service-arrow" to={service.route} aria-label={`Explore ${service.title}`}>
+                  <span aria-hidden="true">→</span>
+                </Link>
+                <div className="home-service-portrait">
+                  <img src={service.image} alt={service.title} loading="lazy" />
                 </div>
               </article>
             ))}
@@ -218,150 +309,249 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-finance-section" aria-label="EMI calculator and Krotra benefits">
+      {/* 4. EMI Calculator & Why Choose Krotra */}
+      <section className="home-finance-section" aria-label="EMI calculator and benefits">
         <div className="container home-sections-container home-finance-grid">
           <div className="home-emi-card">
             <div className="home-emi-heading">
-              <span className="home-emi-icon" aria-hidden="true">▦</span>
+              <span className="home-emi-icon"><Icon name="calculator" /></span>
               <div>
                 <h2>EMI Calculator</h2>
-                <p>Adjust your amount and repayment term.</p>
+                <p>Calculate your weekly or monthly repayment</p>
               </div>
             </div>
-            <div className="home-emi-ranges">
-              <div className="home-emi-range-group">
-                <div className="home-emi-range-labels">
-                  <label htmlFor="home-loan-amount">Loan Amount</label>
-                  <output htmlFor="home-loan-amount" aria-live="polite">₹{amount.toLocaleString('en-IN')}</output>
-                </div>
-                <input
-                  className="home-emi-range"
-                  id="home-loan-amount"
-                  type="range"
-                  min="100000"
-                  max="4000000"
-                  step="25000"
-                  value={amount}
-                  style={{ '--range-progress': `${((amount - 100000) / 3900000) * 100}%` }}
-                  onChange={(event) => setAmount(Number(event.target.value))}
-                  aria-valuetext={`₹${amount.toLocaleString('en-IN')}`}
-                />
-                <div className="home-emi-range-limits"><span>₹1,00,000</span><span>₹40,00,000</span></div>
-              </div>
 
-              <div className="home-emi-range-group">
-                <div className="home-emi-range-labels">
-                  <label htmlFor="home-loan-tenure">Loan Tenure</label>
-                  <output htmlFor="home-loan-tenure" aria-live="polite">{months} {months === 1 ? 'Month' : 'Months'}</output>
-                </div>
+            <div className="home-emi-input-grid">
+              <label htmlFor="home-loan-amount-input">
+                Loan Amount
                 <input
-                  className="home-emi-range"
+                  id="home-loan-amount-input"
+                  type="text"
+                  inputMode="numeric"
+                  value={`₹${amount.toLocaleString('en-IN')}`}
+                  onChange={handleAmountInput}
+                  aria-label="Loan Amount"
+                />
+              </label>
+              <label htmlFor="home-loan-tenure">
+                Tenure
+                <select
                   id="home-loan-tenure"
-                  type="range"
-                  min="1"
-                  max="12"
-                  step="1"
                   value={months}
-                  style={{ '--range-progress': `${((months - 1) / 11) * 100}%` }}
                   onChange={(event) => setMonths(Number(event.target.value))}
-                  aria-valuetext={`${months} ${months === 1 ? 'month' : 'months'}`}
-                />
-                <div className="home-emi-range-limits"><span>1 Month</span><span>12 Months</span></div>
+                >
+                  {[6, 12, 18, 24, 36].map((value) => (
+                    <option value={value} key={value}>{value} Months</option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div className="home-emi-field">
+              <input
+                id="home-loan-amount"
+                type="range"
+                min={minAmount}
+                max={maxAmount}
+                step="5000"
+                value={amount}
+                style={{ '--range-progress': `${amountProgress}%` }}
+                onChange={(event) => setAmount(Number(event.target.value))}
+                aria-label="Loan Amount Slider"
+              />
+            </div>
+
+            <div className={`home-emi-summary${emiCalculated ? ' is-highlighted' : ''}`} aria-live="polite">
+              <div>
+                <span>Weekly EMI</span>
+                <strong>₹{weeklyEmi.toLocaleString('en-IN')}</strong>
+              </div>
+              <div>
+                <span>Total Interest</span>
+                <strong>₹{totalInterest.toLocaleString('en-IN')}</strong>
+              </div>
+              <div>
+                <span>Total Repayment</span>
+                <strong>₹{totalRepayment.toLocaleString('en-IN')}</strong>
               </div>
             </div>
 
-            <div className="home-emi-summary" aria-live="polite">
-              <div className="home-emi-summary-row"><span>Pay Monthly</span><strong>₹{monthlyEmi.toLocaleString('en-IN')}</strong></div>
-              <div className="home-emi-summary-row"><span>Term of Use</span><strong>{months} {months === 1 ? 'Month' : 'Months'}</strong></div>
-              <div className="home-emi-summary-row"><span>Total Pay Back</span><strong>₹{totalRepayment.toLocaleString('en-IN')}</strong></div>
-              <Link className="home-emi-apply" to="/loan-products">Apply For Loan <span aria-hidden="true">→</span></Link>
-              <p className="home-emi-disclaimer">Estimate at {interestRate}% p.a. Actual rates and terms may vary.</p>
-            </div>
+            <button
+              type="button"
+              className="home-emi-button"
+              onClick={() => {
+                setEmiCalculated(true);
+                window.setTimeout(() => setEmiCalculated(false), 600);
+              }}
+            >
+              Calculate EMI <span aria-hidden="true">→</span>
+            </button>
           </div>
 
           <div className="home-why-card">
             <div className="home-why-content">
               <h2>Why Choose <span>Krotra?</span></h2>
               <ul>
-                {whyChoose.map(([icon, title, copy]) => (
-                  <li key={title}>
-                    <span className="home-why-icon" aria-hidden="true">{icon}</span>
-                    <span><strong>{title}</strong><small>{copy}</small></span>
+                {whyChoose.map((item) => (
+                  <li key={item.title}>
+                    <span><Icon name={item.icon} /></span>
+                    <div>
+                      <strong>{item.title}</strong>
+                      <small>{item.copy}</small>
+                    </div>
                   </li>
                 ))}
               </ul>
             </div>
-            <img className="home-why-image" src={supportWomanImage} alt="Krotra customer support representative" />
-          </div>
-        </div>
-      </section>
-
-      <section className="home-process-section" aria-labelledby="home-process-title">
-        <div className="container home-process-bar">
-          <div className="home-process-intro">
-            <h2 id="home-process-title">A Simple<br />Loan Process</h2>
-            <p>Get your loan in a few easy steps.</p>
-          </div>
-          <ol className="home-process-steps">
-            {steps.map(([icon, title, copy]) => (
-              <li key={title}>
-                <span className="home-process-icon" aria-hidden="true">{icon}</span>
-                <span><strong>{title}</strong><small>{copy}</small></span>
-              </li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section className="home-reviews-section" aria-labelledby="home-reviews-title">
-        <div className="container home-sections-container">
-          <div className="home-reviews-heading">
-            <p className="eyebrow">Customer Reviews</p>
-            <h2 id="home-reviews-title">What Our Customers Say</h2>
-            <p>Real experiences from people who have trusted Krotra for their financial needs.</p>
-          </div>
-          <div className="home-reviews-row">
-            <button type="button" className="home-review-arrow" aria-label="Previous reviews" onClick={() => setReviewOffset((reviewOffset + reviews.length - 1) % reviews.length)}>‹</button>
-            <div className="home-review-grid">
-              {reviews.map((_, index) => {
-                const review = reviews[(index + reviewOffset) % reviews.length];
-                return (
-                  <article className="home-review-card" key={review.name}>
-                    <span className="home-review-quote" aria-hidden="true">“</span>
-                    <p className="home-review-copy">“{review.quote}”</p>
-                    <span className="home-review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span>
-                    <div className="home-review-author">
-                      <img src={review.image} alt="" />
-                      <span><strong>{review.name}</strong><small>{review.product}</small></span>
-                    </div>
-                  </article>
-                );
-              })}
+            <div className="home-why-art">
+              <img src={supportWomanImage} alt="Krotra customer support representative" loading="lazy" />
             </div>
-            <button type="button" className="home-review-arrow" aria-label="Next reviews" onClick={() => setReviewOffset((reviewOffset + 1) % reviews.length)}>›</button>
           </div>
         </div>
       </section>
 
-      <section className="home-partners-section" aria-labelledby="home-partners-title">
+      {/* 5. How It Works */}
+      <section className="home-process-section" aria-labelledby="home-process-title">
         <div className="container home-sections-container">
-          <div className="home-partners-heading">
-            <p className="eyebrow">Our Partners</p>
-            <h2 id="home-partners-title">Trusted Financial Partners</h2>
-            <p>We work with leading financial institutions to bring you better loan options and services.</p>
+          <div className="home-process-bar">
+            <div className="home-process-intro">
+              <h2 id="home-process-title">How It Works</h2>
+              <p>A simple and transparent process to get financial support.</p>
+            </div>
+            <ol className="home-process-steps">
+              {processSteps.map((step, index) => (
+                <li key={step.title}>
+                  <span className="home-process-icon"><Icon name={step.icon} /></span>
+                  <strong>{step.title}</strong>
+                  <small>{step.copy}</small>
+                  {index < processSteps.length - 1 && (
+                    <b className="home-process-arrow" aria-hidden="true">→</b>
+                  )}
+                </li>
+              ))}
+            </ol>
           </div>
-          <div className="home-partner-grid">
-            <div className="home-partner-track">
-              {[0, 1].map((copy) => (
-                <div className="home-partner-group" key={`partner-group-${copy}`} aria-hidden={copy === 1}>
-                  {partners.map(([name, image]) => (
-                    <div className="home-partner-logo" key={name}>
-                      <img src={image} alt={name} />
-                    </div>
-                  ))}
+        </div>
+      </section>
+
+      {/* 6. Manage Your Loan Anytime, Anywhere */}
+      <section className="home-app-section" aria-labelledby="home-app-title">
+        <div className="container home-sections-container">
+          <div className="home-app-banner">
+            <div className="home-app-phones" aria-hidden="true">
+              <div className="home-app-phone home-app-phone-back">
+                <div className="phone-topbar">krotra</div>
+                <div className="phone-screen-body">
+                  <img src={carCardImage} alt="" />
+                  <div className="phone-tile"><b>EMI Schedule</b><span>Weekly On Track</span></div>
+                  <div className="phone-tile"><b>Make Payment</b><span>UPI / Auto Debit</span></div>
+                  <div className="phone-tile"><b>Statements</b><span>Download PDF</span></div>
                 </div>
+              </div>
+              <div className="home-app-phone home-app-phone-front">
+                <div className="phone-topbar">krotra</div>
+                <div className="phone-hero-card">
+                  <span>Your Loan</span>
+                  <strong>₹50,000</strong>
+                </div>
+                <div className="phone-screen-body">
+                  <img src={homeCardImage} alt="" />
+                  <div className="phone-tile"><b>EMI Schedule</b><span>Next: ₹1,115</span></div>
+                  <div className="phone-tile"><b>Make Payment</b><span>Instant Pay</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="home-app-copy">
+              <h2 id="home-app-title">Manage Your Loan<br />Anytime, Anywhere</h2>
+              <p>Track loans, pay EMIs, view statements and get updates on the Krotra App.</p>
+            </div>
+
+            <div className="home-app-badges">
+              <Link className="store-badge" to="/contact" aria-label="Get it on Google Play">
+                <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                  <path fill="#4285F4" d="M3.6 2.3A1.5 1.5 0 0 0 3 3.5v17a1.5 1.5 0 0 0 .6 1.2l9.6-9.7L3.6 2.3Z" />
+                  <path fill="#34A853" d="m13.2 12 3.2-3.2-10.7-6A1.5 1.5 0 0 0 3.6 2.3L13.2 12Z" />
+                  <path fill="#FBBC05" d="M19.8 10.7 16.4 8.8 13.2 12l3.2 3.2 3.4-1.9a1.5 1.5 0 0 0 0-2.6Z" />
+                  <path fill="#EA4335" d="m3.6 21.7 2.1-.5 10.7-6L13.2 12l-9.6 9.7Z" />
+                </svg>
+                <span><small>GET IT ON</small><strong>Google Play</strong></span>
+              </Link>
+              <Link className="store-badge" to="/contact" aria-label="Download on the App Store">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+                  <path d="M16.7 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2.1-1.5 2.5-.4 6.3 1 8.3.7 1 1.5 2.1 2.6 2.1 1 0 1.4-.7 2.7-.7 1.3 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3 0 0-2.2-.8-2.2-3.4Zm-2.1-6.2c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.5-1.2Z" />
+                </svg>
+                <span><small>Download on the</small><strong>App Store</strong></span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 7. What Our Beneficiaries Say */}
+      <section className="home-testimonials-section" aria-labelledby="home-testimonials-title">
+        <div className="container home-sections-container">
+          <div className="home-lined-heading">
+            <span aria-hidden="true" />
+            <h2 id="home-testimonials-title">What Our Beneficiaries Say</h2>
+            <span aria-hidden="true" />
+          </div>
+
+          <div className="home-testimonials-wrap">
+            <button
+              type="button"
+              className="testimonial-nav-btn"
+              onClick={() => setTestimonialOffset((prev) => (prev - 1 + testimonials.length) % testimonials.length)}
+              aria-label="Previous testimonial"
+            >
+              ‹
+            </button>
+
+            <div className="home-testimonials-grid">
+              {visibleTestimonials.map((item) => (
+                <article className="home-testimonial-card" key={item.name}>
+                  <p className="testimonial-quote">{item.quote}</p>
+                  <div className="testimonial-footer">
+                    <div className="testimonial-author">
+                      <img src={item.avatar} alt={item.name} loading="lazy" />
+                      <div>
+                        <strong>{item.name}</strong>
+                        <small>{item.role}</small>
+                      </div>
+                    </div>
+                    <span className="testimonial-stars" aria-label="5 out of 5 stars">★★★★★</span>
+                  </div>
+                </article>
               ))}
             </div>
+
+            <button
+              type="button"
+              className="testimonial-nav-btn"
+              onClick={() => setTestimonialOffset((prev) => (prev + 1) % testimonials.length)}
+              aria-label="Next testimonial"
+            >
+              ›
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. Our Banking & Service Partners */}
+      <section className="home-partners-section" aria-labelledby="home-partners-title">
+        <div className="container home-sections-container">
+          <div className="home-lined-heading home-lined-heading-sm">
+            <span aria-hidden="true" />
+            <h2 id="home-partners-title">Our Banking &amp; Service Partners</h2>
+            <span aria-hidden="true" />
+          </div>
+
+          <div className="home-partners-grid">
+            {partners.map((partner) => (
+              <div className="home-partner-card" key={partner.name}>
+                <img src={partner.logo} alt={partner.name} loading="lazy" />
+              </div>
+            ))}
           </div>
         </div>
       </section>

@@ -30,14 +30,20 @@ export default function HowItWorksPage() {
         </div>
       </section>
 
-      <div className="how-content">
+      
         <section className="how-process-section" aria-labelledby="how-process-title">
-          <p className="eyebrow">Our loan process</p>
-          <h2 id="how-process-title">A Simple 4-Step Process</h2>
-          <p className="how-section-intro">A general guide to the steps a finance provider may follow.</p>
-          <div className="how-steps-grid">{steps.map(([number, title, copy], index) => <article className="how-step-card" key={number}><span className="how-step-number">{number}</span><span className={`how-step-icon how-step-icon-${index + 1}`} aria-hidden="true">{['⌕', '⇧', '▤', '↗'][index]}</span><h3>{title}</h3><p>{copy}</p>{index < steps.length - 1 && <span className="how-step-arrow" aria-hidden="true">→</span>}</article>)}</div>
-          <p className="how-disclaimer"><strong>For now:</strong> This website is informational and online applications are not open. Contacting Krotra does not submit an application or trigger a credit check.</p>
-        </section>
+          <div className="container">
+            <div className="how-process-inner">
+                <p className="eyebrow">Our loan process</p>
+                <h2 id="how-process-title">A Simple 4-Step Process</h2>
+                <p className="how-section-intro">A general guide to the steps a finance provider may follow.</p>
+                <div className="how-steps-grid">{steps.map(([number, title, copy], index) => <article className="how-step-card" key={number}><span className="how-step-number">{number}</span><span className={`how-step-icon how-step-icon-${index + 1}`} aria-hidden="true">{['⌕', '⇧', '▤', '↗'][index]}</span><h3>{title}</h3><p>{copy}</p>{index < steps.length - 1 && <span className="how-step-arrow" aria-hidden="true">→</span>}</article>)}</div>
+                <p className="how-disclaimer"><strong>For now:</strong> This website is informational and online applications are not open. Contacting Krotra does not submit an application or trigger a credit check.</p>
+              
+            </div>
+          </div>
+          </section>  
+         
 
         <section className="how-info-grid" aria-label="General eligibility criteria and document examples">
           <article className="how-info-panel how-eligibility-panel"><p className="eyebrow">Eligibility criteria</p><h2>Basic Eligibility</h2><p className="how-info-intro">General criteria may vary by loan type and lender.</p><ul><li><b aria-hidden="true">✓</b><span><strong>Age:</strong> Set by the finance provider.</span></li><li><b aria-hidden="true">✓</b><span><strong>Income:</strong> A regular source of income may be required.</span></li><li><b aria-hidden="true">✓</b><span><strong>Credit profile:</strong> Reviewed by the provider.</span></li><li><b aria-hidden="true">✓</b><span><strong>Residence:</strong> Valid address and residency proof may be requested.</span></li></ul><span className="how-panel-illustration" aria-hidden="true">✓</span></article>
@@ -54,7 +60,7 @@ export default function HowItWorksPage() {
           <div className="how-cta-contact"><a href="tel:+919888891465"><span aria-hidden="true">☎</span><span><strong>Call Us</strong><small>9888891465</small></span></a><a href="mailto:help@krotramicroservices.com"><span aria-hidden="true">✉</span><span><strong>Email Us</strong><small>help@krotramicroservices.com</small></span></a><Link className="button button-gold" to="/contact">Contact Krotra <span aria-hidden="true">›</span></Link></div>
           <img src={supportWomanImage} alt="Krotra support team member" />
         </section>
-      </div>
+     
     </main>
   );
 }
