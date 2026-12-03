@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import heroManImage from '../../assets/home/hero-man.jpg';
 import supportWomanImage from '../../assets/home/support-woman.png';
@@ -163,6 +163,14 @@ export default function HomePage() {
   const [months, setMonths] = useState(12);
   const [emiCalculated, setEmiCalculated] = useState(false);
   const [testimonialOffset, setTestimonialOffset] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setTestimonialOffset((current) => (current + 1) % testimonials.length);
+    }, 4500);
+
+    return () => window.clearInterval(timer);
+  }, []);
 
   const { weeklyEmi, totalInterest, totalRepayment } = calculateLoanBreakdown(amount, months);
   const minAmount = 10000;
@@ -546,12 +554,14 @@ export default function HomePage() {
             <span aria-hidden="true" />
           </div>
 
-          <div className="home-partners-grid">
-            {partners.map((partner) => (
-              <div className="home-partner-card" key={partner.name}>
-                <img src={partner.logo} alt={partner.name} loading="lazy" />
-              </div>
-            ))}
+          <div className="home-partners-marquee" aria-label="Our banking and service partners">
+            <div className="home-partners-grid">
+              {[...partners, ...partners].map((partner, index) => (
+                <div className="home-partner-card" key={`${partner.name}-${index}`}>
+                  <img src={partner.logo} alt={partner.name} loading="lazy" />
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>

@@ -82,6 +82,13 @@
 }
 
 @media (min-width: 650px) and (max-width: 991.98px) {
+  html body .site-shell .site-header-wrap .top-bar.top-bar-hidden {
+    height: 0;
+    max-height: 0;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+
   html body .site-shell .site-header-wrap .top-bar {
     height: 28px;
     max-height: 28px;
@@ -243,6 +250,10 @@ html[data-theme="dark"] #main-content + .site-footer {
 
 #root h1 {
   font-size: 40px !important;
+}
+
+#root h2 {
+  font-size: 20px !important;
 }
 
 

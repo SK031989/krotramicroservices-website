@@ -137,7 +137,7 @@ export default function ContactPage() {
       </div>
 
      
-        <section className="contact-message-section" aria-labelledby="contact-message-title">
+        <section className="contact-message-section py-5" aria-labelledby="contact-message-title">
           <div className="container">
             <div className="contact-section-heading">
               <p className="contact-eyebrow">Get in touch</p>
@@ -238,7 +238,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="contact-location-section" aria-label="Office address and map">
+        <section className="contact-location-section py-5" aria-label="Office address and map">
           <div className="container">
             <div className="contact-location-grid">
               <article className="contact-address-card" aria-labelledby="contact-address-title">
@@ -265,7 +265,7 @@ export default function ContactPage() {
           </div>
         </section>
 
-        <section className="contact-features-section" aria-labelledby="contact-features-title">
+        <section className="contact-features-section py-5" aria-labelledby="contact-features-title">
           <div className="container">
             <div className="contact-section-heading">
               <p className="contact-eyebrow">The Krotra experience</p>
