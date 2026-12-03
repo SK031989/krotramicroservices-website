@@ -167,7 +167,7 @@
     padding: 0 12px;
     border-right: 1px solid #e4e9e1;
     color: #174b37;
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 800;
 }
 .about-highlights > span:first-child {
@@ -229,7 +229,7 @@
 .about-value-card p,
 .about-value-card ul {
     margin: 0;
-    font-size: 10px;
+    font-size: 14px;
     line-height: 1.45;
 }
 .about-value-card ul {
@@ -271,7 +271,7 @@
     font-size: 17px;
 }
 .about-impact span {
-    font-size: 10px;
+    font-size: 14px;
 }
 .about-team {
     margin-top: 27px;
@@ -323,12 +323,12 @@
 .about-team-card strong {
     display: block;
     color: #157049;
-    font-size: 9px;
+    font-size: 14px;
 }
 .about-team-card p {
     margin: 9px 0 0;
     color: #4c6257;
-    font-size: 9px;
+    font-size: 14px;
     line-height: 1.45;
 }
 .team-linkedin {
@@ -342,7 +342,7 @@
     border-radius: 3px;
     background: #07613f;
     color: #fff;
-    font-size: 10px;
+    font-size: 14px;
     font-weight: 800;
 }
 .about-slider-dots {
@@ -395,7 +395,7 @@
 .about-journey-cta p {
     margin: 2px 0 0;
     color: #d4ecdb;
-    font-size: 10px;
+    font-size: 14px;
 }
 .about-journey-cta a {
     margin-left: auto;
@@ -473,11 +473,7 @@ html[data-theme="dark"] .about-highlights > span {
     padding: 28px 0;
 }
 
-#main-content main.about-page > .about-mockup-hero,
-#main-content main.about-page > .about-content > section {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-}
+
 @media (max-width: 650px) {
     .about-hero-grid {
         height: auto;
@@ -690,6 +686,206 @@ html[data-theme="dark"] .about-highlights > span {
     }
 
     .about-impact > div:last-child {
+        border-bottom: 0;
+    }
+}
+
+/* Full-width sections with the shared container kept inside each section. */
+.about-content {
+    width: 100%;
+    max-width: none;
+    padding: 0;
+}
+
+.about-content > section {
+    width: 100%;
+}
+
+.about-story {
+    display: block;
+    margin: 0;
+    padding: 28px 0;
+}
+
+.about-story-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+    align-items: center;
+    gap: 34px;
+}
+
+.about-values {
+    display: block;
+    margin: 0;
+    padding: 22px 0;
+}
+
+.about-values > .container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.about-impact {
+    display: block;
+    margin: 0;
+    padding: 18px 0;
+    border-radius: 0;
+    background: transparent;
+}
+
+.about-impact > .container {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding: 13px 20px;
+    border-radius: 15px;
+    background: #f3f8f0;
+    border: 0;
+}
+
+.about-impact > .container > div {
+    display: grid;
+    grid-template-columns: 35px minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr;
+    align-items: center;
+    padding: 0 17px;
+    border-right: 1px solid #dce7dc;
+}
+
+.about-impact > .container > div:last-child {
+    border-right: 0;
+}
+
+.about-team {
+    margin: 0;
+    padding: 28px 0;
+}
+
+.about-journey-cta {
+    margin: 0;
+    border-radius: 0;
+}
+
+.about-journey-cta > .container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 112px;
+    overflow: hidden;
+    padding-top: 13px;
+    padding-bottom: 13px;
+}
+
+.about-journey-cta-image {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 190px;
+    height: 112px;
+    object-fit: cover;
+    object-position: center;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+#main-content main.about-page .about-content p {
+    font-size: 14px !important;
+    line-height: 1.5;
+}
+
+#main-content main.about-page .about-content h2 {
+    font-size: 40px !important;
+    line-height: 1.1;
+}
+
+#main-content main.about-page .about-content h3 {
+    font-size: 20px;
+}
+
+@media (max-width: 900px) {
+    .about-values > .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-value-card.values {
+        grid-column: 1 / -1;
+    }
+
+    .about-impact > .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .about-impact > .container > div:nth-child(2) {
+        border-right: 0;
+    }
+
+    #main-content main.about-page .about-content h2 {
+        font-size: 32px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .about-story-inner,
+    .about-values > .container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-value-card.values {
+        grid-column: auto;
+    }
+
+    .about-impact > .container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-impact > .container > div,
+    .about-impact > .container > div:nth-child(2) {
+        border-right: 0;
+    }
+
+    #main-content main.about-page .about-content p {
+        font-size: 12px !important;
+    }
+
+    #main-content main.about-page .about-content h2 {
+        font-size: 20px !important;
+    }
+
+    #main-content main.about-page .about-content h3 {
+        font-size: 18px;
+    }
+
+    .about-journey-cta > .container {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 16px 12px;
+    }
+
+    .about-journey-cta-image {
+        width: 140px;
+        height: 100%;
+        opacity: 0.22;
+    }
+
+    .about-journey-cta a {
+        margin-left: 50px;
+    }
+}
+
+@media (max-width: 420px) {
+    .about-impact > .container {
+        grid-template-columns: 1fr;
+    }
+
+    .about-impact > .container > div {
+        border-right: 0;
+        border-bottom: 1px solid #dce7dc;
+        padding: 8px 4px;
+    }
+
+    .about-impact > .container > div:last-child {
         border-bottom: 0;
     }
 }

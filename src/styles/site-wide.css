@@ -8,13 +8,7 @@
   width: 100%;
 }
 
-#main-content main > section,
-#main-content main > .about-content > section,
-#main-content main > .content-body > section,
-#main-content main > .content-body .legal-sections > section {
-  padding-top: 50px !important;
-  padding-bottom: 50px !important;
-}
+
 
 #main-content + .site-footer {
   display: block;
