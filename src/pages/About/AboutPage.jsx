@@ -37,8 +37,8 @@ export default function AboutPage() {
             <div className="container about-container about-hero-grid">
               <div className="about-hero-copy">
                 <p className="about-pill">About Krotra</p>
-                <h1 id="about-title">About Us</h1>
-                <h2>A Trusted Partner for <em>Inclusive Financial Growth</em></h2>
+              
+                <h1 id="about-title">A Trusted Partner for <span className='goldColor'>Inclusive Financial Growth</span></h1>
                 <p>Krotra Micro Service Foundation is a Section 8 not-for-profit organization 
                   dedicated to financial inclusion, entrepreneurship and community development 
                   across Jammu & Kashmir, with a focus on Kathua.
@@ -48,7 +48,7 @@ export default function AboutPage() {
                   </a>
                   <a className="about-outline-button" href="#team">Meet Our Team</a>
                 </div>
-              </div>
+               </div>
             </div>
           </div>
           <div className="about-hero-art">
@@ -56,10 +56,11 @@ export default function AboutPage() {
             <img src={aboutHeroBanner} alt="Krotra team member in the Krotra office" />
           </div>
       
-    </section>
+      </section>
 
       <div className="container about-container about-content">
-        <section className="about-story" id="journey" aria-labelledby="journey-title"><div className="about-story-visual"><img src={facilityImage} alt="Krotra Micro Service Foundation office building" /></div><div className="about-story-copy"><p className="about-kicker">— Our Story</p><h2 id="journey-title">The Krotra Journey</h2><p>Krotra Micro Service Foundation was established with a clear vision — to make financial services more accessible, responsible and people-centric. We work at the grassroots level to support individuals, families, women, small businesses and communities with reliable and affordable financial solutions, along with capacity building and livelihood support.</p><div className="about-highlights"><span><Icon>♧</Icon>Inclusive Finance</span><span><Icon>♧</Icon>Community Development</span><span><Icon>▥</Icon>Sustainable Growth</span></div></div></section>
+        <section className="about-story" id="journey" aria-labelledby="journey-title">
+          <div className="about-story-visual"><img src={facilityImage} alt="Krotra Micro Service Foundation office building" /></div><div className="about-story-copy"><p className="about-kicker">— Our Story</p><h2 id="journey-title">The Krotra Journey</h2><p>Krotra Micro Service Foundation was established with a clear vision — to make financial services more accessible, responsible and people-centric. We work at the grassroots level to support individuals, families, women, small businesses and communities with reliable and affordable financial solutions, along with capacity building and livelihood support.</p><div className="about-highlights"><span><Icon>♧</Icon>Inclusive Finance</span><span><Icon>♧</Icon>Community Development</span><span><Icon>▥</Icon>Sustainable Growth</span></div></div></section>
         <section className="about-values" aria-label="Our mission, vision and values"><article className="about-value-card mission"><Icon>◉</Icon><div><h3>Our Mission</h3><p>To provide accessible and responsible financial support, promote livelihood opportunities and enable economic empowerment in the communities we serve.</p></div></article><article className="about-value-card vision"><Icon>◉</Icon><div><h3>Our Vision</h3><p>To build a financially inclusive and self-reliant society where every individual has the opportunity to grow with dignity.</p></div></article><article className="about-value-card values"><Icon>◇</Icon><div><h3>Our Values</h3><ul><li>People First</li><li>Transparency &amp; Trust</li><li>Ethical Practices</li><li>Community Impact</li><li>Sustainable Development</li></ul></div></article></section>
         <section className="about-impact" aria-label="Krotra impact statistics"><div><Icon>♧</Icon><strong>10,000+</strong><span>People Supported</span></div><div><Icon>♧</Icon><strong>2,500+</strong><span>Micro Loans Facilitated</span></div><div><Icon>▣</Icon><strong>850+</strong><span>Small Businesses Enabled</span></div><div><Icon>⌖</Icon><strong>50+</strong><span>Communities Reached</span></div></section>
         <section className="about-team" id="team" aria-labelledby="team-title"><p className="about-kicker">— Our Team</p><h2 id="team-title">Meet Our Leadership Team</h2><p className="about-section-intro">A dedicated team of professionals committed to financial inclusion and community development.</p><div className="about-team-viewport"><div className="about-team-track" style={{ '--team-index': activeTeam }}>{team.map((member) => <article className="about-team-card" key={member.name}><img src={member.image} alt={member.name} /><div className="about-team-card-body"><h3>{member.name}</h3><strong>{member.role}</strong><span className="team-linkedin">in</span><p>{member.copy}</p></div></article>)}</div></div><div className="about-slider-dots" aria-label="Team slider controls">{[0, 1, 2].map((dot) => <button type="button" key={dot} className={activeTeam === dot ? 'active' : ''} onClick={() => setActiveTeam(dot)} aria-label={`Show team slide ${dot + 1}`} />)}</div></section>

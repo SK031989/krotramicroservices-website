@@ -73,6 +73,45 @@
 .color-green {
   color: var(--color-green);
 }
+.goldColor {
+	color: #ea8f09;
+}
+
+
+.container{
+  max-width:1500px !important;
+}
+
+@media (max-width:1599px) {
+  .container{
+    max-width:1400px !important;
+  }
+}
+
+@media (max-width:1499px) {
+  .container{
+    max-width:1300px !important;
+  }
+}
+
+@media (max-width:1399px) {
+  .container{
+    max-width:1200px !important;
+  }
+}
+
+@media (max-width:1299px) {
+  .container{
+    max-width:1170px !important;
+  }
+}
+
+@media (max-width:1199px) {
+  .container{
+    max-width:970px !important;
+  }
+}
+
 
 @media (max-width: 991px) {
   .container{

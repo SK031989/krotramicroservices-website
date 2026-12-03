@@ -8,10 +8,13 @@
 	left: 0;
 	top: 0;
 	width: 100%;
+	background: #ffffff63;
+	z-index: 1;
+	height: 100%;
 }
 .about-hero-art {
 	display: block;
-	height: 600px;
+	height: 500px;
 }
 .about-hero-art >img {
     display: block;
@@ -19,9 +22,6 @@
     height: 100%;
     object-fit: cover;
    
-}
-.about-container {
-    max-width: 1180px;
 }
 .about-mockup-hero {
     position: relative;
@@ -71,10 +71,10 @@
     font-style: normal;
 }
 .about-hero-copy > p:not(.about-pill) {
-    max-width: 340px;
+   
     margin: 0;
     color: #38594c;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.5;
 }
 .about-hero-actions {
@@ -145,14 +145,14 @@
     margin: 0;
     color: #073e2f;
     font-family: Manrope, sans-serif;
-    font-size: 28px;
+    font-size:34px;
     letter-spacing: -0.05em;
     line-height: 1.1;
 }
 .about-story-copy > p:not(.about-kicker) {
     margin: 8px 0 0;
     color: #435a50;
-    font-size: 12px;
+    font-size: 14px;
     line-height: 1.55;
 }
 .about-highlights {
@@ -551,4 +551,145 @@ html[data-theme="dark"] .about-highlights > span {
 }
 @media (max-width: 650px) {
  
+}
+
+/* Responsive About layout: every wrapper uses the shared Bootstrap container. */
+.about-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 42%) minmax(0, 58%);
+    align-items: stretch;
+    min-height: clamp(320px, 29.3vw, 484px);
+    height: auto;
+}
+
+.about-hero-copy {
+    align-self: center;
+    min-width: 0;
+    padding: 28px 0;
+}
+
+
+
+.about-content {
+    padding-top: 28px;
+    padding-bottom: 30px;
+}
+
+@media (max-width: 900px) {
+    .about-values {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .about-value-card.values {
+        grid-column: 1 / -1;
+    }
+
+    .about-impact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .about-impact > div:nth-child(2) {
+        border-right: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .about-hero-grid {
+        grid-template-columns: 1fr;
+        min-height: 0;
+    }
+
+    .about-hero-copy {
+        padding: 30px 0 24px;
+    }
+
+    .about-hero-copy h1 {
+        font-size: clamp(38px, 11vw, 52px);
+    }
+
+    .about-hero-copy h2 {
+        max-width: 100%;
+        font-size: clamp(21px, 6vw, 26px);
+    }
+
+    .about-hero-copy > p:not(.about-pill) {
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+
+
+
+
+    .about-story,
+    .about-values {
+        grid-template-columns: 1fr;
+    }
+
+    .about-value-card.values {
+        grid-column: auto;
+    }
+
+    .about-impact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 14px;
+    }
+
+    .about-impact > div,
+    .about-impact > div:nth-child(2) {
+        border-right: 0;
+    }
+
+    .about-team-track {
+        grid-auto-columns: 100%;
+    }
+
+    .about-team-card > img {
+        height: 210px;
+    }
+
+    .about-journey-cta {
+        align-items: flex-start;
+        flex-wrap: wrap;
+        padding: 16px;
+    }
+
+    .about-journey-cta a {
+        margin-left: 50px;
+    }
+}
+
+@media (max-width: 420px) {
+    .about-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .about-primary-button,
+    .about-outline-button {
+        justify-content: center;
+    }
+
+    .about-highlights {
+        gap: 5px;
+    }
+
+    .about-highlights > span {
+        padding: 0 4px;
+        font-size: 9px;
+    }
+
+    .about-impact {
+        grid-template-columns: 1fr;
+    }
+
+    .about-impact > div {
+        border-bottom: 1px solid #dce7dc;
+        padding: 8px 4px;
+    }
+
+    .about-impact > div:last-child {
+        border-bottom: 0;
+    }
 }
