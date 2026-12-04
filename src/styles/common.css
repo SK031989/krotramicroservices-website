@@ -80,6 +80,7 @@
 
 .container{
   max-width:1500px !important;
+  padding-inline:15px !important;
 }
 
 @media (max-width:1599px) {

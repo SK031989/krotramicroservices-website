@@ -80,17 +80,30 @@ export default function Header() {
     return (
         <header className={`site-header-wrap${scrolled ? ' scrolled' : ''}`}>
             {/* ── Top bar ─────────────────────────────── */}
-            <div className={`top-bar py-2 py-md-0${scrolled ? ' top-bar-hidden' : ''}`}>
-                <div className="container top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
-                    <div className="top-bar-contact d-flex flex-wrap align-items-center">
-                        <a href="tel:+919888891465" className="d-inline-flex align-items-center gap-2 text-decoration-none">
-                            <i className="bi bi-telephone" aria-hidden="true" />
-                            <span>9888891465</span>
-                        </a>
-                        <a href="mailto:help@krotramicroservices.com" className="d-inline-flex align-items-center gap-2 text-decoration-none">
-                            <i className="bi bi-envelope" aria-hidden="true" />
-                            <span>help@krotramicroservices.com</span>
-                        </a>
+            <div className={`top-bar  py-md-0${scrolled ? ' top-bar-hidden' : ''}`}>
+                <div className='container'>
+                    <div className="top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
+                        <div className="top-bar-contact d-flex flex-wrap align-items-center w-auto">
+                            <a href="tel:+919888891465" className="d-inline-flex align-items-center gap-2 text-decoration-none">
+                                <i className="bi bi-telephone" aria-hidden="true" />
+                                <span>9888891465</span>
+                            </a>
+                            <a href="mailto:help@krotramicroservices.com" className="d-inline-flex align-items-center gap-2 text-decoration-none">
+                                <i className="bi bi-envelope" aria-hidden="true" />
+                                <span>help@krotramicroservices.com</span>
+                            </a>
+                        </div>
+                        <div className="top-bar-tools ms-0">
+                            <button
+                                className="theme-toggle"
+                                type="button"
+                                onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
+                                aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                                title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+                            >
+                                <i className={`bi ${theme === 'light' ? 'bi-moon' : 'bi-sun'}`} aria-hidden="true" />
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -172,15 +185,6 @@ export default function Header() {
                                 <a className="button button-primary header-login" href={portalUrl}>
                                     Login <i className="bi bi-arrow-up-right" aria-hidden="true" />
                                 </a>
-                                <button
-                                    className="theme-toggle d-inline-flex align-items-center justify-content-center"
-                                    type="button"
-                                    onClick={() => setTheme(theme === 'light' ? 'dark' : 'light')}
-                                    aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-                                    title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-                                >
-                                    <i className={`bi ${theme === 'light' ? 'bi-moon' : 'bi-sun'}`} aria-hidden="true" />
-                                </button>
                             </div>
 
                             {/* Hamburger — mobile and tablet */}
