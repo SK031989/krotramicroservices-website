@@ -7,7 +7,7 @@
 }
 
 .home-sections-container {
-  max-width: 1200px;
+  max-width: 100%;
 }
 
 .home-page .eyebrow {
@@ -108,6 +108,31 @@
   font-weight: 800;
   letter-spacing: -0.03em;
   line-height: 1.15;
+}
+
+/* Headings use green text with an explicit gold accent span. */
+#root main h1,
+#root main h2,
+#root main h3 {
+  color: #133b31;
+}
+
+#root main h1 span,
+#root main h2 span,
+#root main h3 span {
+  color: #d99b1e;
+}
+
+html[data-theme="dark"] #root main h1,
+html[data-theme="dark"] #root main h2,
+html[data-theme="dark"] #root main h3 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] #root main h1 span,
+html[data-theme="dark"] #root main h2 span,
+html[data-theme="dark"] #root main h3 span {
+  color: #d9ed9b;
 }
 
 .home-section-link {

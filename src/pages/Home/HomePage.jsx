@@ -48,28 +48,28 @@ const services = [
     title: 'Women Empowerment',
     copy: 'Financial support for women to start and grow their business.',
     image: serviceWomenImg,
-    route: '/services',
+    route: '/women-loan',
   },
   {
     icon: 'briefcase',
     title: 'Small Business Loan',
     copy: 'Support for local entrepreneurs, shops and self-employment.',
     image: serviceBusinessImg,
-    route: '/loan-products',
+    route: '/business-loan',
   },
   {
     icon: 'grad',
     title: 'Education & Skill Development',
     copy: 'Financial assistance for education and vocational training.',
     image: serviceEducationImg,
-    route: '/services',
+    route: '/education-loan',
   },
   {
     icon: 'rural',
     title: 'Rural Livelihood',
     copy: 'Support for dairy, agriculture and other rural income activities.',
     image: serviceRuralImg,
-    route: '/services',
+    route: '/agriculture-loan',
   },
 ];
 
@@ -216,7 +216,8 @@ export default function HomePage() {
           <polygon points="1285,520 1440,450 1440,520" fill="#075c42" />
         </svg>
 
-        <div className="container home-hero-inner">
+        <div className="container">
+          <div className="home-hero-inner">
           <div className="home-hero-content">
             <p className="home-hero-label">Financial Inclusion for Everyone</p>
             <h1 id="home-hero-title">
@@ -266,12 +267,14 @@ export default function HomePage() {
               ))}
             </aside>
           </div>
+          </div>
         </div>
       </section>
 
       {/* 2. Floating 4-Column Highlights Bar */}
-      <div className="container home-highlights-wrap">
-        <section className="home-highlights" aria-label="Krotra highlights">
+      <div className="home-highlights-wrap">
+        <div className="container">
+          <section className="home-highlights" aria-label="Krotra highlights">
           {highlights.map((item) => (
             <article key={item.title}>
               <span className="home-highlight-icon"><Icon name={item.icon} /></span>
@@ -281,12 +284,14 @@ export default function HomePage() {
               </span>
             </article>
           ))}
-        </section>
+          </section>
+        </div>
       </div>
 
       {/* 3. Our Services */}
       <section className="home-solutions-section" aria-labelledby="home-solutions-title">
-        <div className="container home-sections-container">
+        <div className="container">
+          <div className="home-sections-container">
           <div className="home-section-heading">
             <div>
               <p className="eyebrow"><span aria-hidden="true">—</span> Our Services</p>
@@ -314,12 +319,14 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+          </div>
         </div>
       </section>
 
       {/* 4. EMI Calculator & Why Choose Krotra */}
       <section className="home-finance-section" aria-label="EMI calculator and benefits">
-        <div className="container home-sections-container home-finance-grid">
+        <div className="container">
+          <div className="home-sections-container home-finance-grid">
           <div className="home-emi-card">
             <div className="home-emi-heading">
               <span className="home-emi-icon"><Icon name="calculator" /></span>
@@ -415,12 +422,14 @@ export default function HomePage() {
               <img src={supportWomanImage} alt="Krotra customer support representative" loading="lazy" />
             </div>
           </div>
+          </div>
         </div>
       </section>
 
       {/* 5. How It Works */}
       <section className="home-process-section" aria-labelledby="home-process-title">
-        <div className="container home-sections-container">
+        <div className="container">
+          <div className="home-sections-container">
           <div className="home-process-bar">
             <div className="home-process-intro">
               <h2 id="home-process-title">How It Works</h2>
@@ -439,12 +448,14 @@ export default function HomePage() {
               ))}
             </ol>
           </div>
+          </div>
         </div>
       </section>
 
       {/* 6. Manage Your Loan Anytime, Anywhere */}
       <section className="home-app-section" aria-labelledby="home-app-title">
-        <div className="container home-sections-container">
+        <div className="container">
+          <div className="home-sections-container">
           <div className="home-app-banner">
             <div className="home-app-phones" aria-hidden="true">
               <div className="home-app-phone home-app-phone-back">
@@ -493,12 +504,14 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
+          </div>
         </div>
       </section>
 
       {/* 7. What Our Beneficiaries Say */}
       <section className="home-testimonials-section" aria-labelledby="home-testimonials-title">
-        <div className="container home-sections-container">
+        <div className="container">
+          <div className="home-sections-container">
           <div className="home-lined-heading">
             <span aria-hidden="true" />
             <h2 id="home-testimonials-title">What Our Beneficiaries Say</h2>
@@ -542,12 +555,14 @@ export default function HomePage() {
               ›
             </button>
           </div>
+          </div>
         </div>
       </section>
 
       {/* 8. Our Banking & Service Partners */}
       <section className="home-partners-section" aria-labelledby="home-partners-title">
-        <div className="container home-sections-container">
+        <div className="container">
+          <div className="home-sections-container">
           <div className="home-lined-heading home-lined-heading-sm">
             <span aria-hidden="true" />
             <h2 id="home-partners-title">Our Banking &amp; Service Partners</h2>
@@ -562,6 +577,7 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
           </div>
         </div>
       </section>

@@ -259,6 +259,38 @@ html[data-theme="dark"] #main-content + .site-footer {
   font-size: 14px !important;
 }
 
+/* Shared heading colors: green heading with gold span accent. */
+#root main h1,
+#root main h2,
+#root main h3 {
+  color: #133b31;
+}
+
+#root main h1 span,
+#root main h2 span,
+#root main h3 span {
+  color: #d99b1e;
+}
+
+html[data-theme="dark"] #root main h1,
+html[data-theme="dark"] #root main h2,
+html[data-theme="dark"] #root main h3 {
+  color: #ffffff;
+}
+
+html[data-theme="dark"] #root main h1 span,
+html[data-theme="dark"] #root main h2 span,
+html[data-theme="dark"] #root main h3 span {
+  color: #d9ed9b;
+}
+
+/* Shared section rhythm: hero layouts keep their page-specific spacing. */
+#main-content main > section:not([class*="hero"]),
+#main-content main > .page > section:not([class*="hero"]) {
+  padding-top: 50px;
+  padding-bottom: 50px;
+}
+
 #root h1 *,
 #root h2 *,
 #root h3 *,

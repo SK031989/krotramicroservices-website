@@ -19,6 +19,7 @@ import WeddingLoanPage from '../pages/WeddingLoan/WeddingLoanPage.jsx';
 import EducationLoanPage from '../pages/EducationLoan/EducationLoanPage.jsx';
 import AgricultureLoanPage from '../pages/AgricultureLoan/AgricultureLoanPage.jsx';
 import WomenLoanPage from '../pages/WomenLoan/WomenLoanPage.jsx';
+import BlogPage from '../pages/Blog/BlogPage.jsx';
 
 export default function PublicRoutes() {
   return (
@@ -39,6 +40,7 @@ export default function PublicRoutes() {
           <Route path="education-loan" element={<EducationLoanPage />} />
           <Route path="agriculture-loan" element={<AgricultureLoanPage />} />
           <Route path="women-loan" element={<WomenLoanPage />} />
+          <Route path="blog" element={<BlogPage />} />
           <Route path="loan-products" element={<LoanProductsPage />} />
           <Route path="eligibility" element={<EligibilityPage />} />
           <Route path="how-it-works" element={<HowItWorksPage />} />

@@ -19,7 +19,7 @@ export default function Footer() {
             <p className="footer-heading">Explore</p>
             <div className="footer-links d-flex flex-column align-items-start gap-2">
               <NavLink to="/loan-products">Loan options</NavLink>
-              <NavLink to="/how-it-works">How it works</NavLink>
+              <NavLink to="/how-it-works">How It Works</NavLink>
               <NavLink to="/faq">FAQs</NavLink>
               <NavLink to="/eligibility">Eligibility</NavLink>
               <NavLink to="/legal">Legal information</NavLink>

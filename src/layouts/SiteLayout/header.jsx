@@ -22,7 +22,7 @@ const links = [
     ['Home', '/'],
     ['About', '/about'],
     ['Services', '/services'],
-    ['How it works', '/how-it-works'],
+    ['Blog', '/blog'],
     ['Loan', '/loan'],
     ['Contact', '/contact'],
 ];
