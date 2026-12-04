@@ -2,34 +2,36 @@ import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.png';
 import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.png';
+import krotraMark from '../../assets/logo/krotra-mark.svg';
 import '../../styles/header.css';
 
 const portalUrl = import.meta.env.VITE_PORTAL_URL || '/login';
 
-const featureItems = [
-    ['Personal Loan Calculator', '/loan-products'],
-    ['Loan Eligibility', '/eligibility'],
-    ['Home Loan Calculator', '/loan-products'],
-    ['Home Loan Eligibility', '/eligibility'],
-    ['Compare Loan EMI', '/loan-products'],
-    ['Monthly Calculator', '/how-it-works'],
+const serviceItems = [
+    ['Business Loan', '/business-loan'],
+    ['Home Loan', '/home-loan'],
+    ['Personal Loan', '/personal-loan'],
+    ['Car/Bike Loan', '/vehicle-loan'],
+    ['Wedding Loan', '/wedding-loan'],
+    ['Education Loan', '/education-loan'],
+    ['Agriculture Loan', '/agriculture-loan'],
+    ['Women Loan', '/women-loan'],
 ];
 
 const links = [
     ['Home', '/'],
     ['About', '/about'],
-    // Features handled separately as a dropdown
+    ['Services', '/services'],
     ['How it works', '/how-it-works'],
-    ['Loan', '/loan-products'],
+    ['Loan', '/loan'],
     ['Contact', '/contact'],
 ];
 
 export default function Header() {
     const location = useLocation();
     const [menuOpen, setMenuOpen] = useState(false);
-    const [featuresOpen, setFeaturesOpen] = useState(false);
+    const [servicesOpen, setServicesOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
-    const featuresRef = useRef(null);
     const drawerRef = useRef(null);
 
     // Fix header on scroll & hide top-bar
@@ -46,19 +48,6 @@ export default function Header() {
         document.body.style.overflow = menuOpen ? 'hidden' : '';
         return () => { document.body.style.overflow = ''; };
     }, [menuOpen]);
-
-    // Close features dropdown on outside click
-    useEffect(() => {
-        function handleOutsideClick(e) {
-            if (featuresRef.current && !featuresRef.current.contains(e.target)) {
-                setFeaturesOpen(false);
-            }
-        }
-        if (featuresOpen) {
-            document.addEventListener('mousedown', handleOutsideClick);
-        }
-        return () => document.removeEventListener('mousedown', handleOutsideClick);
-    }, [featuresOpen]);
 
     const [theme, setTheme] = useState(() => {
         try {
@@ -82,11 +71,11 @@ export default function Header() {
     // Close drawer on route change
     useEffect(() => {
         setMenuOpen(false);
-        setFeaturesOpen(false);
+        setServicesOpen(false);
     }, [location.pathname]);
 
     const brandLogo = theme === 'dark' ? krotraDarkLogo : krotraLightLogo;
-    const closeDrawer = () => { setMenuOpen(false); setFeaturesOpen(false); };
+    const closeDrawer = () => { setMenuOpen(false); setServicesOpen(false); };
 
     return (
         <header className={`site-header-wrap${scrolled ? ' scrolled' : ''}`}>
@@ -95,11 +84,11 @@ export default function Header() {
                 <div className="container top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
                     <div className="top-bar-contact d-flex flex-wrap align-items-center">
                         <a href="tel:+919888891465" className="d-inline-flex align-items-center gap-2 text-decoration-none">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.8 9.4 8l-1.7 1.7a14 14 0 0 0 6.6 6.6l1.7-1.7 4.2 2.4-.7 3.1a2 2 0 0 1-2 1.5A17.7 17.7 0 0 1 2.4 6.8a2 2 0 0 1 1.5-2L7 3.8Z" /></svg>
+                            <i className="bi bi-telephone" aria-hidden="true" />
                             <span>9888891465</span>
                         </a>
                         <a href="mailto:help@krotramicroservices.com" className="d-inline-flex align-items-center gap-2 text-decoration-none">
-                            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m4 7 8 6 8-6" /></svg>
+                            <i className="bi bi-envelope" aria-hidden="true" />
                             <span>help@krotramicroservices.com</span>
                         </a>
                     </div>
@@ -113,10 +102,11 @@ export default function Header() {
                         {/* Logo */}
                         <NavLink className="my-brand d-inline-flex align-items-center gap-2 m-0 text-decoration-none" to="/" aria-label="Krotra home">
                             <img
-                                className="brand-logo w-100 h-100 object-fit-contain"
+                                className="brand-logo brand-logo-full w-100 h-100 object-fit-contain"
                                 src={brandLogo}
                                 alt="Krotra Micro Service Foundation"
                             />
+                            <img className="brand-logo brand-logo-mark" src={krotraMark} alt="Krotra" />
                         </NavLink>
 
                         {/* Desktop nav links — hidden on mobile */}
@@ -125,6 +115,24 @@ export default function Header() {
                             <NavLink to="/about" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>About</NavLink>
 
                             {/* Features dropdown — desktop only */}
+                            <div className={`features-dropdown${servicesOpen ? ' open' : ''}`}>
+                                <button
+                                    type="button"
+                                    className="nav-link features-toggle d-inline-flex align-items-center gap-1"
+                                    onClick={() => setServicesOpen((open) => !open)}
+                                    aria-expanded={servicesOpen}
+                                >
+                                    Services
+                                    <i className="bi bi-chevron-down features-caret" aria-hidden="true" />
+                                </button>
+                                <ul className={`features-menu${servicesOpen ? ' show' : ''}`}>
+                                    {serviceItems.map(([label, to]) => (
+                                        <li key={label}><NavLink to={to} className="features-menu-link" onClick={() => setServicesOpen(false)}>{label}</NavLink></li>
+                                    ))}
+                                </ul>
+                            </div>
+                            <NavLink to="/emi-calculator" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>EMI Calculator</NavLink>
+                            {/*
                             <div className={`features-dropdown${featuresOpen ? ' open' : ''}`} ref={featuresRef}>
                                 <button
                                     type="button"
@@ -146,9 +154,9 @@ export default function Header() {
                                         </li>
                                     ))}
                                 </ul>
-                            </div>
+                            </div> */}
 
-                            {links.filter(([, to]) => to !== '/' && to !== '/about').map(([label, to]) => (
+                            {links.filter(([, to]) => !['/', '/about', '/services'].includes(to)).map(([label, to]) => (
                                 <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
                                     {label}
                                 </NavLink>
@@ -158,8 +166,11 @@ export default function Header() {
                         {/* Account and theme actions */}
                         <div className="header-controls d-flex align-items-center gap-2 ms-auto">
                             <div className="header-actions d-flex align-items-center gap-2">
+                                <NavLink className="button button-secondary header-apply" to="/apply-loan">
+                                    Apply Loan
+                                </NavLink>
                                 <a className="button button-primary header-login" href={portalUrl}>
-                                    Login <span aria-hidden="true">↗</span>
+                                    Login <i className="bi bi-arrow-up-right" aria-hidden="true" />
                                 </a>
                                 <button
                                     className="theme-toggle d-inline-flex align-items-center justify-content-center"
@@ -168,11 +179,7 @@ export default function Header() {
                                     aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
                                     title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
                                 >
-                                    {theme === 'light' ? (
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.2 15.4A8.2 8.2 0 0 1 8.6 3.8 8.4 8.4 0 1 0 20.2 15.4Z" /></svg>
-                                    ) : (
-                                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" /></svg>
-                                    )}
+                                    <i className={`bi ${theme === 'light' ? 'bi-moon' : 'bi-sun'}`} aria-hidden="true" />
                                 </button>
                             </div>
 
@@ -209,12 +216,11 @@ export default function Header() {
                 {/* Drawer header */}
                 <div className="drawer-head">
                     <NavLink to="/" onClick={closeDrawer} aria-label="Krotra home">
-                        <img className="drawer-brand-logo" src={brandLogo} alt="Krotra Micro Service Foundation" />
+                        <img className="drawer-brand-logo drawer-brand-logo-full" src={brandLogo} alt="Krotra Micro Service Foundation" />
+                        <img className="drawer-brand-logo drawer-brand-logo-mark" src={krotraMark} alt="Krotra" />
                     </NavLink>
                     <button className="drawer-close" type="button" onClick={closeDrawer} aria-label="Close menu">
-                        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                            <path d="M18 6 6 18M6 6l12 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                        </svg>
+                        <i className="bi bi-x-lg" aria-hidden="true" />
                     </button>
                 </div>
 
@@ -223,29 +229,26 @@ export default function Header() {
                     <li><NavLink to="/" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>Home</NavLink></li>
                     <li><NavLink to="/about" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>About</NavLink></li>
 
-                    {/* Features accordion */}
                     <li className="drawer-accordion">
                         <button
                             type="button"
-                            className={`drawer-link drawer-accordion-toggle${featuresOpen ? ' open' : ''}`}
-                            onClick={() => setFeaturesOpen((o) => !o)}
-                            aria-expanded={featuresOpen}
+                            className={`drawer-link drawer-accordion-toggle${servicesOpen ? ' open' : ''}`}
+                            onClick={() => setServicesOpen((open) => !open)}
+                            aria-expanded={servicesOpen}
                         >
-                            Features
+                            Services
                             <svg className="features-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
                                 <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
                             </svg>
                         </button>
-                        <ul className={`drawer-sub${featuresOpen ? ' open' : ''}`}>
-                            {featureItems.map(([label, to]) => (
-                                <li key={label}>
-                                    <NavLink to={to} className="drawer-sub-link" onClick={closeDrawer}>{label}</NavLink>
-                                </li>
-                            ))}
+                        <ul className={`drawer-sub${servicesOpen ? ' open' : ''}`}>
+                            {serviceItems.map(([label, to]) => <li key={label}><NavLink to={to} className="drawer-sub-link" onClick={closeDrawer}>{label}</NavLink></li>)}
                         </ul>
                     </li>
 
-                    {links.filter(([, to]) => to !== '/' && to !== '/about').map(([label, to]) => (
+                    <li><NavLink to="/emi-calculator" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>EMI Calculator</NavLink></li>
+
+                    {links.filter(([, to]) => !['/', '/about', '/services'].includes(to)).map(([label, to]) => (
                         <li key={to}>
                             <NavLink to={to} onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>
                                 {label}

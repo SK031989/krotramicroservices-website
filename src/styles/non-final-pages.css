@@ -1,0 +1,142 @@
+/* Shared visual language for pages that are still being refined.
+   Home, About and Contact have their own approved design systems and are
+   intentionally excluded from these selectors. */
+
+.content-page.page,
+.loan-products-page,
+.eligibility-page,
+.how-design {
+  --refined-ink: #193c34;
+  --refined-green: #1e604e;
+  --refined-green-dark: #123e34;
+  --refined-lime: #ddf078;
+  --refined-cream: #f5f2e8;
+  --refined-page: #fbfaf7;
+  --refined-line: #e4e8df;
+}
+
+.content-page.page {
+  background: var(--refined-page);
+}
+
+.content-page.page .content-hero {
+  padding-top: 50px;
+  padding-bottom: 58px;
+}
+
+.content-page.page .content-hero h1,
+.content-page.page .content-section-heading h2,
+.content-page.page .content-cta h2 {
+  color: var(--refined-ink);
+  font-family: var(--font-heading);
+}
+
+.content-page.page .content-card,
+.content-page.page .contact-card {
+  box-shadow: 0 8px 24px rgb(31 75 57 / 5%);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.content-page.page .content-card:hover,
+.content-page.page .contact-card:hover {
+  border-color: #cdddc6;
+  box-shadow: 0 16px 30px rgb(31 75 57 / 10%);
+  transform: translateY(-3px);
+}
+
+.content-page.page .content-cta {
+  background: linear-gradient(135deg, #eef3e7, #f7f5eb);
+}
+
+.content-page.page .button-primary,
+.how-design .button-primary,
+.loan-products-page .button-primary,
+.eligibility-page .eligibility-button-primary {
+  background: var(--refined-green);
+}
+
+.content-page.page .button-primary:hover,
+.how-design .button-primary:hover,
+.loan-products-page .button-primary:hover,
+.eligibility-page .eligibility-button-primary:hover {
+  background: var(--refined-green-dark);
+}
+
+.loan-products-page,
+.eligibility-page,
+.how-design {
+  background: var(--refined-page);
+}
+
+.loan-products-page .loan-products-options,
+.eligibility-page .eligibility-criteria-section,
+.eligibility-page .eligibility-process-section,
+.how-design .how-process-section,
+.how-design .how-loans-section {
+  padding-top: 54px;
+  padding-bottom: 54px;
+}
+
+.loan-products-page .loan-product-card,
+.loan-products-page .loan-calculator-controls,
+.loan-products-page .loan-benefit-card,
+.eligibility-page .eligibility-criteria-card,
+.eligibility-page .eligibility-documents-panel,
+.how-design .how-step-card,
+.how-design .how-info-panel,
+.how-design .how-loan-card {
+  border-color: var(--refined-line);
+  box-shadow: 0 8px 24px rgb(31 75 57 / 6%);
+}
+
+.loan-products-page .loan-product-card:hover,
+.eligibility-page .eligibility-criteria-card:hover,
+.how-design .how-step-card:hover,
+.how-design .how-loan-card:hover {
+  border-color: #cdddc6;
+  box-shadow: 0 16px 30px rgb(31 75 57 / 11%);
+  transform: translateY(-3px);
+}
+
+.loan-products-page .loan-product-card,
+.eligibility-page .eligibility-criteria-card,
+.how-design .how-step-card,
+.how-design .how-loan-card {
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.loan-products-page .loan-products-calculator,
+.eligibility-page .eligibility-documents-section,
+.eligibility-page .eligibility-note-section,
+.how-design .how-info-grid {
+  background: #f0f3e9;
+}
+
+.loan-products-page .loan-calculator-icon,
+.eligibility-page .eligibility-icon-circle,
+.how-design .how-step-icon,
+.how-design .how-loan-card > span {
+  background: #e7efda;
+  color: #477652;
+}
+
+.how-design .how-contact-cta,
+.eligibility-page .eligibility-contact-section {
+  background: var(--refined-green);
+}
+
+@media (max-width: 760px) {
+  .content-page.page .content-hero {
+    padding-top: 36px;
+    padding-bottom: 40px;
+  }
+
+  .loan-products-page .loan-products-options,
+  .eligibility-page .eligibility-criteria-section,
+  .eligibility-page .eligibility-process-section,
+  .how-design .how-process-section,
+  .how-design .how-loans-section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+}

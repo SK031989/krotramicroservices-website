@@ -9,6 +9,16 @@ import HowItWorksPage from '../pages/HowItWorks/HowItWorksPage.jsx';
 import ContactPage from '../pages/Contact/ContactPage.jsx';
 import FAQPage from '../pages/FAQ/FAQPage.jsx';
 import LegalPage from '../pages/Legal/LegalPage.jsx';
+import EMICalculatorPage from '../pages/EMICalculator/EMICalculatorPage.jsx';
+import ApplyLoanPage from '../pages/ApplyLoan/ApplyLoanPage.jsx';
+import BusinessLoanPage from '../pages/BusinessLoan/BusinessLoanPage.jsx';
+import HomeLoanPage from '../pages/HomeLoan/HomeLoanPage.jsx';
+import PersonalLoanPage from '../pages/PersonalLoan/PersonalLoanPage.jsx';
+import VehicleLoanPage from '../pages/VehicleLoan/VehicleLoanPage.jsx';
+import WeddingLoanPage from '../pages/WeddingLoan/WeddingLoanPage.jsx';
+import EducationLoanPage from '../pages/EducationLoan/EducationLoanPage.jsx';
+import AgricultureLoanPage from '../pages/AgricultureLoan/AgricultureLoanPage.jsx';
+import WomenLoanPage from '../pages/WomenLoan/WomenLoanPage.jsx';
 
 export default function PublicRoutes() {
   return (
@@ -18,6 +28,17 @@ export default function PublicRoutes() {
           <Route index element={<HomePage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="services" element={<ServicesPage />} />
+          <Route path="loan" element={<ServicesPage />} />
+          <Route path="emi-calculator" element={<EMICalculatorPage />} />
+          <Route path="apply-loan" element={<ApplyLoanPage />} />
+          <Route path="business-loan" element={<BusinessLoanPage />} />
+          <Route path="home-loan" element={<HomeLoanPage />} />
+          <Route path="personal-loan" element={<PersonalLoanPage />} />
+          <Route path="vehicle-loan" element={<VehicleLoanPage />} />
+          <Route path="wedding-loan" element={<WeddingLoanPage />} />
+          <Route path="education-loan" element={<EducationLoanPage />} />
+          <Route path="agriculture-loan" element={<AgricultureLoanPage />} />
+          <Route path="women-loan" element={<WomenLoanPage />} />
           <Route path="loan-products" element={<LoanProductsPage />} />
           <Route path="eligibility" element={<EligibilityPage />} />
           <Route path="how-it-works" element={<HowItWorksPage />} />
