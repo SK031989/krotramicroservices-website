@@ -63,3 +63,8 @@ jobs:
             -e "ssh -i $RUNNER_TEMP/deploy_key -p $PORT -o IdentitiesOnly=yes" \
             dist/ "$USER@$HOST:$TARGET/"
           rm -f "$RUNNER_TEMP/deploy_key"
+
+      - name: Verify public website
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error https://krotramicroservices.com/ | grep -q '<div id="root"></div>'
