@@ -1,0 +1,128 @@
+.common-cta {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(100% - 32px, 1180px);
+  min-height: 100px;
+  padding: 18px 28px;
+  overflow: hidden;
+ 
+  background: linear-gradient(105deg, #006c47 0%, #005337 72%, #0a6045 100%);
+  color: #fff;
+}
+.common-cta-copy h2 {
+	color: #f8c33e !important;
+}
+.common-cta-with-image {
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 100% 100%;
+}
+.common-cta-content {
+	display: grid;
+	grid-template-columns: repeat(2, auto);
+	gap: 20px;
+	align-items: center;
+}
+
+.common-cta-icon,
+.common-cta-copy,
+.common-cta-button {
+  position: relative;
+  z-index: 1;
+}
+
+.common-cta-icon {
+  display: grid;
+  flex: 0 0 64px;
+  width: 64px;
+  height: 64px;
+  place-items: center;
+  border-radius: 11px;
+  background: #f5fbef;
+  color: #087b55;
+  font-size: 29px;
+}
+
+.common-cta-copy {
+  min-width: 0;
+}
+
+.common-cta h2 {
+  margin: 0;
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 25px;
+  line-height: 1.15;
+}
+
+.common-cta p {
+  margin: 5px 0 0;
+  color: #d7e9dc;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.common-cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 166px;
+  min-height: 43px;
+  margin-left: auto;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #f8c33e;
+  color: #173c2e;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.common-cta-button:hover {
+  background: #ffd66a;
+  color: #173c2e;
+}
+
+@media (max-width: 700px) {
+  .common-cta {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    padding: 18px;
+  }
+
+
+
+  .common-cta-icon {
+    flex-basis: 52px;
+    width: 52px;
+    height: 52px;
+    font-size: 24px;
+  }
+
+  .common-cta-copy {
+    flex: 1 1 calc(100% - 70px);
+  }
+
+  .common-cta h2 {
+    font-size: 19px;
+  }
+
+  .common-cta p {
+    font-size: 11px;
+  }
+
+  .common-cta-button {
+    margin-left:0;
+  }
+}
+
+@media (max-width:599px) {
+  .common-cta-content {
+    grid-template-columns: auto;
+    text-align: center;
+  }
+}

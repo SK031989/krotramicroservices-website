@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import womenImage from '../../assets/home/support-woman.png';
 import '../../styles/women-loan-page.css';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const faqs = ['What is a Women Loan?', 'What can the loan amount be used for?', 'Who can apply for a Women Loan?', 'What is the repayment tenure?', 'How do I apply for a Women Loan?'];
 const steps = [['bi-file-earmark-check', '1. Submit Enquiry', 'Share your basic details online.'], ['bi-search', '2. Verification', 'Our team reviews your information.'], ['bi-file-earmark-check', '3. Approval', 'Get approval as per policy.'], ['bi-cash-coin', '4. Disbursement', 'Receive financial support for your business.']];
@@ -20,7 +21,7 @@ export default function WomenLoanPage() {
     <section className="women-loan-container women-loan-info-grid"><Info title="Eligibility" icon="bi-people" items={eligibility} /><Info title="Required Documents" icon="bi-file-earmark-text" items={documents} /></section>
     <section className="women-loan-container women-loan-steps"><div className="women-loan-heading"><p>How to Apply for Women Loan?</p></div><div className="women-loan-step-grid">{steps.map(([icon, title, copy], index) => <div key={title}><i className={`bi ${icon}`} /><strong>{title}</strong><small>{copy}</small>{index < steps.length - 1 && <b><i className="bi bi-arrow-right" /></b>}</div>)}</div></section>
     <section className="women-loan-container women-loan-faq"><div className="women-loan-faq-image"><img src={womenImage} alt="Woman building her small business" /></div><div><div className="women-loan-heading"><p>Frequently Asked Questions (FAQ)</p></div>{faqs.map((faq) => <button type="button" key={faq}>{faq}<i className="bi bi-plus-lg" /></button>)}</div></section>
-    <section className="women-loan-cta women-loan-container"><i className="bi bi-shop" /><div><h2>Support Your Business, Grow with Confidence</h2><p>Apply for a Women Loan today and take a step towards self-reliance.</p></div><Link className="women-loan-button" to="/apply-loan">Apply Now <i className="bi bi-arrow-right" /></Link></section>
+    <CTASection icon="bi-shop" title="Support Your Business, Grow with Confidence" description="Apply for a Women Loan today and take a step towards self-reliance." buttonText="Apply Now" to="/apply-loan" />
   </main>;
 }
 function Slider({ label, icon, value, min, max, step, display, onChange }) { return <label className="women-loan-slider"><span><i className={`bi ${icon}`} /> {label}<output>{display}</output></span><input type="range" value={value} min={min} max={max} step={step} onChange={(event) => onChange(Number(event.target.value))} /></label>; }

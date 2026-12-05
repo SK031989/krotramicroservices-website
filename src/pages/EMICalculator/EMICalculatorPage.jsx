@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import calculatorImage from '../../assets/home/hero-man.jpg';
 import '../../styles/emi-calculator-page.css';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const formatRupees = (value) => `₹${Math.round(value).toLocaleString('en-IN')}`;
 
@@ -91,7 +92,7 @@ export default function EMICalculatorPage() {
         </section>
 
         <section className="emi-benefits" aria-label="Calculator benefits"><div><i className="bi bi-shield-check" /><span><strong>Transparent Calculation</strong><small>Know your repayment before you apply.</small></span></div><div><i className="bi bi-lightning-charge" /><span><strong>Flexible Tenure</strong><small>Choose a tenure that fits your needs.</small></span></div><div><i className="bi bi-coin" /><span><strong>Weekly Repayment</strong><small>Small, manageable weekly instalments.</small></span></div><div><i className="bi bi-hand-thumbs-up" /><span><strong>Plan with Confidence</strong><small>Make better financial decisions.</small></span></div></section>
-        <section className="emi-cta"><div className="emi-cta-icon"><i className="bi bi-clipboard2-check" /></div><div><h2>Ready to Apply for a Loan?</h2><p>Get started with a simple enquiry and our team will guide you through the next steps.</p></div><Link to="/contact">Loan Enquiry <i className="bi bi-arrow-right" /></Link></section>
+        <CTASection icon="bi-clipboard2-check" title="Ready to Apply for a Loan?" description="Get started with a simple enquiry and our team will guide you through the next steps." buttonText="Loan Enquiry" to="/contact" />
       </section>
     </main>
   );

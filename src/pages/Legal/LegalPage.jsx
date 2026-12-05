@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import ContentPage from '../../components/ContentPage.jsx';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const notices = [
   ['Website information', 'This website provides general information about Krotra and its developing platform. It is not personal financial, legal or tax advice, and it is not an offer or recommendation to borrow.'],
@@ -14,7 +14,7 @@ export default function LegalPage() {
       <div className="legal-updated"><span className="status-dot" /> Current website information <span>•</span> Updated 28 November 2026</div>
       <div className="legal-sections">{notices.map(([title, copy], index) => <section className="legal-section" key={title}><span className="legal-index">0{index + 1}</span><div><h2>{title}</h2><p>{copy}</p></div></section>)}</div>
       <section className="content-note"><span className="note-icon">i</span><div><h3>Formal policies and product terms</h3><p>Full privacy information, terms and any product disclosures must be provided and reviewed before online applications or financial services become available through Krotra.</p></div></section>
-      <div className="content-cta"><div><p className="eyebrow">Need clarification?</p><h2>Contact Krotra.</h2></div><Link className="button button-primary" to="/contact">Get in touch <span aria-hidden="true">↗</span></Link></div>
+      <CTASection icon="bi-info-circle-fill" title="Contact Krotra." description="Need clarification? Get in touch with our team for general information." buttonText="Get in touch" to="/contact" />
     </ContentPage>
   );
 }

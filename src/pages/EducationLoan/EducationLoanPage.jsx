@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import educationImage from '../../assets/home/service-education.png';
 import '../../styles/education-loan-page.css';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const faqs = ['What is an Education Loan?', 'What can the loan amount be used for?', 'Who can apply for an Education Loan?', 'What is the repayment tenure?', 'How do I apply for an Education Loan?'];
 const steps = [['bi-file-earmark-check', '1. Submit Enquiry', 'Share your basic details online.'], ['bi-search', '2. Verification', 'Our team reviews your information.'], ['bi-file-earmark-check', '3. Approval', 'Get approval as per policy.'], ['bi-cash-coin', '4. Disbursement', 'Receive financial support for your education.']];
@@ -20,7 +21,7 @@ export default function EducationLoanPage() {
     <section className="education-loan-container education-loan-info-grid"><Info title="Eligibility" icon="bi-people" items={eligibility} /><Info title="Required Documents" icon="bi-file-earmark-text" items={documents} /></section>
     <section className="education-loan-container education-loan-steps"><div className="education-loan-heading"><p>How to Apply for Education Loan?</p></div><div className="education-loan-step-grid">{steps.map(([icon, title, copy], index) => <div key={title}><i className={`bi ${icon}`} /><strong>{title}</strong><small>{copy}</small>{index < steps.length - 1 && <b><i className="bi bi-arrow-right" /></b>}</div>)}</div></section>
     <section className="education-loan-container education-loan-faq"><div className="education-loan-faq-art"><img src={educationImage} alt="Education books and graduation" /></div><div><div className="education-loan-heading"><p>Frequently Asked Questions (FAQ)</p></div>{faqs.map((faq) => <button type="button" key={faq}>{faq}<i className="bi bi-plus-lg" /></button>)}</div></section>
-    <section className="education-loan-cta education-loan-container"><i className="bi bi-book" /><div><h2>Invest in Your Education, Build a Better Future</h2><p>Apply for an Education Loan today and take the next step toward your goals.</p></div><Link className="education-loan-button" to="/apply-loan">Apply Now <i className="bi bi-arrow-right" /></Link></section>
+    <CTASection icon="bi-book" title="Invest in Your Education, Build a Better Future" description="Apply for an Education Loan today and take the next step toward your goals." buttonText="Apply Now" to="/apply-loan" />
   </main>;
 }
 function Slider({ label, icon, value, min, max, step, display, onChange }) { return <label className="education-loan-slider"><span><i className={`bi ${icon}`} /> {label}<output>{display}</output></span><input type="range" value={value} min={min} max={max} step={step} onChange={(event) => onChange(Number(event.target.value))} /></label>; }
