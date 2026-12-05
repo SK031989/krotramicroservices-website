@@ -10,6 +10,7 @@ import PublicRoutes from './routes/PublicRoutes.jsx';
 import './styles/site-container.css';
 import './styles/site-wide.css';
 import './styles/non-final-pages.css';
+import './styles/cta-section.css';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>

@@ -147,8 +147,7 @@ function Icon({ name }) {
   );
 }
 
-function calculateLoanBreakdown(amount, months) {
-  const annualRate = 24.98;
+function calculateLoanBreakdown(amount, months, annualRate) {
   const monthlyRate = annualRate / 1200;
   const factor = (1 + monthlyRate) ** months;
   const monthlyEmi = (amount * monthlyRate * factor) / (factor - 1);
@@ -161,6 +160,7 @@ function calculateLoanBreakdown(amount, months) {
 export default function HomePage() {
   const [amount, setAmount] = useState(50000);
   const [months, setMonths] = useState(12);
+  const [interestRate, setInterestRate] = useState(24.98);
   const [emiCalculated, setEmiCalculated] = useState(false);
   const [testimonialOffset, setTestimonialOffset] = useState(0);
 
@@ -172,7 +172,7 @@ export default function HomePage() {
     return () => window.clearInterval(timer);
   }, []);
 
-  const { weeklyEmi, totalInterest, totalRepayment } = calculateLoanBreakdown(amount, months);
+  const { weeklyEmi, totalInterest, totalRepayment } = calculateLoanBreakdown(amount, months, interestRate);
   const minAmount = 10000;
   const maxAmount = 500000;
   const amountProgress = Math.min(100, Math.max(0, ((amount - minAmount) / (maxAmount - minAmount)) * 100));
@@ -359,6 +359,20 @@ export default function HomePage() {
                     <option value={value} key={value}>{value} Months</option>
                   ))}
                 </select>
+              </label>
+              <label htmlFor="home-interest-rate">
+                Interest Rate (P.A.)
+                <input
+                  id="home-interest-rate"
+                  type="number"
+                  min="0"
+                  max="100"
+                  step="0.01"
+                  value={interestRate}
+                  onChange={(event) => setInterestRate(Math.min(100, Math.max(0, Number(event.target.value) || 0)))}
+                  aria-label="Annual Interest Rate P.A."
+                />
+                <small className="home-emi-rate-note">{(interestRate / 12).toFixed(2)}% P.M.</small>
               </label>
             </div>
 

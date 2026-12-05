@@ -6,6 +6,7 @@ import educationImage from '../../assets/home/service-education.png';
 import agricultureImage from '../../assets/home/service-rural.jpg';
 import womenImage from '../../assets/home/review-deepika.jpg';
 import '../../styles/services-page.css';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const products = [
   ['Wedding Loan', weddingImage, 'Plan your special day with flexible financial support.', '♡'],
@@ -66,7 +67,7 @@ export default function ServicesPage() {
         <div><b>▣</b><span><strong>Flexible Tenure</strong><small>As per your need</small></span></div><div><b>%</b><span><strong>Competitive Terms</strong><small>Fair and transparent</small></span></div><div><b>✓</b><span><strong>Responsible Lending</strong><small>Customer first approach</small></span></div><div><b>▮</b><span><strong>Community Focused</strong><small>Support for real growth</small></span></div>
       </div></section>
 
-      <section className="services-cta services-container"><div className="services-cta-icon" aria-hidden="true">♧</div><div><h2>Ready to Get Financial Support?</h2><p>Tell us your requirement and our team will guide you with the right option.</p></div><Link className="services-button services-button-gold" to="/contact">Loan Enquiry <span aria-hidden="true">→</span></Link></section>
+      <CTASection icon="bi-hand-heart-fill" title="Ready to Get Financial Support?" description="Tell us your requirement and our team will guide you with the right option." buttonText="Loan Enquiry" to="/contact" />
     </main>
   );
 }
