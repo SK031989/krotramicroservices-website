@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
 import ContentPage from '../../components/ContentPage.jsx';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const questions = [
   ['Can I apply for a loan on this website?', 'Not yet. This website currently provides general information and contact details. It does not accept loan applications or check credit.'],
@@ -16,7 +16,7 @@ export default function FAQPage() {
   return (
     <ContentPage eyebrow="Help and information" title="Frequently asked questions." intro="A few clear answers about what this website does today and what you can expect from Krotra.">
       <div className="faq-list">{questions.map(([question, answer], index) => <details className="faq-item" key={question}><summary><span className="faq-index">{String(index + 1).padStart(2, '0')}</span><span>{question}</span><span className="faq-plus" aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div>
-      <div className="content-cta"><div><p className="eyebrow">Still have a question?</p><h2>Talk to our team.</h2></div><Link className="button button-primary" to="/contact">Contact Krotra <span aria-hidden="true">↗</span></Link></div>
+      <CTASection icon="bi-chat-dots-fill" title="Talk to our team." description="Still have a question? Our team is ready to help with general enquiries." buttonText="Contact Krotra" to="/contact" />
     </ContentPage>
   );
 }

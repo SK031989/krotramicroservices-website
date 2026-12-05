@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import homeImage from '../../assets/hero/home-loan-photo.jpg';
 import '../../styles/home-loan-page.css';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const faqs = ['What is the eligible loan amount for a home loan?', 'What is the interest rate for a home loan?', 'Can I apply with a co-applicant?', 'How long does the approval take?', 'What types of properties are eligible?'];
 const steps = [['bi-laptop', '1. Apply Online', 'Fill a simple enquiry form with your details.'], ['bi-file-earmark-check', '2. Verification', 'Our team reviews your information.'], ['bi-bank', '3. Approval', 'Get loan approval as per your profile.'], ['bi-key', '4. Disbursement', 'Loan amount released as per agreement.']];
@@ -18,7 +19,7 @@ export default function HomeLoanPage() {
     <section className="home-loan-container home-loan-info-grid"><Info title="Eligibility" icon="bi-person-check" items={['Indian resident (18–65 years)', 'Stable income (salaried or self-employed)', 'Good credit profile', 'Co-applicant can be added (spouse or family member)']} /><Info title="Required Documents" icon="bi-file-earmark-text" items={['Identity Proof (Aadhaar / PAN / Voter ID)', 'Address Proof (Aadhaar / Utility Bill / Rental Agreement)', 'Income Proof (Salary Slip / Bank Statement / ITR)', 'Property Documents (Agreement / Allotment / Title Proof)']} /></section>
     <section className="home-loan-container home-loan-steps"><div className="home-loan-heading"><p>How to Apply – Simple Steps</p></div><div className="home-loan-step-grid">{steps.map(([icon, title, copy], index) => <div key={title}><i className={`bi ${icon}`} /><strong>{title}</strong><small>{copy}</small>{index < steps.length - 1 && <b><i className="bi bi-arrow-right" /></b>}</div>)}</div></section>
     <section className="home-loan-container home-loan-faq"><div className="home-loan-heading"><p>Frequently Asked Questions</p></div>{faqs.map((question, index) => <button type="button" className={openFaq === index ? 'open' : ''} key={question} onClick={() => setOpenFaq(openFaq === index ? null : index)}><span>{question}</span><i className="bi bi-chevron-down" /></button>)}</section>
-    <section className="home-loan-cta home-loan-container"><i className="bi bi-house-heart" /><div><h2>Ready to Own Your Dream Home?</h2><p>Apply for a home loan today and take the first step towards your own home.</p></div><Link className="home-loan-button home-loan-button-gold" to="/apply-loan">Apply Now <i className="bi bi-arrow-right" /></Link></section>
+    <CTASection icon="bi-house-heart" title="Ready to Own Your Dream Home?" description="Apply for a home loan today and take the first step towards your own home." buttonText="Apply Now" to="/apply-loan" />
   </main>;
 }
 

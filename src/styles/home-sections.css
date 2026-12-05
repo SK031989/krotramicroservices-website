@@ -1,9 +1,10 @@
-/* ══════════════════════════════════════════════════════════
+/* â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•
    Home Page Sections (Matched to Reference Mockup)
-   ══════════════════════════════════════════════════════════ */
+   â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â•â• */
 .home-page {
   overflow: hidden;
   background: #ffffff;
+  font-family: 'Manrope', sans-serif;
 }
 
 .home-sections-container {
@@ -18,7 +19,7 @@
   text-transform: none;
 }
 
-/* ── 2. Overlapping Highlights Bar ───────────────────────── */
+/* â”€â”€ 2. Overlapping Highlights Bar â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 .home-highlights-wrap {
   position: relative;
   z-index: 5;
@@ -81,7 +82,7 @@
   font-size: 12px;
 }
 
-/* ── 3. Our Services Section ─────────────────────────────── */
+/* â”€â”€ 3. Our Services Section â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 #main-content main.home-page > section.home-solutions-section {
   padding-top: 74px !important;
   padding-bottom: 34px !important;
@@ -102,7 +103,7 @@
 
 .home-section-heading h2 {
   margin: 0;
-  color: #133b31;
+  color: #0d3329;
   font-family: 'Manrope', sans-serif;
   font-size: clamp(24px, 2.5vw, 32px);
   font-weight: 800;
@@ -221,7 +222,7 @@ html[data-theme="dark"] #root main h3 span {
 .home-service-card p {
   max-width: 145px;
   margin: 0;
-  color: #5c6d66;
+  color: #405b51;
   font-size: 11.5px;
   line-height: 1.45;
 }
@@ -267,7 +268,7 @@ html[data-theme="dark"] #root main h3 span {
   object-position: center top;
 }
 
-/* ── 4. EMI Calculator & Why Choose Krotra ───────────────── */
+/* â”€â”€ 4. EMI Calculator & Why Choose Krotra â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 #main-content main.home-page > section.home-finance-section {
   padding-top: 10px !important;
   padding-bottom: 34px !important;
@@ -335,9 +336,9 @@ html[data-theme="dark"] #root main h3 span {
   height: 22px;
 }
 
-.home-emi-heading h2 {
+#root main.home-page .home-emi-heading h2 {
   margin: 0;
-  color: #ffffff;
+  color: #f5ba38 !important;
   font-family: 'Manrope', sans-serif;
   font-size: 20px;
   font-weight: 800;
@@ -345,20 +346,20 @@ html[data-theme="dark"] #root main h3 span {
 
 .home-emi-heading p {
   margin: 2px 0 0;
-  color: #cde2d7;
+  color: #e0efe7;
   font-size: 12px;
 }
 
 .home-emi-input-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
   margin-bottom: 14px;
 }
 
 .home-emi-input-grid label {
   display: block;
-  color: #e2efe7;
+  color: #f0f8f3;
   font-size: 11px;
   font-weight: 600;
 }
@@ -376,6 +377,20 @@ html[data-theme="dark"] #root main h3 span {
   font-size: 14px;
   font-weight: 700;
   outline: none;
+}
+
+.home-emi-input-grid input[readonly] {
+  background: #edf6ef;
+  color: #0d5b43;
+}
+
+.home-emi-rate-note {
+  display: block;
+  margin-top: 4px;
+  color: #d8eee2;
+  font-size: 10px;
+  font-weight: 600;
+  text-align: right;
 }
 
 .home-emi-field {
@@ -534,7 +549,7 @@ html[data-theme="dark"] #root main h3 span {
 
 .home-why-content small {
   margin-top: 2px;
-  color: #63756e;
+  color: #4f665e;
   font-size: 11.5px;
   line-height: 1.35;
 }
@@ -558,7 +573,7 @@ html[data-theme="dark"] #root main h3 span {
   object-position: center bottom;
 }
 
-/* ── 5. How It Works ─────────────────────────────────────── */
+/* â”€â”€ 5. How It Works â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 #main-content main.home-page > section.home-process-section {
   padding-top: 0 !important;
   padding-bottom: 34px !important;
@@ -592,7 +607,7 @@ html[data-theme="dark"] #root main h3 span {
 
 .home-process-intro p {
   margin: 6px 0 0;
-  color: #63756e;
+  color: #4f665e;
   font-size: 12px;
   line-height: 1.45;
 }
@@ -644,7 +659,7 @@ html[data-theme="dark"] #root main h3 span {
 
 .home-process-steps small {
   margin-top: 3px;
-  color: #687971;
+  color: #4f665e;
   font-size: 10.5px;
   line-height: 1.35;
 }
@@ -658,7 +673,7 @@ html[data-theme="dark"] #root main h3 span {
   font-weight: 700;
 }
 
-/* ── 6. App Promo Banner ─────────────────────────────────── */
+/* â”€â”€ 6. App Promo Banner â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 #main-content main.home-page > section.home-app-section {
   padding-top: 0 !important;
   padding-bottom: 36px !important;
@@ -792,9 +807,9 @@ html[data-theme="dark"] #root main h3 span {
   color: #6b7a74;
 }
 
-.home-app-copy h2 {
+#root main.home-page .home-app-copy h2 {
   margin: 0 0 8px;
-  color: #ffffff;
+  color: #f5ba38 !important;
   font-family: 'Manrope', sans-serif;
   font-size: clamp(22px, 2.2vw, 27px);
   font-weight: 800;
@@ -853,7 +868,7 @@ html[data-theme="dark"] #root main h3 span {
   font-weight: 700;
 }
 
-/* ── 7. What Our Beneficiaries Say ───────────────────────── */
+/* â”€â”€ 7. What Our Beneficiaries Say â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 #main-content main.home-page > section.home-testimonials-section {
   padding-top: 8px !important;
   padding-bottom: 36px !important;
@@ -987,7 +1002,7 @@ html[data-theme="dark"] #root main h3 span {
   white-space: nowrap;
 }
 
-/* ── 8. Banking & Service Partners ───────────────────────── */
+/* â”€â”€ 8. Banking & Service Partners â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 #main-content main.home-page > section.home-partners-section {
   padding-top: 0 !important;
   padding-bottom: 44px !important;
@@ -1019,7 +1034,7 @@ html[data-theme="dark"] #root main h3 span {
   object-fit: contain;
 }
 
-/* ── Dark Theme Overrides ────────────────────────────────── */
+/* â”€â”€ Dark Theme Overrides â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 html[data-theme="dark"] .home-page,
 html[data-theme="dark"] #main-content main.home-page > section.home-solutions-section,
 html[data-theme="dark"] #main-content main.home-page > section.home-finance-section,
@@ -1102,7 +1117,7 @@ html[data-theme="dark"] .home-partner-card {
   background: #f5f7f3;
 }
 
-/* ── Responsive Breakpoints ──────────────────────────────── */
+/* â”€â”€ Responsive Breakpoints â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ */
 @media (max-width: 1100px) {
   .home-service-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));

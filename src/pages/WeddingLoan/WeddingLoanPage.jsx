@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import weddingImage from '../../assets/hero/wedding-loan-photo.jpg';
 import '../../styles/wedding-loan-page.css';
+import CTASection from '../../components/common/CTASection.jsx';
 
 const faqs = ['What is the maximum loan amount I can apply for?', 'How long does it take to get loan approval?', 'Can I prepay my loan before the tenure ends?'];
 const steps = [['bi-file-earmark-check', '1. Apply Online', 'Fill a simple enquiry form with your details.'], ['bi-search', '2. Verification', 'Our team reviews your information.'], ['bi-check-circle', '3. Approval', 'Get loan approval with clear terms.'], ['bi-cash-coin', '4. Disbursement', 'Receive funds in your account.']];
@@ -16,7 +17,7 @@ export default function WeddingLoanPage() {
     <section className="wedding-loan-container wedding-loan-info"><Info title="Eligibility Criteria" icon="bi-people" items={['Age: 21 to 60 years', 'Stable source of income', 'Residing in our operational area', 'Valid identity and address proof']} /><Info title="Required Documents" icon="bi-file-earmark-text" items={['Identity Proof (Aadhaar / PAN / Voter ID)', 'Address Proof (Aadhaar / Utility Bill)', 'Income Proof (Salary Slip / Bank Statement / ITR)', 'Wedding Estimate (e.g., vendor quote or plan details)']} /></section>
     <section className="wedding-loan-container wedding-loan-steps"><div className="wedding-loan-heading"><p>How to Apply</p></div><div className="wedding-loan-step-grid">{steps.map(([icon, title, copy], index) => <div key={title}><i className={`bi ${icon}`} /><strong>{title}</strong><small>{copy}</small>{index < steps.length - 1 && <b><i className="bi bi-arrow-right" /></b>}</div>)}</div></section>
     <section className="wedding-loan-container wedding-loan-faq"><div className="wedding-loan-heading"><p>Frequently Asked Questions</p></div>{faqs.map((faq) => <button type="button" key={faq}>{faq}<i className="bi bi-chevron-down" /></button>)}</section>
-    <section className="wedding-loan-cta wedding-loan-container"><i className="bi bi-gift" /><div><h2>Make Your Wedding Dreams a Reality</h2><p>Apply for a Wedding Loan today and celebrate your special day with peace of mind.</p></div><Link className="wedding-loan-button" to="/apply-loan">Apply Now <i className="bi bi-arrow-right" /></Link></section>
+    <CTASection icon="bi-gift" title="Make Your Wedding Dreams a Reality" description="Apply for a Wedding Loan today and celebrate your special day with peace of mind." buttonText="Apply Now" to="/apply-loan" />
   </main>;
 }
 function Slider({ label, icon, value, min, max, step, display, onChange }) { return <label className="wedding-loan-slider"><span><i className={`bi ${icon}`} /> {label}<output>{display}</output></span><input type="range" value={value} min={min} max={max} step={step} onChange={(event) => onChange(Number(event.target.value))} /></label>; }
