@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import agricultureImage from '../../assets/home/service-rural.jpg';
 import '../../styles/agriculture-loan-page.css';
+import '../../styles/service-loan-pages-ui.css';
 
 const faqs = ['What is an Agriculture Loan?', 'Who can apply for this loan?', 'What is the loan amount and tenure?', 'How is the EMI calculated?'];
 const steps = [['bi-file-earmark-check', '1. Submit Enquiry', 'Share basic details online.'], ['bi-search', '2. Verification', 'Our team reviews your information.'], ['bi-clipboard-check', '3. Approval', 'Get loan approval based on eligibility.'], ['bi-cash-coin', '4. Disbursement', 'Receive funds in your account.']];

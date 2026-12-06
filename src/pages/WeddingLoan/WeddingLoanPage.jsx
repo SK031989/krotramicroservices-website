@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import weddingImage from '../../assets/hero/wedding-loan-photo.jpg';
 import '../../styles/wedding-loan-page.css';
+import '../../styles/service-loan-pages-ui.css';
 import CTASection from '../../components/common/CTASection.jsx';
 
 const faqs = ['What is the maximum loan amount I can apply for?', 'How long does it take to get loan approval?', 'Can I prepay my loan before the tenure ends?'];

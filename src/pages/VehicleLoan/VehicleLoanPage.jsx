@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import vehicleImage from '../../assets/hero/car-loan-photo.jpg';
 import vehicleScene from '../../assets/hero/car-loan-scene.png';
 import '../../styles/vehicle-loan-page.css';
+import '../../styles/service-loan-pages-ui.css';
 
 const faqs = ['What is the maximum loan amount I can get?', 'What is the loan tenure for a Car/Bike Loan?', 'How is the EMI calculated?', 'Is a down payment required?'];
 const steps = [['bi-file-earmark-check', '1. Submit Enquiry', 'Share your details online.'], ['bi-search', '2. Verification', 'Our team reviews your information.'], ['bi-file-earmark-text', '3. Approval', 'Get a loan decision based on eligibility.'], ['bi-car-front', '4. Get Your Vehicle', 'Complete the process and own your car or bike.']];

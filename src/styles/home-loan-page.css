@@ -1,7 +1,750 @@
-.home-loan-page { --home-green: #006741; --home-dark: #004a35; --home-lime: #e2f8bf; --home-gold: #f7b91e; color: #123d31; background: #fff; overflow: hidden; }.home-loan-container { width: min(100% - 60px, 1180px); margin: 0 auto; }.home-loan-hero { background: linear-gradient(110deg, #fbfdf9, #f1f8ee 55%, #fff); }.home-loan-hero-inner { display: grid; grid-template-columns: .9fr 1.1fr; min-height: 252px; align-items: center; }.home-loan-hero h1 { margin: 0 0 9px; font-family: var(--font-heading); font-size: clamp(42px, 5vw, 58px); line-height: .95; letter-spacing: -.07em; }.home-loan-hero h1 span { color: #e3a711; }.home-loan-hero p { max-width: 300px; margin: 0 0 16px; font-size: 14px; line-height: 1.35; }.home-loan-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 36px; padding: 0 18px; border-radius: 999px; font-size: 11px; font-weight: 800; text-decoration: none; }.home-loan-button-gold { background: var(--home-gold); color: #173b2e; }.home-loan-hero-image { align-self: stretch; overflow: hidden; clip-path: ellipse(75% 94% at 65% 50%); }.home-loan-hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
-.home-loan-calculator-grid { display: grid; grid-template-columns: 1.18fr .95fr; gap: 18px; padding-top: 11px; }.home-loan-calculator, .home-loan-why { border: 1px solid #dce9da; border-radius: 13px; box-shadow: 0 7px 18px rgb(26 78 55 / 8%); }.home-loan-calculator { padding: 0 16px 10px; }.home-loan-calculator h2 { display: flex; align-items: center; gap: 9px; margin: 0 -16px 12px; padding: 9px 16px; border-radius: 12px 12px 0 0; background: var(--home-dark); color: #fff; font-family: var(--font-heading); font-size: 16px; }.home-loan-calculator h2 i { color: var(--home-lime); }.home-loan-slider { display: block; margin: 8px 0; }.home-loan-slider > span, .home-loan-tenure > span { display: flex; align-items: center; gap: 7px; font-size: 11px; font-weight: 800; }.home-loan-slider > span i, .home-loan-tenure i { color: #168e43; font-size: 16px; }.home-loan-slider output { min-width: 105px; margin-left: auto; padding: 5px 8px; border: 1px solid #dfe7e0; border-radius: 5px; text-align: right; font-size: 11px; }.home-loan-slider input { width: 100%; height: 4px; margin: 6px 0 1px; accent-color: #14943c; }.home-loan-slider small { display: flex; justify-content: space-between; font-size: 9px; }.home-loan-slider em { font-style: normal; }.home-loan-tenure { display: flex; align-items: center; justify-content: space-between; margin: 10px 0; }.home-loan-tenure select { min-width: 105px; padding: 6px 8px; border: 1px solid #dfe7e0; border-radius: 5px; background: #fff; font-size: 10px; }.home-loan-results { display: grid; grid-template-columns: repeat(3, 1fr); padding: 7px 0; border-radius: 8px; background: var(--home-lime); text-align: center; }.home-loan-results span { border-right: 1px solid #bddca8; font-size: 9px; }.home-loan-results span:last-child { border: 0; }.home-loan-results strong { display: block; margin-top: 2px; font-size: 13px; }.home-loan-calc-actions { display: grid; grid-template-columns: 1fr 120px; gap: 8px; margin-top: 8px; }.home-loan-calc-actions button { min-height: 29px; border: 0; border-radius: 999px; background: var(--home-green); color: #fff; font: 800 10px var(--font-body); cursor: pointer; }.home-loan-calc-actions button:last-child { border: 1px solid #2b9456; background: #fff; color: var(--home-green); }.home-loan-why { padding: 17px 20px; background: linear-gradient(145deg, #f5faf0, #edf7ec); }.home-loan-why h2 { margin: 0 0 17px; font-family: var(--font-heading); font-size: 19px; }.home-loan-why > div { display: flex; align-items: center; gap: 12px; margin: 11px 0; }.home-loan-why > div > i { display: grid; flex: 0 0 38px; width: 38px; height: 38px; place-items: center; border-radius: 50%; background: #dcf6d3; color: #158b3b; font-size: 22px; }.home-loan-why p { margin: 0; }.home-loan-why strong, .home-loan-why small { display: block; }.home-loan-why strong { font-size: 11px; }.home-loan-why small { margin-top: 2px; color: #5d7669; font-size: 9px; }
-.home-loan-info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding-top: 13px; }.home-loan-info { padding: 13px 17px; border: 1px solid #e0ebe0; border-radius: 13px; background: #f7fbf5; }.home-loan-info h2 { display: flex; align-items: center; gap: 9px; margin: 0 0 9px; font-family: var(--font-heading); font-size: 16px; }.home-loan-info h2 i { color: var(--home-green); }.home-loan-info ul { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }.home-loan-info li { display: flex; align-items: center; gap: 7px; font-size: 10px; }.home-loan-info li i { color: #27a342; }
-.home-loan-steps { padding-top: 14px; padding-bottom: 12px; }.home-loan-heading { text-align: center; }.home-loan-heading p { margin: 0; font-family: var(--font-heading); font-size: 19px; font-weight: 800; }.home-loan-heading p::before, .home-loan-heading p::after { display: inline-block; width: 43px; height: 1px; margin: 0 12px 6px; background: #4ca375; content: ''; }.home-loan-step-grid { display: grid; grid-template-columns: repeat(7, 1fr); align-items: center; gap: 8px; margin-top: 13px; }.home-loan-step-grid > div { grid-column: span 2; display: grid; grid-template-columns: 37px 1fr; align-items: center; min-height: 62px; padding: 9px; border-radius: 12px; background: #f6fbf3; box-shadow: 0 5px 14px rgb(21 78 50 / 7%); }.home-loan-step-grid > div i { grid-row: span 2; display: grid; width: 31px; height: 31px; place-items: center; border-radius: 50%; background: #e2f8d7; color: var(--home-green); font-size: 19px; }.home-loan-step-grid strong { font-size: 10px; }.home-loan-step-grid small { color: #61786c; font-size: 9px; }.home-loan-step-grid > b { color: #199046; font-size: 19px; text-align: center; }.home-loan-faq { padding-bottom: 13px; }.home-loan-faq button { display: flex; width: 100%; align-items: center; justify-content: space-between; margin-top: 5px; padding: 7px 13px; border: 0; border-radius: 999px; background: #f5faf4; color: #183e32; font: 700 10px var(--font-body); text-align: left; cursor: pointer; }.home-loan-faq button i { color: var(--home-green); }.home-loan-faq button.open { background: #e4f6d9; }.home-loan-cta { display: flex; align-items: center; gap: 16px; margin-top: 13px; margin-bottom: 18px; padding: 15px 28px; border-radius: 14px; background: linear-gradient(105deg, #003b43, #00523e 75%, #edb314); color: #fff; }.home-loan-cta > i { color: var(--home-lime); font-size: 37px; }.home-loan-cta h2 { margin: 0; font-family: var(--font-heading); font-size: 19px; }.home-loan-cta p { margin: 3px 0 0; color: #d2e7db; font-size: 10px; }.home-loan-cta a { margin-left: auto; white-space: nowrap; }
-@media (max-width: 760px) { .home-loan-container { width: min(100% - 32px, 1180px); }.home-loan-hero-inner { grid-template-columns: 1fr; }.home-loan-hero { padding-top: 22px; }.home-loan-hero-image { min-height: 210px; clip-path: none; }.home-loan-calculator-grid, .home-loan-info-grid { grid-template-columns: 1fr; }.home-loan-step-grid { grid-template-columns: 1fr; }.home-loan-step-grid > div { grid-column: auto; }.home-loan-step-grid > b { transform: rotate(90deg); }.home-loan-cta { align-items: flex-start; flex-wrap: wrap; padding: 17px; }.home-loan-cta a { margin-left: 53px; } }
-@media (max-width: 460px) { .home-loan-results strong { font-size: 11px; }.home-loan-calc-actions { grid-template-columns: 1fr; }.home-loan-calc-actions button:last-child { min-height: 29px; }.home-loan-heading p { font-size: 16px; }.home-loan-heading p::before, .home-loan-heading p::after { width: 20px; margin-inline: 6px; }.home-loan-cta h2 { font-size: 16px; } }
-html[data-theme="dark"] .home-loan-page { color: #e8f3eb; background: #101f19; } html[data-theme="dark"] .home-loan-hero { background: linear-gradient(110deg, #142a21, #19372b 55%, #1b3027); } html[data-theme="dark"] .home-loan-hero p, html[data-theme="dark"] .home-loan-why small, html[data-theme="dark"] .home-loan-slider small, html[data-theme="dark"] .home-loan-info li, html[data-theme="dark"] .home-loan-step-grid small { color: #b9cec0; } html[data-theme="dark"] .home-loan-calculator, html[data-theme="dark"] .home-loan-why, html[data-theme="dark"] .home-loan-info, html[data-theme="dark"] .home-loan-step-grid > div { border-color: #345347; background: #19372c; } html[data-theme="dark"] .home-loan-slider output, html[data-theme="dark"] .home-loan-tenure select { border-color: #456356; background: #142a21; color: #e8f3eb; color-scheme: dark; } html[data-theme="dark"] .home-loan-why h2, html[data-theme="dark"] .home-loan-info h2, html[data-theme="dark"] .home-loan-step-grid strong, html[data-theme="dark"] .home-loan-faq button { color: #e8f3eb; } html[data-theme="dark"] .home-loan-faq button { background: #19372c; } html[data-theme="dark"] .home-loan-faq button.open { background: #315b3c; }
+﻿.home-loan-page {
+  --home-green: #006741;
+  --home-dark: #004a35;
+  --home-lime: #e2f8bf;
+  --home-gold: #f7b91e;
+  color: #123d31;
+  background: #fff;
+  overflow: hidden;
+}
+
+.home-loan-hero {
+  background: linear-gradient(110deg, #fbfdf9, #f1f8ee 55%, #fff);
+}
+
+.home-loan-hero h1 {
+  margin: 0 0 9px;
+  font-family: var(--font-heading);
+  font-size: clamp(42px, 5vw, 58px);
+  line-height: .95;
+  letter-spacing: -.07em;
+}
+.home-loan-hero h1 span {
+  color: #e3a711;
+}
+.home-loan-hero p {
+  max-width: 300px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.home-loan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  text-decoration: none;
+}
+.home-loan-button-gold {
+  background: var(--home-gold);
+  color: #173b2e;
+}
+.home-loan-hero-image {
+  align-self: stretch;
+  overflow: hidden;
+  clip-path: ellipse(75% 94% at 65% 50%);
+}
+.home-loan-hero-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.home-loan-calculator-inner {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 20px;
+}
+.home-loan-calculator-grid {
+  display: grid;
+  grid-template-columns: 1.18fr .95fr;
+  gap: 18px;
+  padding-top: 11px;
+}
+.home-loan-calculator, .home-loan-why {
+  border: 1px solid #dce9da;
+  border-radius: 13px;
+  box-shadow: 0 7px 18px rgb(26 78 55 / 8%);
+}
+.home-loan-calculator {
+  padding: 0 16px 10px;
+}
+.home-loan-calculator h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 -16px 12px;
+  padding: 9px 16px;
+  border-radius: 12px 12px 0 0;
+  background: var(--home-dark);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-size: 16px;
+}
+.home-loan-calculator h2 i {
+  color: var(--home-lime);
+}
+.home-loan-slider {
+  display: block;
+  margin: 8px 0;
+}
+.home-loan-slider > span, .home-loan-tenure > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 800;
+}
+.home-loan-slider > span i, .home-loan-tenure i {
+  color: #168e43;
+  font-size: 16px;
+}
+.home-loan-slider output {
+  min-width: 105px;
+  margin-left: auto;
+  padding: 5px 8px;
+  border: 1px solid #dfe7e0;
+  border-radius: 5px;
+  text-align: right;
+  font-size: 11px;
+}
+.home-loan-slider input {
+  width: 100%;
+  height: 4px;
+  margin: 6px 0 1px;
+  accent-color: #14943c;
+}
+.home-loan-slider small {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+}
+.home-loan-slider em {
+  font-style: normal;
+}
+.home-loan-tenure {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 10px 0;
+}
+.home-loan-tenure select {
+  min-width: 105px;
+  padding: 6px 8px;
+  border: 1px solid #dfe7e0;
+  border-radius: 5px;
+  background: #fff;
+  font-size: 10px;
+}
+.home-loan-results {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 7px 0;
+  border-radius: 8px;
+  background: var(--home-lime);
+  text-align: center;
+}
+.home-loan-results span {
+  border-right: 1px solid #bddca8;
+  font-size: 9px;
+}
+.home-loan-results span:last-child {
+  border: 0;
+}
+.home-loan-results strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+}
+.home-loan-calc-actions {
+  display: grid;
+  grid-template-columns: 1fr 120px;
+  gap: 8px;
+  margin-top: 8px;
+}
+.home-loan-calc-actions button {
+  min-height: 29px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--home-green);
+  color: #fff;
+  font: 800 10px var(--font-body);
+  cursor: pointer;
+}
+.home-loan-calc-actions button:last-child {
+  border: 1px solid #2b9456;
+  background: #fff;
+  color: var(--home-green);
+}
+.home-loan-why {
+  padding: 17px 20px;
+  background: linear-gradient(145deg, #f5faf0, #edf7ec);
+}
+.home-loan-why h2 {
+  margin: 0 0 17px;
+  font-family: var(--font-heading);
+  font-size: 19px;
+}
+.home-loan-why > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 11px 0;
+}
+.home-loan-why > div > i {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: #dcf6d3;
+  color: #158b3b;
+  font-size: 22px;
+}
+.home-loan-why p {
+  margin: 0;
+}
+.home-loan-why strong, .home-loan-why small {
+  display: block;
+}
+.home-loan-why strong {
+  font-size: 11px;
+}
+.home-loan-why small {
+  margin-top: 2px;
+  color: #5d7669;
+  font-size: 9px;
+}
+
+.home-loan-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  padding-top: 13px;
+}
+.home-loan-info {
+  padding: 13px 17px;
+  border: 1px solid #e0ebe0;
+  border-radius: 13px;
+  background: #f7fbf5;
+}
+.home-loan-info h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 9px;
+  font-family: var(--font-heading);
+  font-size: 16px;
+}
+.home-loan-info h2 i {
+  color: var(--home-green);
+}
+.home-loan-info ul {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-loan-info li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+}
+.home-loan-info li i {
+  color: #27a342;
+}
+
+.home-loan-steps {
+  padding-top: 14px;
+  padding-bottom: 12px;
+}
+.home-loan-heading {
+  text-align: center;
+}
+.home-loan-heading p {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+  font-weight: 800;
+}
+.home-loan-heading p::before, .home-loan-heading p::after {
+  display: inline-block;
+  width: 43px;
+  height: 1px;
+  margin: 0 12px 6px;
+  background: #4ca375;
+  content: '';
+}
+.home-loan-step-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: center;
+  gap: 8px;
+  margin-top: 13px;
+}
+.home-loan-step-grid > div {
+  grid-column: span 2;
+  display: grid;
+  grid-template-columns: 37px 1fr;
+  align-items: center;
+  min-height: 62px;
+  padding: 9px;
+  border-radius: 12px;
+  background: #f6fbf3;
+  box-shadow: 0 5px 14px rgb(21 78 50 / 7%);
+}
+.home-loan-step-grid > div i {
+  grid-row: span 2;
+  display: grid;
+  width: 31px;
+  height: 31px;
+  place-items: center;
+  border-radius: 50%;
+  background: #e2f8d7;
+  color: var(--home-green);
+  font-size: 19px;
+}
+.home-loan-step-grid strong {
+  font-size: 10px;
+}
+.home-loan-step-grid small {
+  color: #61786c;
+  font-size: 9px;
+}
+.home-loan-step-grid > b {
+  color: #199046;
+  font-size: 19px;
+  text-align: center;
+}
+.home-loan-faq {
+  padding-bottom: 13px;
+}
+.home-loan-faq button {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5px;
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 999px;
+  background: #f5faf4;
+  color: #183e32;
+  font: 700 10px var(--font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.home-loan-faq button i {
+  color: var(--home-green);
+}
+.home-loan-faq button.open {
+  background: #e4f6d9;
+}
+.home-loan-cta {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 13px;
+  margin-bottom: 18px;
+  padding: 15px 28px;
+  border-radius: 14px;
+  background: linear-gradient(105deg, #003b43, #00523e 75%, #edb314);
+  color: #fff;
+}
+.home-loan-cta > i {
+  color: var(--home-lime);
+  font-size: 37px;
+}
+.home-loan-cta h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 19px;
+}
+.home-loan-cta p {
+  margin: 3px 0 0;
+  color: #d2e7db;
+  font-size: 10px;
+}
+.home-loan-cta a {
+  margin-left: auto;
+  white-space: nowrap;
+}
+@media (max-width: 991px) {
+  .home-loan-hero-image-wrapper {
+	height: 200px;
+}
+.home-loan-hero-image-wrapper img {
+	height: 100%;
+	width: 100%;
+	object-fit: cover;
+}
+}
+
+
+@media (max-width: 767px) {
+  .home-loan-container {
+  width: min(100% - 32px, 1180px);
+}
+
+.home-loan-hero {
+  padding-top: 22px;
+}
+.home-loan-hero-image {
+  min-height: 210px;
+  clip-path: none;
+}
+.home-loan-calculator-grid, .home-loan-info-grid {
+  grid-template-columns: 1fr;
+}
+.home-loan-step-grid {
+  grid-template-columns: 1fr;
+}
+.home-loan-step-grid > div {
+  grid-column: auto;
+}
+.home-loan-step-grid > b {
+  transform: rotate(90deg);
+}
+.home-loan-cta {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 17px;
+}
+.home-loan-cta a {
+  margin-left: 53px;
+}
+
+}
+
+@media (max-width: 460px) {
+  .home-loan-results strong {
+  font-size: 11px;
+}
+.home-loan-calc-actions {
+  grid-template-columns: 1fr;
+}
+.home-loan-calc-actions button:last-child {
+  min-height: 29px;
+}
+.home-loan-heading p {
+  font-size: 16px;
+}
+.home-loan-heading p::before, .home-loan-heading p::after {
+  width: 20px;
+  margin-inline: 6px;
+}
+.home-loan-cta h2 {
+  font-size: 16px;
+}
+
+}
+
+html[data-theme="dark"] .home-loan-page {
+  color: #e8f3eb;
+  background: #101f19;
+}
+ html[data-theme="dark"] .home-loan-hero {
+  background: linear-gradient(110deg, #142a21, #19372b 55%, #1b3027);
+}
+ html[data-theme="dark"] .home-loan-hero p, html[data-theme="dark"] .home-loan-why small, html[data-theme="dark"] .home-loan-slider small, html[data-theme="dark"] .home-loan-info li, html[data-theme="dark"] .home-loan-step-grid small {
+  color: #b9cec0;
+}
+ html[data-theme="dark"] .home-loan-calculator, html[data-theme="dark"] .home-loan-why, html[data-theme="dark"] .home-loan-info, html[data-theme="dark"] .home-loan-step-grid > div {
+  border-color: #345347;
+  background: #19372c;
+}
+ html[data-theme="dark"] .home-loan-slider output, html[data-theme="dark"] .home-loan-tenure select {
+  border-color: #456356;
+  background: #142a21;
+  color: #e8f3eb;
+  color-scheme: dark;
+}
+ html[data-theme="dark"] .home-loan-why h2, html[data-theme="dark"] .home-loan-info h2, html[data-theme="dark"] .home-loan-step-grid strong, html[data-theme="dark"] .home-loan-faq button {
+  color: #e8f3eb;
+}
+ html[data-theme="dark"] .home-loan-faq button {
+  background: #19372c;
+}
+ html[data-theme="dark"] .home-loan-faq button.open {
+  background: #315b3c;
+}
+
+
+.home-loan-hero-image-dark {
+  display: none;
+}
+
+
+html[data-theme="dark"] .home-loan-hero-image-light {
+  display: none;
+}
+
+
+html[data-theme="dark"] .home-loan-hero-image-dark {
+  display: block;
+}
+
+/* Home Loan content sections */
+.home-loan-page .home-loan-container {
+  width: min(100% - 56px, 1320px);
+  margin-inline: auto;
+}
+
+.home-loan-page .home-loan-calculator-main {
+  padding-top: 20px;
+}
+
+.home-loan-page .home-loan-calculator-inner {
+  grid-template-columns: 1.15fr 0.9fr;
+  align-items: stretch;
+}
+
+.home-loan-page .home-loan-calculator {
+  overflow: hidden;
+  padding-bottom: 16px;
+  background: #fff;
+}
+
+.home-loan-page .home-loan-calculator h2 {
+  padding: 12px 16px;
+  font-size: 18px;
+}
+
+.home-loan-page .home-loan-slider {
+  margin: 14px 0;
+}
+
+.home-loan-page .home-loan-slider > span,
+.home-loan-page .home-loan-tenure > span {
+  font-size: 14px;
+}
+
+.home-loan-page .home-loan-slider output,
+.home-loan-page .home-loan-tenure select {
+  font-size: 14px;
+}
+
+.home-loan-page .home-loan-slider small {
+  font-size: 12px;
+}
+
+.home-loan-page .home-loan-results {
+  background: #e2f8d8;
+  color: #123d31;
+  padding: 12px 0;
+}
+
+.home-loan-page .home-loan-results span {
+  padding: 0 5px;
+  color: #123d31;
+  font-size: 12px;
+}
+
+.home-loan-page .home-loan-results strong {
+  color: #006741;
+  font-size: 16px;
+}
+
+.home-loan-page .home-loan-calc-actions button {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.home-loan-page .home-loan-why {
+  padding: 22px;
+}
+
+.home-loan-page .home-loan-why h2 {
+  font-size: 20px;
+}
+
+.home-loan-page .home-loan-why strong {
+  font-size: 15px;
+}
+
+.home-loan-page .home-loan-why small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.home-loan-page .home-loan-info-grid {
+  display: block;
+  padding-top: 18px;
+}
+
+.home-loan-page .home-loan-info-grid > .home-loan-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.home-loan-page .home-loan-info {
+  padding: 18px;
+}
+
+.home-loan-page .home-loan-info h2 {
+  font-size: 18px;
+}
+
+.home-loan-page .home-loan-info li {
+  align-items: flex-start;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.home-loan-page .home-loan-steps {
+  padding: 24px 0 18px;
+}
+
+.home-loan-page .home-loan-step-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.home-loan-page .home-loan-step-grid > div {
+  position: relative;
+  grid-column: auto;
+  grid-template-columns: 42px 1fr;
+  gap: 2px 10px;
+  min-height: 90px;
+  padding: 12px;
+}
+
+.home-loan-page .home-loan-step-grid > div > i {
+  width: 40px;
+  height: 40px;
+  font-size: 22px;
+}
+
+.home-loan-page .home-loan-step-grid strong {
+  font-size: 14px;
+}
+
+.home-loan-page .home-loan-step-grid small {
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.home-loan-page .home-loan-step-grid > div > b {
+  position: absolute;
+  right: -13px;
+  top: 50%;
+  z-index: 1;
+  transform: translateY(-50%);
+  color: #168d3c;
+}
+
+.home-loan-page .home-loan-step-grid > div > b i {
+  display: inline;
+  width: auto;
+  height: auto;
+  background: transparent;
+}
+
+.home-loan-page .home-loan-faq {
+  padding-bottom: 24px;
+}
+
+.home-loan-page .home-loan-faq .home-loan-heading {
+  margin-bottom: 12px;
+}
+
+.home-loan-page .home-loan-faq button {
+  min-height: 42px;
+  padding: 10px 16px;
+  font-size: 16px;
+}
+
+.home-loan-page .home-loan-faq-answer {
+  margin: 0;
+  padding: 10px 16px 12px;
+  color: #405f50;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+html[data-theme="dark"] .home-loan-page .home-loan-calculator,
+html[data-theme="dark"] .home-loan-page .home-loan-why,
+html[data-theme="dark"] .home-loan-page .home-loan-info,
+html[data-theme="dark"] .home-loan-page .home-loan-step-grid > div {
+  background: #19372c;
+  border-color: #345347;
+}
+
+html[data-theme="dark"] .home-loan-page .home-loan-results {
+  background: #2b5b3d;
+  color: #e8f3eb;
+}
+
+html[data-theme="dark"] .home-loan-page .home-loan-results strong {
+  color: #f3ffd9;
+}
+
+html[data-theme="dark"] .home-loan-page .home-loan-results span {
+  color: #e8f3eb;
+}
+
+html[data-theme="dark"] .home-loan-page .home-loan-faq-answer {
+  color: #c5d9cd;
+}
+
+html[data-theme="dark"] .home-loan-page .home-loan-faq button {
+  background: #19372c;
+  color: #e8f3eb;
+}
+
+html[data-theme="dark"] .home-loan-page .home-loan-faq button.open {
+  background: #315b3c;
+}
+
+@media (max-width: 991px) {
+  .home-loan-page .home-loan-step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-loan-page .home-loan-step-grid > div > b {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .home-loan-page .home-loan-calculator-inner,
+  .home-loan-page .home-loan-info-grid > .home-loan-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 599px) {
+  .home-loan-page .home-loan-container {
+    width: min(100% - 24px, 1320px);
+  }
+
+  .home-loan-page .home-loan-step-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .home-loan-page .home-loan-results strong {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+  .home-loan-results {
+	
+	grid-template-columns: repeat(1, 1fr);
+	gap: 16px;
+}
+.home-loan-results span {
+	border-right: none;
+	border-bottom: 1px solid #bddca8;
+	padding-bottom: 16px !important;
+}
+}
+
+

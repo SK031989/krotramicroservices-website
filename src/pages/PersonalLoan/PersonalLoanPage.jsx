@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import coupleImage from '../../assets/hero/personal-loan-photo.jpg';
 import '../../styles/personal-loan-page.css';
+import '../../styles/service-loan-pages-ui.css';
 
 const benefits = [['bi-coin', 'Flexible Amount', 'Choose a loan amount as per your need.'], ['bi-calendar3', 'Suitable Tenure', 'Repayment option based on your plan.'], ['bi-percent', 'Competitive Terms', 'Simple and transparent process.'], ['bi-hand-thumbs-up', 'Multiple Purpose', 'Use for medical, education, home or other personal needs.']];
 const steps = [['bi-file-earmark-check', '1. Apply Online', 'Share your basic details.'], ['bi-shield-check', '2. Verification', 'Our team reviews your information.'], ['bi-cash-coin', '3. Get Support', 'Receive update and guidance on next steps.']];

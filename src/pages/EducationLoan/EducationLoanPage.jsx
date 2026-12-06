@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import educationImage from '../../assets/home/service-education.png';
 import '../../styles/education-loan-page.css';
+import '../../styles/service-loan-pages-ui.css';
 import CTASection from '../../components/common/CTASection.jsx';
 
 const faqs = ['What is an Education Loan?', 'What can the loan amount be used for?', 'Who can apply for an Education Loan?', 'What is the repayment tenure?', 'How do I apply for an Education Loan?'];
