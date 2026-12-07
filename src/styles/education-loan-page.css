@@ -1,32 +1,588 @@
-.education-loan-page { --edu-green:#006641; --edu-dark:#004a35; --edu-lime:#e4f8c9; --edu-gold:#f7b91e; color:#123d31; background:#fff; overflow:hidden; }
-.education-loan-container { width:min(100% - 56px,1180px); margin:0 auto; }
-.education-loan-hero { color:#fff; background:linear-gradient(110deg,#004936,#006a48 56%,#f0bd2d); }
-.education-loan-hero-inner { display:grid; grid-template-columns:.9fr 1.1fr; min-height:245px; align-items:center; }
-.education-loan-hero h1 { margin:0 0 8px; font-family:var(--font-heading); font-size:clamp(38px,4.5vw,56px); line-height:1; letter-spacing:-.055em; }
-.education-loan-hero p { max-width:315px; margin:0 0 16px; color:#e5f4eb; font-size:14px; line-height:1.35; }
-.education-loan-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:36px; padding:0 19px; border-radius:999px; background:#ffc52a; color:#173b2e; font-size:11px; font-weight:800; text-decoration:none; }
-.education-loan-hero-image { align-self:stretch; overflow:hidden; clip-path:ellipse(78% 96% at 64% 50%); }
-.education-loan-hero-image img { width:100%; height:100%; object-fit:cover; object-position:center; }
-.education-loan-points { display:flex; gap:18px; margin-top:18px; }
-.education-loan-points span { display:flex; align-items:center; gap:5px; max-width:85px; font-size:8px; font-weight:700; }
-.education-loan-points i { color:#ffca27; font-size:17px; }
-.education-loan-layout { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; padding-top:14px; }
-.education-loan-calculator,.education-loan-benefits { border:1px solid #dce9da; border-radius:13px; box-shadow:0 7px 18px rgb(24 77 52 / 9%); }
-.education-loan-calculator { padding:0 16px 12px; }
-.education-loan-calculator h2 { margin:0 -16px 0; padding:9px 16px 2px; border-radius:12px 12px 0 0; background:var(--edu-dark); color:#fff; font-family:var(--font-heading); font-size:16px; }
-.education-loan-calculator h2 i { color:#ffd028; }
-.education-loan-calculator > p { margin:0 -16px 10px; padding:0 16px 8px; background:var(--edu-dark); color:#dceee4; font-size:9px; }
-.education-loan-slider { display:block; margin:10px 0; }
-.education-loan-slider > span,.education-loan-tenure { display:flex; align-items:center; gap:6px; font-size:10px; font-weight:800; }
-.education-loan-slider i { color:#168d3c; }.education-loan-slider output { min-width:105px; margin-left:auto; padding:5px; border:1px solid #dce6df; border-radius:5px; text-align:right; font-size:10px; }
-.education-loan-slider input { width:100%; height:4px; accent-color:#14943d; }.education-loan-tenure { justify-content:space-between; margin:10px 0; }.education-loan-tenure select { min-width:125px; padding:6px; border:1px solid #dce6df; border-radius:5px; font-size:10px; }
-.education-loan-results { display:grid; grid-template-columns:repeat(3,1fr); margin-top:9px; padding:8px 0; border-radius:8px; background:var(--edu-lime); text-align:center; }.education-loan-results span { border-right:1px solid #bddda8; font-size:9px; }.education-loan-results span:last-child { border:0; }.education-loan-results strong { display:block; margin-top:2px; font-size:13px; }
-.education-loan-calculator > button { width:100%; min-height:31px; margin-top:8px; border:0; border-radius:999px; background:linear-gradient(90deg,#ffd34c,#f3aa00); color:#173b2e; font:800 11px var(--font-body); }
-.education-loan-benefits { padding:0 17px 12px; background:#f5faf0; }.education-loan-benefits h2 { display:flex; align-items:center; gap:9px; margin:0 -17px 11px; padding:10px 17px; font-family:var(--font-heading); font-size:17px; }.education-loan-benefits h2 i { color:#168d3c; }.education-loan-benefits ul,.education-loan-info-grid ul { display:grid; gap:7px; margin:0; padding:0; list-style:none; }.education-loan-benefits li,.education-loan-info-grid li { display:flex; gap:7px; font-size:10px; line-height:1.2; }.education-loan-benefits li i,.education-loan-info-grid li i { color:#2aaa45; }
-.education-loan-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding-top:14px; }.education-loan-info-grid article { padding:13px 17px; border-radius:13px; background:#f0f9e8; }.education-loan-info-grid h2 { display:flex; align-items:center; gap:8px; margin:0 0 9px; font-family:var(--font-heading); font-size:16px; }.education-loan-info-grid h2 i { color:var(--edu-green); }
-.education-loan-steps { padding:17px 0 13px; }.education-loan-heading { text-align:center; }.education-loan-heading p { margin:0; font-family:var(--font-heading); font-size:19px; font-weight:800; }.education-loan-heading p::before,.education-loan-heading p::after { display:inline-block; width:45px; height:1px; margin:0 12px 6px; background:#54a273; content:''; }.education-loan-step-grid { display:grid; grid-template-columns:repeat(7,1fr); align-items:center; gap:8px; margin-top:13px; }.education-loan-step-grid > div { grid-column:span 1; display:grid; grid-template-columns:36px 1fr; align-items:center; min-height:66px; padding:8px; border-radius:12px; background:#f5faef; }.education-loan-step-grid > div > i { grid-row:span 2; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:#e2f8d7; color:#14863d; font-size:18px; }.education-loan-step-grid strong { font-size:9px; }.education-loan-step-grid small { color:#5d7569; font-size:8px; }.education-loan-step-grid > b { color:#168e3e; font-size:20px; text-align:center; }
-.education-loan-faq { display:grid; grid-template-columns:.8fr 1.2fr; gap:20px; align-items:center; padding-bottom:14px; }.education-loan-faq-art { height:150px; border-radius:90px 90px 20px 20px; overflow:hidden; background:#eaf8de; }.education-loan-faq-art img { width:100%; height:100%; object-fit:cover; }.education-loan-faq button { display:flex; width:100%; justify-content:space-between; margin-top:5px; padding:7px 12px; border:0; border-radius:999px; background:#f3f9ea; color:#153d31; font:700 10px var(--font-body); text-align:left; }.education-loan-faq button i { color:var(--edu-green); }
-.education-loan-cta { display:flex; align-items:center; gap:16px; margin-top:13px; margin-bottom:18px; padding:15px 28px; border-radius:14px; background:linear-gradient(105deg,#003b43,#00513e 75%,#e5aa16); color:#fff; }.education-loan-cta > i { color:#fff; font-size:37px; }.education-loan-cta h2 { margin:0; font-family:var(--font-heading); font-size:19px; }.education-loan-cta p { margin:3px 0 0; color:#d4e8dc; font-size:10px; }.education-loan-cta a { margin-left:auto; white-space:nowrap; }
-@media (max-width:760px) { .education-loan-container { width:min(100% - 32px,1180px); }.education-loan-hero-inner { grid-template-columns:1fr; }.education-loan-hero-inner > div:first-child { padding:30px 0 20px; }.education-loan-hero-image { min-height:215px; clip-path:none; }.education-loan-points { flex-wrap:wrap; }.education-loan-layout,.education-loan-info-grid,.education-loan-faq { grid-template-columns:1fr; }.education-loan-step-grid { grid-template-columns:1fr; }.education-loan-step-grid > div { grid-column:auto; }.education-loan-step-grid > b { transform:rotate(90deg); }.education-loan-cta { align-items:flex-start; flex-wrap:wrap; padding:17px; }.education-loan-cta a { margin-left:54px; } }
-@media (max-width:460px) { .education-loan-results strong { font-size:11px; }.education-loan-heading p { font-size:16px; }.education-loan-heading p::before,.education-loan-heading p::after { width:22px; margin-inline:6px; }.education-loan-cta h2 { font-size:16px; } }
-html[data-theme="dark"] .education-loan-page { color:#e8f3eb; background:#101f19; } html[data-theme="dark"] .education-loan-hero { background:linear-gradient(110deg,#073e31,#07533e 56%,#66521b); } html[data-theme="dark"] .education-loan-benefits,html[data-theme="dark"] .education-loan-info-grid article,html[data-theme="dark"] .education-loan-step-grid > div,html[data-theme="dark"] .education-loan-faq button { background:#19372c; } html[data-theme="dark"] .education-loan-calculator,html[data-theme="dark"] .education-loan-benefits,html[data-theme="dark"] .education-loan-info-grid article { border-color:#345347; } html[data-theme="dark"] .education-loan-faq button { color:#e8f3eb; } html[data-theme="dark"] .education-loan-slider output,html[data-theme="dark"] .education-loan-tenure select { border-color:#456356; background:#142a21; color:#e8f3eb; color-scheme:dark; }
+﻿.education-loan-landing {
+  --education-ink: #09271d;
+  --education-muted: #244237;
+  --education-paper: #fff;
+  --education-panel: linear-gradient(145deg, #f7faf3, #e9f5e1);
+  --education-results: #e1f8cd;
+  --education-border: #d6e5d4;
+  --education-icon: #087323;
+  --education-shadow: 0 2px 5px rgb(12 58 34 / 14%);
+  background: var(--education-paper);
+  color: var(--education-ink);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.education-loan-landing :is(h1, h2, h3, p) {
+  margin: 0;
+}
+
+.education-loan-landing :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.14;
+}
+
+.education-loan-landing h2 {
+  font-size: clamp(22px, 2.4vw, 29px);
+}
+
+.education-loan-landing h3 {
+  font-size: 18px;
+}
+
+.education-loan-landing :focus-visible {
+  outline: 2px solid #b17c00;
+  outline-offset: 3px;
+}
+
+.education-loan-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(270px, 27vw, 365px);
+  overflow: hidden;
+  background: linear-gradient(115deg, #022d21, #08613a);
+  color: #fff;
+}
+
+.education-loan-hero-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 57%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  mask-image: linear-gradient(90deg, transparent, #000 7%);
+}
+
+.education-loan-hero-copy {
+  padding-block: 24px;
+}
+
+.education-loan-hero h1 {
+  color: inherit;
+  font-size: clamp(38px, 5vw, 66px);
+  letter-spacing: -.04em;
+}
+
+.education-loan-hero p {
+  max-width: 34ch;
+  margin: 5px 0 14px;
+  color: inherit;
+  font-size: clamp(17px, 1.9vw, 23px);
+  line-height: 1.2;
+}
+
+.education-loan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 24px;
+  border: 1px solid #ffdc68;
+  border-radius: 99px;
+  background: linear-gradient(#ffe488, #ffb80e);
+  color: #09271d;
+  font: 800 17px var(--font-body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.education-loan-button:hover {
+  background: #ffce4c;
+  color: #09271d;
+}
+
+.education-loan-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education-loan-highlights li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.education-loan-highlights li + li {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #e2e9d7;
+}
+
+.education-loan-highlights li span {
+  max-width: 9ch;
+}
+
+.education-loan-highlights i,
+.education-loan-calculator-heading > i {
+  color: #ffd23f;
+  font-size: 32px;
+}
+
+.education-loan-overview,
+.education-loan-steps,
+.education-loan-faq,
+.education-loan-cta-section {
+  padding-top: 20px;
+}
+
+.education-loan-layout {
+  display: grid;
+  grid-template-columns: .95fr 1fr;
+  gap: 20px;
+}
+
+.education-loan-calculator {
+  align-self: start;
+  padding: 0 4px 4px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #08623e, #032f24 68%, #005237);
+  box-shadow: var(--education-shadow);
+}
+
+.education-loan-calculator-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  color: #fff;
+}
+
+.education-loan-calculator-heading > i {
+  font-size: 41px;
+}
+
+.education-loan-calculator-heading h2,
+.education-loan-calculator-heading p {
+  color: inherit;
+}
+
+.education-loan-calculator-heading p {
+  margin-top: 3px;
+  font-size: 14px;
+}
+
+.education-loan-calculator form {
+  padding: 12px 16px 15px;
+  border-radius: 13px;
+  background: var(--education-paper);
+}
+
+.education-loan-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.education-loan-field :is(output, select) {
+  width: min(42%, 175px);
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--education-border);
+  border-radius: 8px;
+  background: var(--education-panel);
+  color: inherit;
+  font-size: 16px;
+}
+
+.education-loan-slider {
+  margin-bottom: 10px;
+}
+
+.education-loan-slider input {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  margin: 8px 0 2px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #5ac414, #168223 var(--education-progress), #c8d2ca var(--education-progress));
+  cursor: pointer;
+}
+
+.education-loan-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 3px solid #32a821;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.education-loan-slider input::-moz-range-thumb {
+  width: 12px;
+  height: 12px;
+  border: 3px solid #32a821;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.education-loan-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 14px 0 10px;
+  padding: 10px 0;
+  border-radius: 12px;
+  background: var(--education-results);
+  text-align: center;
+  font-size: 14px;
+}
+
+.education-loan-results > span {
+  padding-inline: 3px;
+  overflow-wrap: anywhere;
+}
+
+.education-loan-results > span + span {
+  border-inline-start: 1px solid var(--education-border);
+}
+
+.education-loan-results strong {
+  display: block;
+  font-size: clamp(15px, 1.9vw, 23px);
+}
+
+.education-loan-calculator button {
+  width: 100%;
+}
+
+.education-loan-info {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.education-loan-info article,
+.education-loan-step-grid li {
+  padding: 14px;
+  border-radius: 17px;
+  background: var(--education-panel);
+  box-shadow: var(--education-shadow);
+}
+
+.education-loan-info h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: clamp(20px, 1.9vw, 25px);
+}
+
+.education-loan-info h2 i {
+  color: var(--education-icon);
+  font-size: 30px;
+}
+
+.education-loan-info ul,
+.education-loan-step-grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.education-loan-info li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 5px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.education-loan-info li i {
+  color: var(--education-icon);
+}
+
+.education-loan-info .education-loan-benefits {
+  position: relative;
+  grid-column: 1 / -1;
+  padding-inline-start: 72px;
+}
+
+.education-loan-benefits h2 i {
+  position: absolute;
+  inset-block-start: 14px;
+  inset-inline-start: 14px;
+  font-size: 44px;
+}
+
+.education-loan-steps h2 {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+.education-loan-steps h2::before,
+.education-loan-steps h2::after {
+  flex: 0 1 88px;
+  height: 1px;
+  background: var(--education-icon);
+  content: '';
+}
+
+.education-loan-step-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px;
+  text-align: center;
+}
+
+.education-loan-step-grid li {
+  position: relative;
+}
+
+.education-loan-step-grid li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -31px;
+  transform: translateY(-50%);
+  color: var(--education-icon);
+  font-size: 26px;
+  content: '→';
+}
+
+.education-loan-step-grid i {
+  color: var(--education-icon);
+  font-size: 36px;
+}
+
+.education-loan-step-grid p {
+  max-width: 23ch;
+  margin: 4px auto 0;
+  font-size: 15px;
+  line-height: 1.25;
+}
+
+.education-loan-faq-layout {
+  display: grid;
+  grid-template-columns: .85fr 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.education-loan-faq img {
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+.education-loan-faq h2 {
+  margin-bottom: 10px;
+}
+
+.education-loan-faq details {
+  margin-bottom: 5px;
+  border: 1px solid var(--education-border);
+  border-radius: 17px;
+  background: var(--education-paper);
+  box-shadow: var(--education-shadow);
+}
+
+.education-loan-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 38px;
+  padding: 5px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.education-loan-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.education-loan-faq summary i {
+  color: var(--education-icon);
+}
+
+.education-loan-faq details[open] i {
+  transform: rotate(45deg);
+}
+
+.education-loan-faq details p {
+  padding: 0 16px 12px;
+  color: var(--education-muted);
+  font-size: 15px;
+}
+
+.education-loan-cta-section {
+  padding-bottom: 16px;
+}
+
+.education-loan-cta {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 26px;
+  border-radius: 17px;
+  background: linear-gradient(135deg, #ffc420 5%, #087549 5.5%, #034029 9%, #07603b 92%, #ffbd14 95%);
+  color: #fff;
+}
+
+.education-loan-cta > i {
+  padding-inline: 16px 24px;
+  border-inline-end: 1px solid #dfeadf;
+  font-size: 48px;
+}
+
+.education-loan-cta h2,
+.education-loan-cta p {
+  color: inherit;
+}
+
+.education-loan-cta p {
+  margin-top: 5px;
+  font-size: 15px;
+}
+
+html[data-theme="dark"] .education-loan-landing {
+  --education-ink: #edf7ef;
+  --education-muted: #c9ddcf;
+  --education-paper: #101f19;
+  --education-panel: linear-gradient(135deg, #1b352a, #19352b);
+  --education-results: #234739;
+  --education-border: #416252;
+  --education-icon: #91dc91;
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] .education-loan-faq img {
+  border-radius: 18px;
+  mix-blend-mode: normal;
+}
+
+@media (max-width: 1199px) {
+  .education-loan-layout {
+    gap: 16px;
+  }
+
+  .education-loan-info article {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 991px) {
+  .education-loan-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .education-loan-hero-art {
+    object-position: 33% center;
+  }
+
+  .education-loan-cta {
+    gap: 14px;
+  }
+
+  .education-loan-cta > i {
+    padding-inline: 0 14px;
+  }
+}
+
+@media (max-width: 767px) {
+  .education-loan-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(2 43 31 / 96%), rgb(2 43 31 / 78%) 48%, rgb(2 43 31 / 22%));
+    pointer-events: none;
+    content: '';
+  }
+
+  .education-loan-hero-art {
+    width: 100%;
+    object-position: 40% center;
+    mask-image: none;
+  }
+
+  .education-loan-step-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 34px;
+  }
+
+  .education-loan-step-grid li:nth-child(2)::after {
+    content: none;
+  }
+
+  .education-loan-faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .education-loan-faq img {
+    width: min(100%, 420px);
+    margin-inline: auto;
+  }
+
+  .education-loan-cta {
+    grid-template-columns: auto 1fr;
+  }
+
+  .education-loan-cta .education-loan-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+}
+
+@media (max-width: 599px) {
+  .education-loan-info {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .education-loan-highlights {
+    gap: 8px;
+  }
+
+  .education-loan-highlights li + li {
+    padding-inline-start: 8px;
+  }
+
+  .education-loan-highlights i {
+    font-size: 24px;
+  }
+
+  .education-loan-cta {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .education-loan-cta > i {
+    padding: 0;
+    border: 0;
+  }
+
+  .education-loan-cta .education-loan-button {
+    grid-column: auto;
+    justify-self: center;
+  }
+  .education-loan-results {
+
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+
+  }
+  .education-loan-results > span  {
+	border-inline-start: none;
+	border-bottom: 1px solid var(--education-border);
+  padding-block: 10px;
+}
+}

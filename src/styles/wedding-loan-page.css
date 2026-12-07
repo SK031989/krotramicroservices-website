@@ -513,8 +513,8 @@ html[data-theme="dark"] .wedding-loan-landing {
     content: '';
   }
 #main-content main > section:not([class*="hero"]), #main-content main > .page > section:not([class*="hero"]) {
-	padding-top: 0 !important;
-	padding-bottom: 0 !important;
+	padding-top: 10px !important;
+	padding-bottom: 10px !important;
 } 
   .wedding-loan-art {
     z-index: -2;
