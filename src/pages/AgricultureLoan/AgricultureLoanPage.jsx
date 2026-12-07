@@ -1,28 +1,205 @@
-import { useMemo, useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import agricultureImage from '../../assets/home/service-rural.jpg';
+import heroImage from '../../assets/hero/agriculture-loan-mockup-hero.png';
+import faqImage from '../../assets/hero/agriculture-loan-mockup-faq.png';
+import eligibilityImage from '../../assets/hero/agriculture-loan-mockup-eligibility.png';
+import documentsImage from '../../assets/hero/agriculture-loan-mockup-documents.png';
 import '../../styles/agriculture-loan-page.css';
-import '../../styles/service-loan-pages-ui.css';
 
-const faqs = ['What is an Agriculture Loan?', 'Who can apply for this loan?', 'What is the loan amount and tenure?', 'How is the EMI calculated?'];
-const steps = [['bi-file-earmark-check', '1. Submit Enquiry', 'Share basic details online.'], ['bi-search', '2. Verification', 'Our team reviews your information.'], ['bi-clipboard-check', '3. Approval', 'Get loan approval based on eligibility.'], ['bi-cash-coin', '4. Disbursement', 'Receive funds in your account.']];
-const benefits = [['bi-leaf', 'Farm Growth', 'Support for crop and farm development.'], ['bi-truck', 'Flexible Amount', 'Choose the amount as per your need.'], ['bi-calendar3', 'Reasonable Tenure', 'Repayment period that fits your plan.'], ['bi-hand-thumbs-up', 'Timely Support', 'Quick and simplified process.']];
-const eligibility = ['Indian citizen and resident of service area.', 'Involved in agriculture or allied activities.', 'Have a valid identity and address proof.', 'Ability to repay as per the chosen plan.'];
-const documents = ['Identity Proof (Aadhaar / PAN / Voter ID)', 'Address Proof (Aadhaar / Utility Bill)', 'Land / Farming Proof (Land Record / Lease / Kisan ID)', 'Income Proof (if applicable)'];
+const steps = [
+  ['bi-pencil-square', '1. Submit Enquiry', 'Share basic details online.'],
+  ['bi-search', '2. Verification', 'Our team reviews your information.'],
+  ['bi-clipboard-check', '3. Approval', 'Get loan approval based on eligibility.'],
+  ['bi-cash-coin', '4. Disbursement', 'Receive funds in your account.'],
+];
+const benefits = [
+  ['bi-leaf', 'Farm Growth', 'Support for crop and farm development.'],
+  ['bi-truck', 'Flexible Amount', 'Choose the amount as per your need.'],
+  ['bi-calendar3', 'Reasonable Tenure', 'Repayment period that fits your plan.'],
+  ['bi-cash-coin', 'Timely Support', 'Quick and simplified process.'],
+];
+const eligibility = [
+  'Indian citizen and resident of service area.',
+  'Involved in agriculture or allied activities.',
+  'Have a valid identity and address proof.',
+  'Ability to repay as per the chosen plan.',
+];
+const documents = [
+  'Identity Proof (Aadhaar / PAN / Voter ID)',
+  'Address Proof (Aadhaar / Utility Bill)',
+  'Land / Farming Proof (Land Record / Lease / Kisan ID)',
+  'Income Proof (if applicable)',
+];
+const faqs = [
+  ['What is an Agriculture Loan?', 'An Agriculture Loan helps cover farming and agricultural expenses.'],
+  ['Who can apply for this loan?', 'Indian citizens in the service area who are involved in agriculture or allied activities can apply, subject to eligibility.'],
+  ['What is the loan amount and tenure?', 'The calculator estimates repayment for amounts from ₹50,000 to ₹10,00,000 over 6 to 60 months. Actual terms depend on your profile and applicable policies.'],
+  ['How is the EMI calculated?', 'The calculator uses the loan amount, annual interest rate and repayment tenure to estimate your monthly instalment.'],
+];
+const formatMoney = new Intl.NumberFormat('en-IN', {
+  style: 'currency',
+  currency: 'INR',
+  maximumFractionDigits: 0,
+});
+const money = (value) => formatMoney.format(value);
 
-function emi(amount, months, rate) { const r = rate / 1200; if (!r) return amount / months; const factor = (1 + r) ** months; return amount * r * factor / (factor - 1); }
-const money = (value) => `₹${Math.round(value).toLocaleString('en-IN')}`;
+function emi(amount, months, annualRate) {
+  const rate = annualRate / 1200;
+  if (rate === 0) return amount / months;
+  const factor = (1 + rate) ** months;
+  return amount * rate * factor / (factor - 1);
+}
 
 export default function AgricultureLoanPage() {
-  const [amount, setAmount] = useState(200000); const [rate, setRate] = useState(12); const [months, setMonths] = useState(36); const monthly = useMemo(() => emi(amount, months, rate), [amount, months, rate]); const total = monthly * months;
-  return <main className="agriculture-loan-page">
-    <section className="agriculture-loan-hero"><div className="agriculture-loan-container agriculture-loan-hero-inner"><div><span className="agriculture-loan-kicker"><i className="bi bi-leaf" /> Agriculture Loan</span><h1>Agriculture <span>Loan</span></h1><p>Financial support for your farming needs and agricultural growth.</p><Link className="agriculture-loan-button" to="/apply-loan">Get Started <i className="bi bi-arrow-right" /></Link></div><div className="agriculture-loan-hero-image"><img src={agricultureImage} alt="Farmer standing in a green field" /></div></div></section>
-    <section className="agriculture-loan-container agriculture-loan-calculator-grid"><div className="agriculture-loan-calculator"><h2><i className="bi bi-calculator" /> Loan &amp; EMI Calculator</h2><Slider label="Loan Amount (₹)" icon="bi-currency-rupee" value={amount} min={50000} max={1000000} step={10000} display={money(amount)} onChange={setAmount} /><Slider label="Interest Rate (Per Annum)" icon="bi-percent" value={rate} min={8} max={24} step={.5} display={`${rate.toFixed(2)} %`} onChange={setRate} /><label className="agriculture-loan-tenure"><span><i className="bi bi-calendar3" /> Loan Tenure</span><select value={months} onChange={(event) => setMonths(Number(event.target.value))}><option value="6">6 Months</option><option value="12">12 Months</option><option value="36">36 Months</option><option value="60">60 Months</option></select></label><button type="button">Calculate EMI <i className="bi bi-arrow-right" /></button></div><aside className="agriculture-loan-repayment"><h2><i className="bi bi-flower1" /> Estimated Repayment</h2><div><i className="bi bi-wallet2" /><span>Monthly EMI<strong>{money(monthly)}</strong></span></div><div><i className="bi bi-database" /><span>Total Interest (Approx.)<strong>{money(total - amount)}</strong></span></div><div><i className="bi bi-calendar3" /><span>Total Repayment (Approx.)<strong>{money(total)}</strong></span></div><small><i className="bi bi-info-circle" /> This is an indicative calculation. Actual terms may vary based on your profile and applicable policies.</small></aside></section>
-    <section className="agriculture-loan-container agriculture-loan-benefit-section"><div className="agriculture-loan-heading"><p>Key Benefits</p></div><div className="agriculture-loan-benefit-grid">{benefits.map(([icon, title, copy]) => <article key={title}><i className={`bi ${icon}`} /><div><strong>{title}</strong><small>{copy}</small></div></article>)}</div></section>
-    <section className="agriculture-loan-container agriculture-loan-info-grid"><Info title="Eligibility" icon="bi-people" items={eligibility} /><Info title="Required Documents" icon="bi-file-earmark-text" items={documents} /></section>
-    <section className="agriculture-loan-container agriculture-loan-steps"><div className="agriculture-loan-heading"><p>How to Apply</p></div><div className="agriculture-loan-step-grid">{steps.map(([icon, title, copy], index) => <div key={title}><i className={`bi ${icon}`} /><strong>{title}</strong><small>{copy}</small>{index < steps.length - 1 && <b><i className="bi bi-arrow-right" /></b>}</div>)}</div></section>
-    <section className="agriculture-loan-container agriculture-loan-faq"><div><div className="agriculture-loan-heading"><p>Frequently Asked Questions (FAQ)</p></div>{faqs.map((faq) => <button type="button" key={faq}>{faq}<i className="bi bi-plus-lg" /></button>)}</div><div className="agriculture-loan-faq-image"><img src={agricultureImage} alt="Agricultural field at sunset" /></div></section>
-  </main>;
+  const [amount, setAmount] = useState(200000);
+  const [rate, setRate] = useState(12);
+  const [months, setMonths] = useState(36);
+  const results = useRef(null);
+  const monthly = emi(amount, months, rate);
+  const total = monthly * months;
+  const estimates = [
+    ['bi-wallet2', 'Monthly EMI', monthly],
+    ['bi-database', 'Total Interest (Approx.)', total - amount],
+    ['bi-calendar3', 'Total Repayment (Approx.)', total],
+  ];
+
+  return (
+    <main className="agriculture-loan-landing">
+      <section className="agriculture-loan-hero" aria-labelledby="agriculture-title">
+        <img className="agriculture-loan-art" src={heroImage} alt="Farmer standing in a field with a tractor in the background" fetchPriority="high" />
+        <div className="container">
+          <div className="agriculture-loan-hero-copy">
+            <span className="agriculture-loan-kicker"><Icon name="bi-leaf" /> Agriculture Loan</span>
+            <h1 id="agriculture-title">Agriculture <span>Loan</span></h1>
+            <p>Financial support for your farming needs and agricultural growth.</p>
+            <Link className="agriculture-loan-button" to="/apply-loan">Get Started <Icon name="bi-arrow-right" /></Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="agriculture-loan-section" aria-label="Loan calculator and estimated repayment">
+        <div className="container">
+          <div className="agriculture-loan-calculator-grid">
+            <article className="agriculture-loan-calculator">
+              <h2><Icon name="bi-calculator" /> Loan &amp; EMI Calculator</h2>
+              <form onSubmit={(event) => { event.preventDefault(); results.current.focus(); }}>
+                <Slider id="agriculture-amount" icon="bi-currency-rupee" label="Loan Amount (₹)" min={50000} max={1000000} step={10000} value={amount} format={money} onChange={setAmount} />
+                <Slider id="agriculture-rate" icon="bi-percent" label="Interest Rate (Per Annum)" min={8} max={24} step={0.5} value={rate} format={(number) => `${number}%`} display={`${rate.toFixed(2)} %`} onChange={setRate} />
+                <Slider id="agriculture-tenure" icon="bi-calendar3" label="Loan Tenure" min={6} max={60} step={1} value={months} format={(number) => `${number} Months`} onChange={setMonths} />
+                <button className="agriculture-loan-button" type="submit">Calculate EMI <Icon name="bi-arrow-right" /></button>
+              </form>
+            </article>
+            <article className="agriculture-loan-repayment" ref={results} tabIndex={-1} aria-labelledby="agriculture-repayment-title">
+              <h2 id="agriculture-repayment-title"><Icon name="bi-flower1" /> Estimated Repayment</h2>
+              <dl>
+                {estimates.map(([icon, label, value]) => (
+                  <div key={label}>
+                    <dt><Icon name={icon} />{label}</dt>
+                    <dd>{money(value)}</dd>
+                  </div>
+                ))}
+              </dl>
+              <p><Icon name="bi-info-circle" />This is an indicative calculation. Actual terms may vary based on your profile and applicable policies.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section className="agriculture-loan-section" aria-labelledby="agriculture-benefits-title">
+        <div className="container">
+          <h2 className="agriculture-loan-heading" id="agriculture-benefits-title">Key Benefits</h2>
+          <div className="agriculture-loan-card-grid">
+            {benefits.map(([icon, title, copy]) => (
+              <article key={title}>
+                <Icon name={icon} />
+                <div><h3>{title}</h3><p>{copy}</p></div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="agriculture-loan-section" aria-label="Eligibility and required documents">
+        <div className="container">
+          <div className="agriculture-loan-info">
+            <Info title="Eligibility" icon="bi-people" items={eligibility} image={eligibilityImage} />
+            <Info title="Required Documents" icon="bi-file-earmark-text" items={documents} image={documentsImage} />
+          </div>
+        </div>
+      </section>
+
+      <section className="agriculture-loan-section" aria-labelledby="agriculture-steps-title">
+        <div className="container">
+          <h2 className="agriculture-loan-heading" id="agriculture-steps-title">How to Apply</h2>
+          <ol className="agriculture-loan-card-grid agriculture-loan-steps">
+            {steps.map(([icon, title, copy]) => (
+              <li key={title}>
+                <Icon name={icon} />
+                <div><h3>{title}</h3><p>{copy}</p></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section className="agriculture-loan-section agriculture-loan-faq" aria-labelledby="agriculture-faq-title">
+        <div className="container">
+          <h2 className="agriculture-loan-heading" id="agriculture-faq-title">Frequently Asked Questions (FAQ)</h2>
+          <div className="agriculture-loan-faq-layout">
+            <div>
+              {faqs.map(([question, answer]) => (
+                <details key={question}>
+                  <summary>{question}<Icon name="bi-plus-lg" /></summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+            <img src={faqImage} alt="Farmer looking across a green field at sunset" loading="lazy" />
+          </div>
+        </div>
+      </section>
+    </main>
+  );
 }
-function Slider({ label, icon, value, min, max, step, display, onChange }) { return <label className="agriculture-loan-slider"><span><i className={`bi ${icon}`} /> {label}<output>{display}</output></span><input type="range" value={value} min={min} max={max} step={step} onChange={(event) => onChange(Number(event.target.value))} /></label>; }
-function Info({ title, icon, items }) { return <article><h2><i className={`bi ${icon}`} /> {title}</h2><ul>{items.map((item) => <li key={item}><i className="bi bi-check-circle-fill" />{item}</li>)}</ul></article>; }
+
+function Slider({ id, icon, label, value, min, max, step, format, display = format(value), onChange }) {
+  return (
+    <div className="agriculture-loan-slider">
+      <Icon name={icon} />
+      <div>
+        <div className="agriculture-loan-field">
+          <label htmlFor={id}>{label}</label>
+          <output htmlFor={id}>{display}</output>
+        </div>
+        <input
+          id={id}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          aria-valuetext={display}
+          style={{ '--agriculture-progress': `${100 * (value - min) / (max - min)}%` }}
+          onChange={(event) => onChange(Number(event.target.value))}
+        />
+        <div className="agriculture-loan-limits"><span>{format(min)}</span><span>{format(max)}</span></div>
+      </div>
+    </div>
+  );
+}
+
+function Info({ title, icon, items, image }) {
+  return (
+    <article>
+      <h2><Icon name={icon} />{title}</h2>
+      <div className="agriculture-loan-info-body">
+        <ul>{items.map((item) => <li key={item}><Icon name="bi-check-circle-fill" />{item}</li>)}</ul>
+        <img src={image} alt="" loading="lazy" />
+      </div>
+    </article>
+  );
+}
+
+function Icon({ name }) {
+  return <i className={`bi ${name}`} aria-hidden="true" />;
+}

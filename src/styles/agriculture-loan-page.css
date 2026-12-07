@@ -1,11 +1,530 @@
-.agriculture-loan-page { --agri-green:#006641; --agri-dark:#004a35; --agri-lime:#e4f8c9; --agri-gold:#f7b91e; color:#123d31; background:#fff; overflow:hidden; }.agriculture-loan-container { width:min(100% - 56px,1180px); margin:0 auto; }
-.agriculture-loan-hero { color:#fff; background:linear-gradient(110deg,#004b35,#007346 58%,#eab52b); }.agriculture-loan-hero-inner { display:grid; grid-template-columns:.9fr 1.1fr; min-height:245px; align-items:center; }.agriculture-loan-kicker { display:inline-flex; align-items:center; gap:5px; margin-bottom:8px; padding:5px 11px; border-radius:999px; background:#e2f6d0; color:#174832; font-size:9px; font-weight:800; }.agriculture-loan-hero h1 { margin:0 0 8px; font-family:var(--font-heading); font-size:clamp(38px,4.5vw,56px); line-height:1; letter-spacing:-.055em; }.agriculture-loan-hero h1 span { color:#ffc52a; }.agriculture-loan-hero p { max-width:315px; margin:0 0 16px; color:#e5f4eb; font-size:14px; line-height:1.35; }.agriculture-loan-button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:36px; padding:0 19px; border-radius:999px; background:#ffc52a; color:#173b2e; font-size:11px; font-weight:800; text-decoration:none; }.agriculture-loan-hero-image { align-self:stretch; overflow:hidden; clip-path:ellipse(78% 96% at 64% 50%); }.agriculture-loan-hero-image img { width:100%; height:100%; object-fit:cover; object-position:center; }
-.agriculture-loan-calculator-grid { display:grid; grid-template-columns:1.05fr .95fr; gap:18px; padding-top:14px; }.agriculture-loan-calculator,.agriculture-loan-repayment { border:1px solid #dce9da; border-radius:13px; box-shadow:0 7px 18px rgb(24 77 52 / 9%); }.agriculture-loan-calculator { padding:0 16px 13px; }.agriculture-loan-calculator h2,.agriculture-loan-repayment h2 { display:flex; align-items:center; gap:9px; margin:0 -16px 12px; padding:9px 16px; border-radius:12px 12px 0 0; background:var(--agri-dark); color:#fff; font-family:var(--font-heading); font-size:16px; }.agriculture-loan-calculator h2 i { color:#ffd028; }.agriculture-loan-slider { display:block; margin:11px 0; }.agriculture-loan-slider > span,.agriculture-loan-tenure { display:flex; align-items:center; gap:6px; font-size:10px; font-weight:800; }.agriculture-loan-slider i,.agriculture-loan-tenure i { color:#168d3c; }.agriculture-loan-slider output { min-width:105px; margin-left:auto; padding:5px; border:1px solid #dce6df; border-radius:5px; text-align:right; font-size:10px; }.agriculture-loan-slider input { width:100%; height:4px; accent-color:#14943d; }.agriculture-loan-tenure { justify-content:space-between; margin:10px 0; }.agriculture-loan-tenure select { min-width:125px; padding:6px; border:1px solid #dce6df; border-radius:5px; font-size:10px; }.agriculture-loan-calculator > button { width:100%; min-height:31px; margin-top:11px; border:0; border-radius:999px; background:linear-gradient(90deg,#ffd34c,#f3aa00); color:#173b2e; font:800 11px var(--font-body); }
-.agriculture-loan-repayment { padding:0 17px 13px; background:#f5faf0; }.agriculture-loan-repayment h2 { margin-inline:-17px; background:transparent; color:#183d31; }.agriculture-loan-repayment h2 i { color:#168d3c; }.agriculture-loan-repayment > div { display:flex; align-items:center; gap:10px; padding:9px 0; border-bottom:1px solid #d5e7d1; font-size:10px; }.agriculture-loan-repayment > div > i { display:grid; width:28px; height:28px; place-items:center; border-radius:50%; background:#e3f8d8; color:#14863d; font-size:16px; }.agriculture-loan-repayment span { display:flex; width:100%; justify-content:space-between; align-items:center; }.agriculture-loan-repayment strong { color:#075b3d; font-size:15px; }.agriculture-loan-repayment small { display:block; margin-top:11px; padding:10px; border-radius:9px; background:#e5f6d9; color:#496759; font-size:8px; line-height:1.3; }
-.agriculture-loan-benefit-section { padding-top:15px; }.agriculture-loan-heading p { margin:0; font-family:var(--font-heading); font-size:19px; font-weight:800; }.agriculture-loan-heading p::before,.agriculture-loan-heading p::after { display:inline-block; width:42px; height:1px; margin:0 12px 6px; background:#54a273; content:''; }.agriculture-loan-benefit-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:10px; }.agriculture-loan-benefit-grid article { display:flex; align-items:center; gap:9px; min-height:62px; padding:9px; border-radius:12px; background:#f2faeb; }.agriculture-loan-benefit-grid article > i { display:grid; flex:0 0 34px; width:34px; height:34px; place-items:center; border-radius:50%; background:#e1f8d6; color:#14863d; font-size:19px; }.agriculture-loan-benefit-grid strong,.agriculture-loan-benefit-grid small { display:block; }.agriculture-loan-benefit-grid strong { font-size:10px; }.agriculture-loan-benefit-grid small { margin-top:2px; color:#5d7569; font-size:8px; line-height:1.25; }
-.agriculture-loan-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; padding-top:14px; }.agriculture-loan-info-grid article { padding:13px 17px; border-radius:13px; background:#f0f9e8; }.agriculture-loan-info-grid h2 { display:flex; align-items:center; gap:8px; margin:0 0 9px; padding:8px 10px; border-radius:10px; background:var(--agri-dark); color:#fff; font-family:var(--font-heading); font-size:16px; }.agriculture-loan-info-grid h2 i { color:#b9f28a; }.agriculture-loan-info-grid ul { display:grid; gap:6px; margin:0; padding:0; list-style:none; }.agriculture-loan-info-grid li { display:flex; gap:7px; font-size:10px; line-height:1.2; }.agriculture-loan-info-grid li i { color:#2aaa45; }
-.agriculture-loan-steps { padding:16px 0 13px; }.agriculture-loan-step-grid { display:grid; grid-template-columns:repeat(7,1fr); align-items:center; gap:8px; margin-top:12px; }.agriculture-loan-step-grid > div { grid-column:span 1; display:grid; grid-template-columns:36px 1fr; align-items:center; min-height:64px; padding:8px; border-radius:12px; background:#f5faef; }.agriculture-loan-step-grid > div > i { grid-row:span 2; display:grid; width:30px; height:30px; place-items:center; border-radius:50%; background:#e2f8d7; color:#14863d; font-size:18px; }.agriculture-loan-step-grid strong { font-size:9px; }.agriculture-loan-step-grid small { color:#5d7569; font-size:8px; }.agriculture-loan-step-grid > b { color:#168e3e; font-size:20px; text-align:center; }
-.agriculture-loan-faq { display:grid; grid-template-columns:1.2fr .8fr; gap:20px; align-items:center; padding-bottom:17px; }.agriculture-loan-faq button { display:flex; width:100%; justify-content:space-between; margin-top:5px; padding:7px 12px; border:0; border-radius:999px; background:#f3f9ea; color:#153d31; font:700 10px var(--font-body); text-align:left; }.agriculture-loan-faq button i { color:var(--agri-green); }.agriculture-loan-faq-image { height:126px; overflow:hidden; border-radius:30px; }.agriculture-loan-faq-image img { width:100%; height:100%; object-fit:cover; }
-@media (max-width:760px) { .agriculture-loan-container { width:min(100% - 32px,1180px); }.agriculture-loan-hero-inner { grid-template-columns:1fr; }.agriculture-loan-hero-inner > div:first-child { padding:30px 0 20px; }.agriculture-loan-hero-image { min-height:215px; clip-path:none; }.agriculture-loan-calculator-grid,.agriculture-loan-info-grid,.agriculture-loan-faq { grid-template-columns:1fr; }.agriculture-loan-benefit-grid { grid-template-columns:repeat(2,1fr); }.agriculture-loan-step-grid { grid-template-columns:1fr; }.agriculture-loan-step-grid > div { grid-column:auto; }.agriculture-loan-step-grid > b { transform:rotate(90deg); } }
-@media (max-width:460px) { .agriculture-loan-benefit-grid { grid-template-columns:1fr; }.agriculture-loan-heading p { font-size:16px; }.agriculture-loan-heading p::before,.agriculture-loan-heading p::after { width:22px; margin-inline:6px; }.agriculture-loan-repayment strong { font-size:13px; } }
-html[data-theme="dark"] .agriculture-loan-page { color:#e8f3eb; background:#101f19; } html[data-theme="dark"] .agriculture-loan-hero { background:linear-gradient(110deg,#073e31,#07533e 58%,#66521b); } html[data-theme="dark"] .agriculture-loan-repayment,html[data-theme="dark"] .agriculture-loan-benefit-grid article,html[data-theme="dark"] .agriculture-loan-info-grid article,html[data-theme="dark"] .agriculture-loan-step-grid > div,html[data-theme="dark"] .agriculture-loan-faq button { background:#19372c; } html[data-theme="dark"] .agriculture-loan-calculator,html[data-theme="dark"] .agriculture-loan-repayment,html[data-theme="dark"] .agriculture-loan-info-grid article { border-color:#345347; } html[data-theme="dark"] .agriculture-loan-faq button { color:#e8f3eb; } html[data-theme="dark"] .agriculture-loan-slider output,html[data-theme="dark"] .agriculture-loan-tenure select { border-color:#456356; background:#142a21; color:#e8f3eb; color-scheme:dark; }
+﻿.agriculture-loan-landing {
+  --farm-ink: #09271d;
+  --farm-muted: #28433a;
+  --farm-paper: #fff;
+  --farm-panel: linear-gradient(145deg, #f8faf5, #edf7e5);
+  --farm-tint: #e6f5d9;
+  --farm-icon: #087123;
+  --farm-border: #d6e1d8;
+  --farm-shadow: 0 2px 6px rgb(12 58 34 / 14%);
+  --farm-banner: linear-gradient(110deg, #023e2b, #065b35);
+  background: var(--farm-paper);
+  color: var(--farm-ink);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.agriculture-loan-landing :is(h1, h2, h3, p, dl, dd) {
+  margin: 0;
+}
+
+.agriculture-loan-landing :is(h1, h2, h3) {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  line-height: 1.14;
+}
+
+.agriculture-loan-landing h2 {
+  font-size: clamp(21px, 2.3vw, 28px);
+}
+
+.agriculture-loan-landing h3 {
+  font-size: 16px;
+}
+
+.agriculture-loan-landing :focus-visible {
+  outline: 2px solid #b47b00;
+  outline-offset: 3px;
+}
+
+.agriculture-loan-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: clamp(255px, 25vw, 360px);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 49% 110%, #25803e, transparent 65%), #033626;
+  color: #fff;
+}
+
+.agriculture-loan-art {
+  position: absolute;
+  z-index: -2;
+  inset: 0 0 0 auto;
+  width: 58%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left center;
+  mask-image: linear-gradient(90deg, transparent, #000 5%);
+}
+
+.agriculture-loan-hero-copy {
+  padding-block: 24px;
+}
+
+.agriculture-loan-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: 99px;
+  background: #e3f8cc;
+  color: #09271d;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.agriculture-loan-kicker i {
+  color: #087123;
+}
+
+.agriculture-loan-hero h1 {
+  margin-top: 6px;
+  color: inherit;
+  font-size: clamp(36px, 4.65vw, 66px);
+  letter-spacing: -.035em;
+}
+
+.agriculture-loan-hero h1 span {
+  color: #ffcf32;
+}
+
+.agriculture-loan-hero p {
+  max-width: 34ch;
+  margin: 7px 0 15px;
+  color: inherit;
+  font-size: clamp(17px, 1.85vw, 23px);
+  line-height: 1.2;
+}
+
+.agriculture-loan-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 8px 26px;
+  border: 1px solid #ffdb63;
+  border-radius: 99px;
+  background: linear-gradient(#ffe286, #ffb800);
+  color: #09271d;
+  font: 800 17px var(--font-body);
+  text-decoration: none;
+}
+
+.agriculture-loan-button:hover {
+  background: #ffcf4d;
+  color: #09271d;
+}
+
+.agriculture-loan-section {
+  padding-top: 16px;
+}
+
+.agriculture-loan-calculator-grid,
+.agriculture-loan-info,
+.agriculture-loan-faq-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.agriculture-loan-calculator-grid {
+  grid-template-columns: 1.18fr 1fr;
+  align-items: start;
+}
+
+.agriculture-loan-calculator,
+.agriculture-loan-repayment,
+.agriculture-loan-info article {
+  overflow: hidden;
+  border: 1px solid var(--farm-border);
+  border-radius: 17px;
+  box-shadow: var(--farm-shadow);
+}
+
+.agriculture-loan-calculator h2,
+.agriculture-loan-info h2,
+.agriculture-loan-repayment h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px;
+}
+
+.agriculture-loan-calculator h2,
+.agriculture-loan-info h2 {
+  background: var(--farm-banner);
+  color: #fff;
+}
+
+.agriculture-loan-calculator h2 i,
+.agriculture-loan-info h2 i {
+  color: #e1f8c8;
+  font-size: 30px;
+}
+
+.agriculture-loan-calculator form {
+  padding: 12px 18px;
+}
+
+.agriculture-loan-slider {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.agriculture-loan-slider > i,
+.agriculture-loan-repayment i,
+.agriculture-loan-card-grid li > i,
+.agriculture-loan-card-grid article > i {
+  display: grid;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--farm-tint);
+  color: var(--farm-icon);
+  font-size: 21px;
+}
+
+.agriculture-loan-field,
+.agriculture-loan-limits {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.agriculture-loan-field {
+  font-weight: 700;
+}
+
+.agriculture-loan-field output {
+  width: min(46%, 173px);
+  padding: 4px 8px;
+  border: 1px solid var(--farm-border);
+  border-radius: 6px;
+  background: var(--farm-paper);
+  text-align: center;
+  font-size: 15px;
+}
+
+.agriculture-loan-slider input {
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: 7px;
+  margin: 7px 0;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #59bb15, #06653e var(--agriculture-progress), #d4dad6 var(--agriculture-progress));
+  cursor: pointer;
+}
+
+.agriculture-loan-slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #4cae0d;
+}
+
+.agriculture-loan-slider input::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  border-radius: 50%;
+  background: #4cae0d;
+}
+
+.agriculture-loan-calculator button {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.agriculture-loan-repayment {
+  margin-top: 6px;
+  background: var(--farm-panel);
+}
+
+.agriculture-loan-repayment h2,
+.agriculture-loan-repayment > p {
+  background: var(--farm-tint);
+}
+
+.agriculture-loan-repayment dl {
+  padding: 8px 18px;
+}
+
+.agriculture-loan-repayment dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding-block: 5px;
+  border-bottom: 1px solid var(--farm-border);
+}
+
+.agriculture-loan-repayment dt,
+.agriculture-loan-repayment > p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.agriculture-loan-repayment dd {
+  color: var(--farm-icon);
+  font-size: clamp(17px, 2.1vw, 25px);
+  font-weight: 800;
+}
+
+.agriculture-loan-repayment > p {
+  margin: 10px 16px 14px;
+  padding: 10px;
+  border-radius: 13px;
+  color: var(--farm-muted);
+}
+
+.agriculture-loan-landing .agriculture-loan-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.agriculture-loan-heading::before {
+  flex: 0 0 32px;
+  height: 2px;
+  background: var(--farm-icon);
+  content: '';
+}
+
+.agriculture-loan-card-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.agriculture-loan-card-grid :is(article, li) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 15px;
+  background: var(--farm-panel);
+  box-shadow: var(--farm-shadow);
+}
+
+.agriculture-loan-card-grid p {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+
+.agriculture-loan-card-grid li > i,
+.agriculture-loan-card-grid article > i {
+  width: 52px;
+  height: 52px;
+  font-size: 29px;
+}
+
+.agriculture-loan-info-body {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 12px 11px 16px;
+}
+
+.agriculture-loan-info ul,
+.agriculture-loan-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agriculture-loan-info li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.agriculture-loan-info li i {
+  color: var(--farm-icon);
+}
+
+.agriculture-loan-info img {
+  width: auto;
+  max-width: 26%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.agriculture-loan-steps {
+  gap: 30px;
+}
+
+.agriculture-loan-steps li {
+  position: relative;
+}
+
+.agriculture-loan-steps li:not(:last-child)::after {
+  position: absolute;
+  top: 50%;
+  right: -25px;
+  transform: translateY(-50%);
+  color: var(--farm-icon);
+  font-size: 23px;
+  content: '→';
+}
+
+.agriculture-loan-faq {
+  padding-bottom: 18px;
+}
+
+.agriculture-loan-faq-layout {
+  grid-template-columns: 1.35fr 1fr;
+  align-items: start;
+}
+
+.agriculture-loan-faq img {
+  display: block;
+  width: 100%;
+  border-radius: 24px;
+}
+
+.agriculture-loan-faq details {
+  margin-bottom: 5px;
+  border: 1px solid var(--farm-border);
+  border-radius: 14px;
+  box-shadow: var(--farm-shadow);
+}
+
+.agriculture-loan-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 38px;
+  padding: 5px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.agriculture-loan-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.agriculture-loan-faq summary i {
+  color: var(--farm-icon);
+}
+
+.agriculture-loan-faq details[open] summary i {
+  transform: rotate(45deg);
+}
+
+.agriculture-loan-faq details p {
+  padding: 0 16px 12px;
+  color: var(--farm-muted);
+  font-size: 15px;
+}
+
+html[data-theme="dark"] .agriculture-loan-landing {
+  --farm-ink: #eef8ef;
+  --farm-muted: #c9ddcf;
+  --farm-paper: #101f19;
+  --farm-panel: linear-gradient(135deg, #1b352a, #19352b);
+  --farm-tint: #234739;
+  --farm-icon: #91dc91;
+  --farm-border: #416252;
+  color-scheme: dark;
+}
+
+@media (max-width: 1199px) {
+  .agriculture-loan-card-grid :is(article, li) {
+    padding-inline: 9px;
+  }
+
+  .agriculture-loan-card-grid li > i,
+  .agriculture-loan-card-grid article > i {
+    width: 44px;
+    height: 44px;
+    font-size: 25px;
+  }
+}
+
+@media (max-width: 991px) {
+  .agriculture-loan-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .agriculture-loan-steps {
+    row-gap: 12px;
+  }
+
+  .agriculture-loan-steps li:nth-child(2)::after {
+    content: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .agriculture-loan-hero::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, rgb(2 43 31 / 96%), rgb(2 43 31 / 78%) 53%, rgb(2 43 31 / 20%));
+    pointer-events: none;
+    content: '';
+  }
+
+  .agriculture-loan-art {
+    width: 100%;
+    object-position: 37% center;
+    mask-image: none;
+  }
+
+  .agriculture-loan-calculator-grid,
+  .agriculture-loan-info,
+  .agriculture-loan-faq-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .agriculture-loan-repayment {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 599px) {
+  .agriculture-loan-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .agriculture-loan-steps li:not(:last-child)::after {
+    content: none;
+  }
+
+  .agriculture-loan-calculator form {
+    padding-inline: 11px;
+  }
+
+  .agriculture-loan-slider {
+    gap: 6px;
+  }
+
+  .agriculture-loan-slider > i {
+    width: 30px;
+    height: 30px;
+    font-size: 17px;
+  }
+}
