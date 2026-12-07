@@ -109,16 +109,6 @@
 }
 
 :is(.home-loan-page, .personal-loan-page, .vehicle-loan-page, .wedding-loan-page, .education-loan-page, .agriculture-loan-page)
-  :is(
-    [class$="-loan-slider"] > span,
-    [class$="-loan-tenure"] > span,
-    [class$="-loan-two-fields"] label > span
-  ) {
-  font-size: 10px;
-  font-weight: 800;
-}
-
-:is(.home-loan-page, .personal-loan-page, .vehicle-loan-page, .wedding-loan-page, .education-loan-page, .agriculture-loan-page)
   :is([class$="-loan-slider"] output, [class$="-loan-tenure"] select) {
   font-size: 10px;
 }
