@@ -57,7 +57,7 @@ export default function VehicleLoanPage() {
         <div className="container">
           <div className="vehicle-loan-editable-hero">
             <div className="vehicle-loan-banner-copy">
-              <h1 id="vehicle-loan-title text-white">
+              <h1 id="vehicle-loan-title" className="text-white">
                 Car/Bike <span>Loan</span>
               </h1>
               <p>
