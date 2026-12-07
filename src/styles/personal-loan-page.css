@@ -15,3 +15,41 @@ html[data-theme=dark] .personal-loan-page{color:#e8f3eb;background:#101f19}html[
 	padding-bottom: 7px;
 }
 }
+
+html[data-theme="dark"] .personal-loan-page .personal-loan-results,
+html[data-theme="dark"] .personal-loan-page .personal-loan-pill,
+html[data-theme="dark"] .personal-loan-page .personal-loan-step-grid > div > i {
+  background: #244737;
+  color: #9ce5b5;
+}
+
+html[data-theme="dark"] .personal-loan-page .personal-loan-results {
+  color: #e8f3eb;
+}
+
+html[data-theme="dark"] .personal-loan-page .personal-loan-results span {
+  border-color: #46695a;
+}
+
+html[data-theme="dark"] .personal-loan-page .personal-loan-results strong,
+html[data-theme="dark"] .personal-loan-page .personal-loan-trust i,
+html[data-theme="dark"] .personal-loan-page .personal-loan-benefits i,
+html[data-theme="dark"] .personal-loan-page .personal-loan-slider i,
+html[data-theme="dark"] .personal-loan-page .personal-loan-info li i,
+html[data-theme="dark"] .personal-loan-page .personal-loan-step-grid > div > b {
+  color: #9ce5b5;
+}
+
+html[data-theme="dark"] .personal-loan-page .personal-loan-button-outline {
+  border-color: #9ce5b5;
+  color: #9ce5b5;
+}
+
+html[data-theme="dark"] .personal-loan-page .personal-loan-button-outline:hover {
+  background: #244737;
+  color: #e8f3eb;
+}
+
+html[data-theme="dark"] .personal-loan-page .personal-loan-slider input {
+  accent-color: #9ce5b5;
+}

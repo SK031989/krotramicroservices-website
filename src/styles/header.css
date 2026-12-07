@@ -377,6 +377,21 @@ html[data-theme="dark"] .site-header-wrap.scrolled .site-header-navbar {
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
 }
 
+html[data-theme="dark"] .header-actions > .header-apply {
+  border-color: #91c4a4;
+  color: #dff4e4;
+}
+
+html[data-theme="dark"] .header-actions > .header-apply:is(:hover, :focus-visible, .active) {
+  background: #274b3d;
+  color: #fff;
+}
+
+html[data-theme="dark"] .header-actions > .header-apply:focus-visible {
+  outline: 2px solid #91c4a4;
+  outline-offset: 3px;
+}
+
 html[data-theme="dark"] .drawer-toggle,
 html[data-theme="dark"] .drawer-close,
 html[data-theme="dark"] .header-actions .theme-toggle {

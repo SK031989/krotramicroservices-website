@@ -1,11 +1,45 @@
+import { Link } from 'react-router-dom';
+import { posts } from './posts.js';
+import heroImage from '../../assets/hero/blog-krotra-insights.png';
 import '../../styles/blog-page.css';
 
-const posts = [
-  ['Financial Literacy', 'Simple ways to plan your borrowing and repayment with confidence.'],
-  ['Women Entrepreneurship', 'Practical support ideas for women building sustainable businesses.'],
-  ['Rural Growth', 'How accessible finance can strengthen local livelihoods and communities.'],
-];
-
 export default function BlogPage() {
-  return <main className="blog-page"><section className="blog-hero"><div className="blog-container"><p className="blog-eyebrow">Krotra Insights</p><h1>Ideas for a stronger financial future</h1><p>Helpful guidance, stories and updates from the Krotra community.</p></div></section><section className="blog-container blog-grid">{posts.map(([title, copy]) => <article className="blog-card" key={title}><span className="blog-card-icon"><i className="bi bi-journal-text" /></span><h2>{title}</h2><p>{copy}</p><button type="button">Read more <i className="bi bi-arrow-right" /></button></article>)}</section></main>;
+  return (
+    <main className="blog-page">
+      <section className="blog-hero" aria-labelledby="blog-title">
+        <img className="blog-hero-image" src={heroImage} alt="" fetchPriority="high" />
+        <div className="container">
+          <div className="blog-hero-copy">
+            <p className="blog-eyebrow">Krotra Insights</p>
+            <h1 id="blog-title">Ideas for a stronger <span>financial future</span></h1>
+            <p>Helpful guidance, stories and updates from the Krotra community.</p>
+          </div>
+        </div>
+      </section>
+      <section className="blog-posts" aria-labelledby="blog-posts-title">
+        <div className="container">
+          <h2 id="blog-posts-title">Explore our articles</h2>
+          <div className="blog-grid">
+            {posts.map((post) => <BlogCard key={post.slug} post={post} />)}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+export function BlogCard({ post }) {
+  return (
+    <article className="blog-card">
+      <img src={post.image} alt="" style={{ objectPosition: post.imagePosition }} loading="lazy" />
+      <div className="blog-card-body">
+        <p className="blog-eyebrow">{post.category}</p>
+        <h3>{post.title}</h3>
+        <p>{post.excerpt}</p>
+        <Link className="blog-link" to={`/blog/${post.slug}`} aria-label={`Read more about ${post.title}`}>
+          Read more <i className="bi bi-arrow-right" aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  );
 }

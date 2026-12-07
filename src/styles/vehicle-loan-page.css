@@ -864,3 +864,43 @@ html[data-theme="dark"] .vehicle-loan-faq details {
 
 
 }
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-top-grid {
+  background: transparent;
+}
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-results {
+  background: #244737;
+  color: #e8f3eb;
+}
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-results span {
+  border-color: #46695a;
+}
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-benefits > div > i,
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-step-grid > div > i {
+  background: #244737;
+  color: #9ce5b5;
+}
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-results strong,
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-slider i,
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-info li i,
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-faq h2 i,
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-faq summary i {
+  color: #9ce5b5;
+}
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-slider input {
+  accent-color: #9ce5b5;
+}
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-faq details p {
+  color: #c4d9ce;
+}
+
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-faq summary:hover,
+html[data-theme="dark"] .vehicle-loan-page .vehicle-loan-faq details[open] summary {
+  background: #244737;
+}

@@ -1,10 +1,27 @@
-import { useMemo, useState } from 'react';
+import { Fragment, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import calculatorImage from '../../assets/home/hero-man.jpg';
+import heroImage from '../../assets/hero/emi-calculator-mockup-hero.png';
+import enquiryImage from '../../assets/hero/emi-calculator-mockup-enquiry.png';
 import '../../styles/emi-calculator-page.css';
-import CTASection from '../../components/common/CTASection.jsx';
 
-const formatRupees = (value) => `₹${Math.round(value).toLocaleString('en-IN')}`;
+const defaults = { amount: 100000, rate: 18, weeks: 52 };
+const highlights = [
+  ['bi-calculator', 'Easy to Use'],
+  ['bi-layers', 'Instant Calculation'],
+  ['bi-shield-check', 'Plan Your Repayment'],
+];
+const benefits = [
+  ['bi-shield-check', 'Transparent Calculation', 'Know your exact repayment before you apply.'],
+  ['bi-lightning-charge', 'Flexible Tenure', 'Choose a tenure that fits your needs.'],
+  ['bi-database', 'Weekly Repayment', 'Small, manageable weekly instalments.'],
+  ['bi-hand-thumbs-up', 'Plan with Confidence', 'Make better financial decisions.'],
+];
+const columns = ['Week', 'Due Date', 'Weekly EMI (₹)', 'Principal (₹)', 'Interest (₹)', 'Outstanding Balance (₹)'];
+const formatNumber = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 }).format;
+const formatDate = new Intl.DateTimeFormat('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).format;
+const formatRupees = (value) => `₹ ${formatNumber(value)}`;
+const formatWeeks = (value) => `${value} Weeks`;
+const formatRate = (value) => `${value}%`;
 
 function calculateWeeklyPayment(amount, weeks, annualRate) {
   const weeklyRate = annualRate / 5200;
@@ -13,87 +30,192 @@ function calculateWeeklyPayment(amount, weeks, annualRate) {
   return (amount * weeklyRate * factor) / (factor - 1);
 }
 
-function buildSchedule(amount, weeks, annualRate, weeklyPayment) {
+function buildSchedule(amount, weeks, annualRate, weeklyPayment, firstDueDate) {
   const weeklyRate = annualRate / 5200;
+  const dueDate = new Date(firstDueDate);
   let balance = amount;
   return Array.from({ length: weeks }, (_, index) => {
     const interest = balance * weeklyRate;
-    const principal = Math.max(0, Math.min(balance, weeklyPayment - interest));
-    balance = Math.max(0, balance - principal);
-    return { week: index + 1, due: `${String(7 + index * 7).padStart(2, '0')} Dec 2026`, payment: weeklyPayment, principal, interest, balance };
+    const principal = index === weeks - 1 ? balance : Math.min(balance, weeklyPayment - interest);
+    balance -= principal;
+    const row = { week: index + 1, due: formatDate(dueDate), payment: principal + interest, principal, interest, balance };
+    dueDate.setDate(dueDate.getDate() + 7);
+    return row;
   });
 }
 
 export default function EMICalculatorPage() {
-  const [amount, setAmount] = useState(100000);
-  const [rate, setRate] = useState(18);
-  const [weeks, setWeeks] = useState(52);
-  const [frequency, setFrequency] = useState('Weekly (Every 7 Days)');
+  const [amount, setAmount] = useState(defaults.amount);
+  const [rate, setRate] = useState(defaults.rate);
+  const [weeks, setWeeks] = useState(defaults.weeks);
+  const [firstDueDate] = useState(() => new Date());
+  const summary = useRef(null);
 
-  const weeklyPayment = useMemo(() => calculateWeeklyPayment(amount, weeks, rate), [amount, weeks, rate]);
+  const weeklyPayment = calculateWeeklyPayment(amount, weeks, rate);
   const totalRepayment = weeklyPayment * weeks;
-  const totalInterest = Math.max(0, totalRepayment - amount);
-  const schedule = useMemo(() => buildSchedule(amount, weeks, rate, weeklyPayment), [amount, weeks, rate, weeklyPayment]);
-  const visibleSchedule = weeks > 6 ? [...schedule.slice(0, 4), null, schedule[weeks - 1]] : schedule;
+  const schedule = useMemo(
+    () => buildSchedule(amount, weeks, rate, weeklyPayment, firstDueDate),
+    [amount, weeks, rate, weeklyPayment, firstDueDate],
+  );
+  const summaryRows = [
+    ['bi-coin', 'Loan Amount', formatRupees(amount)],
+    ['bi-percent', 'Interest Rate (Per Annum)', formatRate(rate.toFixed(2))],
+    ['bi-calendar3', 'Loan Tenure', formatWeeks(weeks)],
+    ['bi-calendar-week', 'Repayment Frequency', 'Weekly'],
+    ['bi-database', 'Total Interest (Approx.)', formatRupees(totalRepayment - amount)],
+    ['bi-wallet2', 'Total Repayment (Approx.)', formatRupees(totalRepayment)],
+  ];
 
   function resetCalculator() {
-    setAmount(100000);
-    setRate(18);
-    setWeeks(52);
-    setFrequency('Weekly (Every 7 Days)');
+    setAmount(defaults.amount);
+    setRate(defaults.rate);
+    setWeeks(defaults.weeks);
   }
 
-  function downloadSchedule() {
-    const rows = ['Week,Due Date,Weekly EMI (₹),Principal (₹),Interest (₹),Outstanding Balance (₹)', ...schedule.map((row) => [row.week, row.due, Math.round(row.payment), Math.round(row.principal), Math.round(row.interest), Math.round(row.balance)].join(','))];
-    const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+  function downloadCsv() {
+    const rows = [columns.join(','), ...schedule.map(({ week, due, payment, principal, interest, balance }) =>
+      [week, due, Math.round(payment), Math.round(principal), Math.round(interest), Math.round(balance)].join(','))];
+    const blob = new Blob(['\uFEFF', rows.join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement('a');
     anchor.href = url;
     anchor.download = 'krotra-weekly-repayment-schedule.csv';
     anchor.click();
-    URL.revokeObjectURL(url);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return (
     <main className="emi-page">
       <section className="emi-hero" aria-labelledby="emi-page-title">
-        <div className="emi-container emi-hero-inner">
+        <img className="emi-hero-art" src={heroImage} alt="Weekly EMI calculator on a phone beside stacks of coins" fetchPriority="high" />
+        <div className="container">
           <div className="emi-hero-copy">
             <span className="emi-pill">Loan Calculator</span>
             <h1 id="emi-page-title">Weekly <span>EMI Calculator</span></h1>
             <p>Plan your loan easily with our simple and transparent weekly repayment calculator.</p>
-            <div className="emi-hero-points"><span><i className="bi bi-calculator" /> Easy to Use</span><span><i className="bi bi-layers" /> Instant Calculation</span><span><i className="bi bi-shield-check" /> Plan Your Repayment</span></div>
+            <ul className="emi-hero-points">
+              {highlights.map(([icon, label]) => <li key={label}><Icon name={icon} />{label}</li>)}
+            </ul>
           </div>
-          <div className="emi-hero-art"><img src={calculatorImage} alt="Krotra customer planning a loan" /><span className="emi-art-phone"><i className="bi bi-calculator" /><strong>Weekly EMI<br />Calculator</strong></span></div>
         </div>
       </section>
 
-      <section className="emi-main emi-container" aria-label="Weekly EMI calculator">
-        <div className="emi-panels">
-          <form className="emi-calc-card" onSubmit={(event) => event.preventDefault()}>
-            <h2><i className="bi bi-calculator" /> Calculate Your Weekly EMI</h2>
-            <label className="emi-field"><span><i className="bi bi-cash-coin" /> Loan Amount</span><output>{formatRupees(amount)}</output><input type="range" min="10000" max="1000000" step="5000" value={amount} onChange={(event) => setAmount(Number(event.target.value))} /><small><span>₹ 10,000</span><span>₹ 10,00,000</span></small></label>
-            <label className="emi-field"><span><i className="bi bi-percent" /> Interest Rate <b>(Per Annum)</b></span><output>{rate.toFixed(2)} <em>%</em></output><input type="range" min="8" max="36" step="0.5" value={rate} onChange={(event) => setRate(Number(event.target.value))} /><small><span>8%</span><span>36%</span></small></label>
-            <label className="emi-field"><span><i className="bi bi-calendar3" /> Loan Tenure</span><output>{weeks} <em>Weeks</em></output><input type="range" min="4" max="156" step="1" value={weeks} onChange={(event) => setWeeks(Number(event.target.value))} /><small><span>4 Weeks</span><span>156 Weeks (3 Years)</span></small></label>
-            <label className="emi-select-field"><span><i className="bi bi-calendar-week" /> Repayment Frequency</span><select value={frequency} onChange={(event) => setFrequency(event.target.value)}><option>Weekly (Every 7 Days)</option><option>Monthly</option></select></label>
-            <div className="emi-form-actions"><button type="submit"><i className="bi bi-calculator" /> Calculate Weekly EMI</button><button type="button" onClick={resetCalculator}><i className="bi bi-arrow-clockwise" /> Reset</button></div>
-          </form>
+      <section className="emi-section" aria-label="Weekly EMI calculator">
+        <div className="container">
+          <div className="emi-panels">
+            <form className="emi-calc-card" onSubmit={(event) => { event.preventDefault(); summary.current.focus(); }}>
+              <h2 className="emi-card-heading"><Icon name="bi-calculator" /> Calculate Your Weekly EMI</h2>
+              <div className="emi-form-body">
+                <Slider id="emi-amount" icon="bi-cash-coin" label="Loan Amount" min={10000} max={1000000} step={5000} value={amount} format={formatRupees} onChange={setAmount} />
+                <Slider id="emi-rate" icon="bi-percent" label="Interest Rate (Per Annum)" min={8} max={36} step={0.5} value={rate} format={formatRate} display={formatRate(rate.toFixed(2))} onChange={setRate} />
+                <Slider id="emi-tenure" icon="bi-calendar3" label="Loan Tenure" min={4} max={156} step={1} value={weeks} format={formatWeeks} maxLabel="156 Weeks (3 Years)" onChange={setWeeks} />
+                <label className="emi-select-field">
+                  <span><Icon name="bi-calendar-week" /> Repayment Frequency</span>
+                  <select defaultValue="weekly"><option value="weekly">Weekly (Every 7 Days)</option></select>
+                </label>
+                <div className="emi-form-actions">
+                  <button className="emi-button emi-button-primary" type="submit"><Icon name="bi-calculator" /> Calculate Weekly EMI</button>
+                  <button className="emi-button emi-button-outline" type="button" onClick={resetCalculator}><Icon name="bi-arrow-clockwise" /> Reset</button>
+                </div>
+              </div>
+            </form>
 
-          <aside className="emi-summary-card" aria-live="polite">
-            <div className="emi-summary-heading"><span><i className="bi bi-check-lg" /></span><div><h2>Your Loan Summary</h2><p>Based on the details you've entered</p></div></div>
-            <div className="emi-summary-total"><i className="bi bi-calendar-week" /><span>Weekly EMI (Repayment)</span><strong>{formatRupees(weeklyPayment)}</strong></div>
-            <dl><div><dt><i className="bi bi-coin" /> Loan Amount</dt><dd>{formatRupees(amount)}</dd></div><div><dt><i className="bi bi-percent" /> Interest Rate (Per Annum)</dt><dd>{rate.toFixed(2)}%</dd></div><div><dt><i className="bi bi-calendar3" /> Loan Tenure</dt><dd>{weeks} Weeks</dd></div><div><dt><i className="bi bi-calendar-week" /> Repayment Frequency</dt><dd>Weekly</dd></div><div><dt><i className="bi bi-database" /> Total Interest (Approx.)</dt><dd>{formatRupees(totalInterest)}</dd></div><div><dt><i className="bi bi-wallet2" /> Total Repayment (Approx.)</dt><dd>{formatRupees(totalRepayment)}</dd></div></dl>
-          </aside>
+            <aside className="emi-summary-card" tabIndex={-1} ref={summary} aria-labelledby="emi-summary-title">
+              <div className="emi-summary-heading">
+                <Icon name="bi-check-lg" />
+                <div><h2 id="emi-summary-title">Your Loan Summary</h2><p>Based on the details you've entered</p></div>
+              </div>
+              <div className="emi-summary-total" aria-live="polite">
+                <Icon name="bi-calendar-week" /><span>Weekly EMI (Repayment)</span><strong>{formatRupees(weeklyPayment)}</strong>
+              </div>
+              <dl>
+                {summaryRows.map(([icon, label, value]) => (
+                  <div key={label}><dt><Icon name={icon} />{label}</dt><dd>{value}</dd></div>
+                ))}
+              </dl>
+            </aside>
+          </div>
         </div>
+      </section>
 
-        <section className="emi-schedule-card" aria-labelledby="emi-schedule-title">
-          <div className="emi-schedule-heading"><div><i className="bi bi-calendar-week" /><span><h2 id="emi-schedule-title">Repayment Schedule (Weekly)</h2><p>A week-wise break-up of your loan repayment.</p></span></div><button type="button" onClick={downloadSchedule}><i className="bi bi-download" /> Download Schedule (PDF)</button></div>
-          <div className="emi-table-wrap"><table><thead><tr><th>Week</th><th>Due Date</th><th>Weekly EMI (₹)</th><th>Principal (₹)</th><th>Interest (₹)</th><th>Outstanding Balance (₹)</th></tr></thead><tbody>{visibleSchedule.map((row, index) => row ? <tr key={row.week} className={row.week === weeks ? 'last-row' : ''}><td>{row.week}</td><td>{row.due}</td><td>{Math.round(row.payment).toLocaleString('en-IN')}</td><td>{Math.round(row.principal).toLocaleString('en-IN')}</td><td>{Math.round(row.interest).toLocaleString('en-IN')}</td><td>{Math.round(row.balance).toLocaleString('en-IN')}</td></tr> : <tr key={`ellipsis-${index}`} className="ellipsis-row"><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr>)}</tbody></table></div>
-        </section>
+      <section className="emi-section emi-schedule-section" aria-labelledby="emi-schedule-title">
+        <div className="container">
+          <div className="emi-schedule-card">
+            <div className="emi-card-heading emi-schedule-heading">
+              <div><Icon name="bi-calendar-week" /><div><h2 id="emi-schedule-title">Repayment Schedule (Weekly)</h2><p>A week-wise break-up of your loan repayment.</p></div></div>
+              <div className="emi-export-actions">
+                <button className="emi-button emi-button-bright" type="button" onClick={() => window.print()}><Icon name="bi-download" /> Download Schedule (PDF)</button>
+                <button className="emi-button emi-button-csv" type="button" onClick={downloadCsv} aria-label="Download schedule as CSV">CSV</button>
+              </div>
+            </div>
+            <div className="emi-table-wrap" role="region" aria-label="Weekly repayments" tabIndex={0}>
+              <table>
+                <thead><tr>{columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr></thead>
+                <tbody>
+                  {schedule.map(({ week, due, payment, principal, interest, balance }) => (
+                    <Fragment key={week}>
+                      {weeks > 7 && week === weeks && <tr className="emi-ellipsis"><td colSpan={columns.length}>&hellip;</td></tr>}
+                      <tr className={week === weeks ? 'emi-last-row' : weeks > 7 && week > 5 ? 'emi-print-row' : undefined}>
+                        <th scope="row">{week}</th><td>{due}</td><td>{formatNumber(payment)}</td><td>{formatNumber(principal)}</td><td>{formatNumber(interest)}</td><td>{formatNumber(balance)}</td>
+                      </tr>
+                    </Fragment>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
 
-        <section className="emi-benefits" aria-label="Calculator benefits"><div><i className="bi bi-shield-check" /><span><strong>Transparent Calculation</strong><small>Know your repayment before you apply.</small></span></div><div><i className="bi bi-lightning-charge" /><span><strong>Flexible Tenure</strong><small>Choose a tenure that fits your needs.</small></span></div><div><i className="bi bi-coin" /><span><strong>Weekly Repayment</strong><small>Small, manageable weekly instalments.</small></span></div><div><i className="bi bi-hand-thumbs-up" /><span><strong>Plan with Confidence</strong><small>Make better financial decisions.</small></span></div></section>
-        <CTASection icon="bi-clipboard2-check" title="Ready to Apply for a Loan?" description="Get started with a simple enquiry and our team will guide you through the next steps." buttonText="Loan Enquiry" to="/contact" />
+      <section className="emi-section" aria-label="Calculator benefits">
+        <div className="container">
+          <ul className="emi-benefits">
+            {benefits.map(([icon, title, copy]) => (
+              <li key={title}><Icon name={icon} /><div><h3>{title}</h3><p>{copy}</p></div></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="emi-section emi-enquiry-section" aria-labelledby="emi-enquiry-title">
+        <div className="container">
+          <div className="emi-enquiry">
+            <img src={enquiryImage} alt="" loading="lazy" />
+            <div>
+              <h2 id="emi-enquiry-title">Ready to Apply for a Loan?</h2>
+              <p>Get started with a simple enquiry and our team will guide you through the next steps.</p>
+            </div>
+            <Link className="emi-button emi-button-bright" to="/contact">Loan Enquiry <Icon name="bi-arrow-right" /></Link>
+          </div>
+        </div>
       </section>
     </main>
   );
+}
+
+function Slider({ id, icon, label, min, max, step, value, format, display = format(value), maxLabel = format(max), onChange }) {
+  return (
+    <div className="emi-field">
+      <Icon name={icon} />
+      <div>
+        <div className="emi-field-heading"><label htmlFor={id}>{label}</label><output htmlFor={id}>{display}</output></div>
+        <input
+          id={id}
+          type="range"
+          min={min}
+          max={max}
+          step={step}
+          value={value}
+          aria-valuetext={display}
+          style={{ '--emi-progress': `${(value - min) / (max - min) * 100}%` }}
+          onChange={(event) => onChange(Number(event.target.value))}
+        />
+        <div className="emi-limits"><span>{format(min)}</span><span>{maxLabel}</span></div>
+      </div>
+    </div>
+  );
+}
+
+function Icon({ name }) {
+  return <i className={`bi ${name}`} aria-hidden="true" />;
 }

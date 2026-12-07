@@ -602,3 +602,38 @@ html[data-theme="dark"] .business-loan-hero {
     font-size: 27px;
   }
 }
+
+html[data-theme="dark"] .business-loan-page .business-loan-process {
+  background: #142920;
+}
+
+html[data-theme="dark"] .business-loan-page .business-loan-form-card {
+  background: #1d4133;
+}
+
+html[data-theme="dark"] .business-loan-page .business-loan-pill,
+html[data-theme="dark"] .business-loan-page .business-loan-process-grid article > i {
+  background: #244737;
+  color: #9ce5b5;
+}
+
+html[data-theme="dark"] .business-loan-page .business-loan-benefits article > i,
+html[data-theme="dark"] .business-loan-page .business-loan-documents li::before,
+html[data-theme="dark"] .business-loan-page .business-loan-process-grid > b,
+html[data-theme="dark"] .business-loan-page .business-input-wrap > i {
+  color: #9ce5b5;
+}
+
+html[data-theme="dark"] .business-loan-page .business-loan-form-card input::placeholder {
+  color: #b9cec0;
+  opacity: 1;
+}
+
+html[data-theme="dark"] .business-loan-page .business-loan-form-card .business-field.error :is(input, select) {
+  border-color: #ffaaa0;
+}
+
+html[data-theme="dark"] .business-loan-page .business-loan-form-card :is(input, select):focus-visible {
+  outline: 2px solid #9ce5b5;
+  outline-offset: 1px;
+}

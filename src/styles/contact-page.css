@@ -38,7 +38,7 @@
 	display: flex;
 	align-items: center;
 	padding-block: 24px;
-	background: #fab62e54;
+	background: linear-gradient(90deg, rgb(5 37 29 / 88%), rgb(5 37 29 / 77%) 38%, transparent 72%);
 	z-index: 1;
 }
 .contact-breadcrumbs {
@@ -77,9 +77,9 @@
   text-transform: uppercase;
 }
 
-.contact-hero-copy h1 {
+#root .contact-hero-copy h1 {
   margin: 0 0 14px;
-  color: var(--contact-heading);
+  color: #fff;
   font-family: var(--font-heading);
   font-size: 20px;
   font-weight: 800;
@@ -95,7 +95,7 @@
 .contact-hero-description {
   max-width: 470px;
   margin: 0;
-  color: var(--contact-text);
+  color: #f5faf7;
   font-size: 16px;
   line-height: 1.75;
 }
@@ -688,6 +688,10 @@ html[data-theme="dark"] .contact-button-primary:hover {
 }
 }
 @media (max-width: 991px) {
+  .contact-text-hero {
+    background: linear-gradient(90deg, rgb(5 37 29 / 92%), rgb(5 37 29 / 79%) 61%, rgb(5 37 29 / 20%));
+  }
+
   .contact-main-grid {
     grid-template-columns: minmax(0, 1.2fr) minmax(280px, 1fr);
     gap: 18px;
@@ -715,7 +719,9 @@ html[data-theme="dark"] .contact-button-primary:hover {
 }
 
 @media (max-width: 599px) {
-
+  .contact-text-hero {
+    background: linear-gradient(90deg, rgb(5 37 29 / 92%), rgb(5 37 29 / 77%));
+  }
 
   .contact-hero-inner {
     display: flex;

@@ -33,6 +33,22 @@ export default function Header() {
     const [servicesOpen, setServicesOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
     const drawerRef = useRef(null);
+    const desktopServicesRef = useRef(null);
+    const mobileServicesRef = useRef(null);
+
+    useEffect(() => {
+        if (!servicesOpen) return;
+
+        const services = menuOpen ? mobileServicesRef : desktopServicesRef;
+        function handleOutsideClick(event) {
+            if (!services.current?.contains(event.target)) {
+                setServicesOpen(false);
+            }
+        }
+
+        document.addEventListener('click', handleOutsideClick, true);
+        return () => document.removeEventListener('click', handleOutsideClick, true);
+    }, [servicesOpen, menuOpen]);
 
     // Fix header on scroll & hide top-bar
     useEffect(() => {
@@ -128,7 +144,7 @@ export default function Header() {
                             <NavLink to="/about" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>About</NavLink>
 
                             {/* Features dropdown — desktop only */}
-                            <div className={`features-dropdown${servicesOpen ? ' open' : ''}`}>
+                            <div className={`features-dropdown${servicesOpen ? ' open' : ''}`} ref={desktopServicesRef}>
                                 <button
                                     type="button"
                                     className="nav-link features-toggle d-inline-flex align-items-center gap-1"
@@ -233,7 +249,7 @@ export default function Header() {
                     <li><NavLink to="/" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>Home</NavLink></li>
                     <li><NavLink to="/about" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>About</NavLink></li>
 
-                    <li className="drawer-accordion">
+                    <li className="drawer-accordion" ref={mobileServicesRef}>
                         <button
                             type="button"
                             className={`drawer-link drawer-accordion-toggle${servicesOpen ? ' open' : ''}`}
