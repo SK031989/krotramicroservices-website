@@ -49,7 +49,17 @@ export default function Footer() {
 
         <div className="footer-bottom d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3 pt-3">
           <span>© {new Date().getFullYear()} Krotra. All rights reserved.</span>
-          <a href="tel:+919888891465">Developed by Sandeep Kumar | 9888891465</a>
+          <div className="d-flex flex-wrap align-items-center gap-1">
+            <a
+              href="https://sk031989.github.io/portfolio/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Developed by Sandeep Kumar
+            </a>
+            <span>|</span>
+            <a href="tel:+919888891465">9888891465</a>
+          </div>
         </div>
       </div>
     </footer>
