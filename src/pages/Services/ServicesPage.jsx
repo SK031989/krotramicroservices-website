@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import heroImage from '../../assets/hero/our-loan-mockup-hero.png';
 import weddingImage from '../../assets/hero/our-loan-mockup-wedding.png';
 import businessImage from '../../assets/hero/our-loan-mockup-business.png';
@@ -41,7 +41,7 @@ const commitments = [
 export default function ServicesPage() {
   return (
     <main className="services-design">
-      <section className="services-hero" aria-labelledby="services-title">
+      <section className="services-hero responsive-banner-hero" aria-labelledby="services-title">
         <img className="services-hero-art" src={heroImage} alt="Couple smiling as they look at a phone" fetchPriority="high" />
         <div className="container">
           <div className="services-hero-copy">

@@ -53,3 +53,71 @@ html[data-theme="dark"] .personal-loan-page .personal-loan-button-outline:hover 
 html[data-theme="dark"] .personal-loan-page .personal-loan-slider input {
   accent-color: #9ce5b5;
 }
+
+/* Personal Loan mockup: page-specific layout, with shared containers untouched. */
+#main-content main.personal-loan-page > .personal-loan-trust-section { padding: 0 0 32px; }
+#main-content main.personal-loan-page > .personal-loan-benefits-section { padding: 0 0 30px; }
+#main-content main.personal-loan-page > .personal-loan-info-section { padding: 0 0 26px; }
+#main-content main.personal-loan-page > .personal-loan-process-section { padding: 0 0 48px; }
+.personal-loan-page .personal-loan-hero-inner { min-height: clamp(325px,32vw,470px); display: flex; align-items: center; }
+.personal-loan-page .personal-loan-hero-copy { width: 44%; padding: 34px 20px 65px; }
+.personal-loan-page .personal-loan-hero-copy > div { display: flex; gap: 10px; flex-wrap: wrap; }
+.personal-loan-page .personal-loan-hero h1 { font-size: clamp(42px,5vw,66px); font-weight: 800; margin: 12px 0 14px; }
+.personal-loan-page .personal-loan-hero p { max-width: 390px; font-size: 20px; margin-bottom: 28px; }
+.personal-loan-page .personal-loan-button { min-height: 43px; padding-inline: 22px; font-size: 14px; }
+.personal-loan-page .personal-loan-button-outline { margin: 0; }
+.personal-loan-page .personal-loan-hero-image { inset: 0 0 0 44%; border-left: 11px solid #ffc72d; border-radius: 56% 0 0 0 / 100% 0 0 0; }
+.personal-loan-page .personal-loan-hero-image img { object-position: center; }
+.personal-loan-page .personal-loan-trust { min-height: 74px; margin-top: -25px; background: linear-gradient(#fff,#f5f6f4); border: 0; border-radius: 16px; }
+.personal-loan-page .personal-loan-trust i { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: #edf6e5; font-size: 32px; color: #078b22; }
+.personal-loan-page .personal-loan-main { grid-template-columns: 1.1fr 1fr; gap: 16px; padding-top: 4px; }
+.personal-loan-page .personal-loan-heading p { font-size: 28px; font-weight: 800; margin-bottom: 20px; letter-spacing: -.04em; }
+.personal-loan-page .personal-loan-benefits { gap: 16px; }
+.personal-loan-page .personal-loan-benefits article { min-height: 142px; padding: 18px 26px; border: 0; border-radius: 18px; background: linear-gradient(135deg,#fafcf8,#f2f6ef); }
+.personal-loan-page .personal-loan-benefits i { font-size: 35px; color: #078b22; }
+.personal-loan-page .personal-loan-benefits h3 { font-size: 19px; font-weight: 800; letter-spacing: -.05em; margin: 4px 0 6px; }
+.personal-loan-page .personal-loan-benefits p { max-width: 220px; font-size: 14px; }
+.personal-loan-page .personal-loan-calculator { padding: 0 24px 14px; border-radius: 17px; background: linear-gradient(#fff,#f8faf7); }
+.personal-loan-page .personal-loan-calculator h2 { margin: 0 -24px 12px; padding: 10px 22px; font-size: 22px; font-weight: 800; background: linear-gradient(110deg,#00613c,#003c2b); }
+#root main.personal-loan-page .personal-loan-calculator h2 span { color: white; }
+.personal-loan-page .personal-loan-calculator h2 i { margin-right: 8px; }
+.personal-loan-page .personal-loan-slider { margin: 10px 0 16px; }
+.personal-loan-page .personal-loan-slider > span { font-size: 15px; }
+.personal-loan-page .personal-loan-slider > span > i { display: none; }
+.personal-loan-page .personal-loan-slider output { min-width: 148px; font-size: 16px; padding: 5px 12px; text-align: left; box-shadow: 0 2px 4px #123d3110; }
+.personal-loan-page .personal-loan-slider input { height: 7px; margin-top: 8px; cursor: pointer; }
+.personal-loan-rate { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 12px; font-size: 14px; }
+.personal-loan-rate-input { display: flex; align-items: center; width: 148px; flex-shrink: 0; border: 1px solid #dce6df; border-radius: 7px; padding-right: 12px; box-shadow: 0 2px 4px #123d3110; }
+.personal-loan-rate-input input { width: 100%; min-width: 0; border: 0; padding: 6px 12px; background: transparent; color: inherit; font: 700 15px var(--font-body); }
+.personal-loan-page .personal-loan-tenure select { min-width: 148px; font-size: 14px; }
+.personal-loan-page .personal-loan-results { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 0; padding: 12px 0; margin: 13px -10px 0; background: #e6f5da; }
+.personal-loan-page .personal-loan-results span { font-size: 13px; padding: 0 5px; border-bottom: 0; border-right: 1px solid #cce1bf; }
+.personal-loan-page .personal-loan-results span:last-child { border: 0; }
+.personal-loan-page .personal-loan-results strong { font-size: 20px; font-weight: 800; margin-top: 5px; white-space: nowrap; }
+.personal-loan-page .personal-loan-calculator > button { min-height: 45px; font-size: 18px; margin-top: 12px; cursor: pointer; }
+.personal-loan-page .personal-loan-info { padding: 0; gap: 26px; }
+.personal-loan-page .personal-loan-info h2 { padding: 11px 24px; font-size: 22px; font-weight: 800; background: linear-gradient(110deg,#00613c,#003c2b); }
+#root main.personal-loan-page .personal-loan-info h2 span { color: white; }
+.personal-loan-page .personal-loan-info li { font-size: 14px; gap: 16px; align-items: center; }
+.personal-loan-page .personal-loan-info li i { font-size: 20px; }
+.personal-loan-page .personal-loan-info article:nth-child(2) li i::before { content: '\F38B'; }
+.personal-loan-page .personal-loan-steps { padding: 0; }
+.personal-loan-page .personal-loan-steps .personal-loan-heading { text-align: center; }
+.personal-loan-page .personal-loan-steps .personal-loan-heading p::after { content: ''; display: inline-block; width: 85px; height: 1px; background: #42a06e; margin: 0 0 7px 24px; }
+.personal-loan-page .personal-loan-steps .personal-loan-heading p::before { width: 85px; margin-right: 24px; }
+.personal-loan-page .personal-loan-step-grid { gap: 56px; margin-top: 18px; }
+.personal-loan-page .personal-loan-step-grid > div { min-height: 90px; grid-template-columns: 70px 1fr; padding: 14px 18px; gap: 4px 14px; border-radius: 18px; }
+.personal-loan-page .personal-loan-step-grid > div > i { width: 66px; height: 66px; font-size: 40px; }
+.personal-loan-page .personal-loan-step-grid strong { font-size: 16px; align-self: end; }
+.personal-loan-page .personal-loan-step-grid small { color: #14382b; font-size: 14px; align-self: start; }
+.personal-loan-page .personal-loan-step-grid > div > b { font-size: 32px; left: calc(100% + 17px); }
+html[data-theme="dark"] .personal-loan-page .personal-loan-trust,
+html[data-theme="dark"] .personal-loan-page .personal-loan-benefits article,
+html[data-theme="dark"] .personal-loan-page .personal-loan-calculator { background: #19372c; color: #edf6f0; }
+html[data-theme="dark"] .personal-loan-rate-input { border-color: #557562; background: #142a21; color: #edf6f0; }
+html[data-theme="dark"] .personal-loan-page .personal-loan-trust i { background: #294b36; color: #a0e3b2; }
+html[data-theme="dark"] .personal-loan-page .personal-loan-results { background: #244737; }
+html[data-theme="dark"] .personal-loan-page .personal-loan-step-grid small { color: #c3d8ca; }
+@media (max-width: 991px) { .personal-loan-page .personal-loan-main,.personal-loan-page .personal-loan-info { grid-template-columns: 1fr; }.personal-loan-page .personal-loan-step-grid { gap: 32px; }.personal-loan-page .personal-loan-step-grid > div { grid-template-columns: 45px 1fr; padding: 12px; gap: 6px; }.personal-loan-page .personal-loan-step-grid > div > i { width: 42px; height: 42px; font-size: 28px; }.personal-loan-page .personal-loan-step-grid > div > b { left: calc(100% + 5px); } }
+@media (max-width: 767px) { .personal-loan-page .personal-loan-trust { margin-top: 0; }.personal-loan-page .personal-loan-step-grid { grid-template-columns: 1fr; }.personal-loan-page .personal-loan-step-grid > div > b { top: calc(100% + 3px); left: 50%; transform: translateX(-50%) rotate(90deg); }.personal-loan-page .personal-loan-step-grid > div { grid-template-columns: 60px 1fr; }.personal-loan-page .personal-loan-step-grid > div > i { width: 55px; height: 55px; }.personal-loan-page .personal-loan-steps .personal-loan-heading p::before,.personal-loan-page .personal-loan-steps .personal-loan-heading p::after { width: 30px; margin-inline: 10px; } }
+@media (max-width: 460px) { .personal-loan-page .personal-loan-benefits article { padding: 16px; }.personal-loan-page .personal-loan-benefits h3 { font-size: 17px; }.personal-loan-page .personal-loan-results strong { font-size: 16px; }.personal-loan-page .personal-loan-results span { font-size: 11px; }.personal-loan-page .personal-loan-calculator { padding-inline: 16px; }.personal-loan-page .personal-loan-calculator h2 { margin-inline: -16px; }.personal-loan-rate { font-size: 12px; }.personal-loan-rate-input { width: 125px; }.personal-loan-page .personal-loan-tenure select { min-width: 125px; } }

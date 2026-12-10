@@ -100,9 +100,9 @@ export default function Header() {
                 <div className='container'>
                     <div className="top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
                         <div className="top-bar-contact d-flex flex-wrap align-items-center w-auto">
-                            <a href="tel:+919888891465" className="d-inline-flex align-items-center gap-2 text-decoration-none">
+                            <a href="tel:+917051010122" className="d-inline-flex align-items-center gap-2 text-decoration-none">
                                 <i className="bi bi-telephone" aria-hidden="true" />
-                                <span>9888891465</span>
+                                <span>+91 7051010122</span>
                             </a>
                             <a href="mailto:help@krotramicroservices.com" className="d-inline-flex align-items-center gap-2 text-decoration-none">
                                 <i className="bi bi-envelope" aria-hidden="true" />
@@ -280,7 +280,7 @@ export default function Header() {
                 {/* Drawer footer */}
                 <div className="drawer-footer">
                     <div className="drawer-contacts">
-                        <a href="tel:+919888891465">📞 9888891465</a>
+                        <a href="tel:+917051010122">📞 +91 7051010122</a>
                         <a href="mailto:help@krotramicroservices.com">✉ help@krotramicroservices.com</a>
                     </div>
                 </div>

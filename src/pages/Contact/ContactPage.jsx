@@ -109,7 +109,7 @@ export default function ContactPage() {
 
   return (
     <main className="contact-design">
-      <div className="contact-hero" aria-labelledby="contact-hero-title">
+      <div className="contact-hero responsive-banner-hero" aria-labelledby="contact-hero-title">
          <div className="contact-hero-image-wrap">
             <img src={contactHeroImage} alt="Customer support representative with a headset and laptop" fetchPriority="high" />
           </div>
@@ -121,7 +121,7 @@ export default function ContactPage() {
                 <h1 id="contact-hero-title">We’re Here to <em>Help</em></h1>
                 <p className="contact-hero-description">Have a question about loan options, eligibility or our process? Get in touch with us — we’re happy to assist you.</p>
                 <div className="contact-hero-actions">
-                  <a className="contact-button contact-button-primary" href="tel:+919888891465">
+                  <a className="contact-button contact-button-primary" href="tel:+917051010122">
                     <ContactIcon name="phone" />
                     Call Now
                   </a>
@@ -170,7 +170,7 @@ export default function ContactPage() {
                     <span>Phone Number <b aria-hidden="true">*</b></span>
                     <span className="contact-input-wrap">
                       <ContactIcon name="phone" className="contact-field-icon" />
-                      <input name="phone" type="tel" autoComplete="tel" maxLength="20" placeholder="+91 98888 91465" required aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? 'contact-phone-error' : undefined} />
+                      <input name="phone" type="tel" autoComplete="tel" maxLength="20" placeholder="+91 70510 10122" required aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? 'contact-phone-error' : undefined} />
                     </span>
                     {fieldErrors.phone && <span className="contact-field-error" id="contact-phone-error">{fieldErrors.phone}</span>}
                   </label>
@@ -219,9 +219,9 @@ export default function ContactPage() {
                 <p className="contact-eyebrow">Here to help</p>
                 <h3 id="contact-details-title">Contact Details</h3>
                 <p className="contact-card-intro">Choose the best way to get in touch with our team.</p>
-                <a className="contact-detail" href="tel:+919888891465">
+                <a className="contact-detail" href="tel:+917051010122">
                   <span className="contact-detail-icon"><ContactIcon name="phone" /></span>
-                  <span><strong>Phone</strong><small>9888891465</small></span>
+                  <span><strong>Phone</strong><small>7051010122</small></span>
                   <span className="contact-detail-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a className="contact-detail" href="mailto:help@krotramicroservices.com">
@@ -231,7 +231,7 @@ export default function ContactPage() {
                 </a>
                 <div className="contact-detail">
                   <span className="contact-detail-icon"><ContactIcon name="clock" /></span>
-                  <span><strong>Working Hours</strong><small>Please contact us to confirm current availability.</small></span>
+                  <span><strong>Working Hours</strong><small>Monday to Saturday<br />10 AM to 7 PM</small></span>
                 </div>
               </aside>
             </div>
@@ -244,22 +244,21 @@ export default function ContactPage() {
               <article className="contact-address-card" aria-labelledby="contact-address-title">
                 <p className="contact-eyebrow">Visit us</p>
                 <h2 id="contact-address-title">Our Office Address</h2>
-                <p className="contact-company-name">Krotra Micro Service Foundation</p>
+                <p className="contact-company-name">Krotra Micro Services Foundation</p>
                 <img className="contact-address-photo" src={facilityImage} alt="Krotra Micro Service Foundation office" loading="lazy" decoding="async" />
                 <div className="contact-address-note">
                   <ContactIcon name="location" />
-                  <p>Office address to be confirmed.</p>
+                  <p>Ward No. 06, Near Shaheedi Chowk, New Water Tank, Kathua, Jammu & Kashmir – 184101, India.</p>
                 </div>
               </article>
 
               <div className="contact-map-card" aria-labelledby="contact-map-title">
                 <p className="contact-eyebrow">Find our location</p>
                 
-                <div className="contact-map-placeholder" role="status">
-                  <span className="contact-map-icon"><ContactIcon name="location" /></span>
-                  <strong>Map location pending confirmation</strong>
-                  <p>Map directions will be available once the office address is confirmed.</p>
-                </div>
+                <h2 id="contact-map-title">Find Our Office</h2>
+                <p className="contact-map-address">Ward No. 06, Near Shaheedi Chowk, New Water Tank, Kathua, Jammu &amp; Kashmir – 184101, India.</p>
+                <iframe className="contact-office-map" title="Krotra office address in Kathua" src="https://www.google.com/maps?q=Ward+No+06+Near+Shaheedi+Chowk+New+Water+Tank+Kathua+Jammu+and+Kashmir+184101&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                <a className="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ward+No+06+Near+Shaheedi+Chowk+New+Water+Tank+Kathua+184101" target="_blank" rel="noopener noreferrer">Open in Google Maps <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>
               </div>
             </div>
           </div>

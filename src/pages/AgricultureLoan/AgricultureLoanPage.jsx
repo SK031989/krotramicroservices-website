@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import heroImage from '../../assets/hero/agriculture-loan-mockup-hero.png';
 import faqImage from '../../assets/hero/agriculture-loan-mockup-faq.png';
@@ -65,7 +65,7 @@ export default function AgricultureLoanPage() {
 
   return (
     <main className="agriculture-loan-landing">
-      <section className="agriculture-loan-hero" aria-labelledby="agriculture-title">
+      <section className="agriculture-loan-hero responsive-banner-hero" aria-labelledby="agriculture-title">
         <img className="agriculture-loan-art" src={heroImage} alt="Farmer standing in a field with a tractor in the background" fetchPriority="high" />
         <div className="container">
           <div className="agriculture-loan-hero-copy">

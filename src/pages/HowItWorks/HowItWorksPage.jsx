@@ -19,7 +19,7 @@ const advantages = [
 export default function HowItWorksPage() {
   return (
     <main className="how-reference">
-      <section className="how-reference-hero" aria-labelledby="how-reference-title">
+      <section className="how-reference-hero responsive-banner-hero" aria-labelledby="how-reference-title">
         <div className="how-reference-container how-reference-hero-inner">
           <div className="how-reference-hero-copy">
             <span className="how-reference-pill">How It Works</span>

@@ -44,7 +44,7 @@ const steps = [
 export default function EligibilityPage() {
   return (
     <main className="eligibility-page">
-      <section className="eligibility-hero">
+      <section className="eligibility-hero responsive-banner-hero">
         <div className="container eligibility-hero-inner">
           <nav className="eligibility-breadcrumbs" aria-label="Breadcrumb">
             <Link to="/">Home</Link>
@@ -183,9 +183,9 @@ export default function EligibilityPage() {
               <p>Our team is here to guide you with the right information and next steps.</p>
             </div>
             <div className="eligibility-contact-details">
-              <a href="tel:+919888891465">
+              <a href="tel:+917051010122">
                 <span aria-hidden="true">☎</span>
-                <span><strong>Call Us</strong><br />9888891465</span>
+                <span><strong>Call Us</strong><br />7051010122</span>
               </a>
               <a href="mailto:help@krotramicroservices.com">
                 <span aria-hidden="true">✉</span>

@@ -80,7 +80,7 @@ export default function WomenLoanPage() {
   return (
     <main className="women-loan-page">
       <section
-        className="women-loan-hero position-relative"
+        className="women-loan-hero position-relative responsive-banner-hero"
         style={{ '--women-hero-image': `url(${womenHeroImage})` }}
       >
         <div className="women-loan-hero w-100 top-0 start-0 position-absolute h-100 d-flex align-items-center">

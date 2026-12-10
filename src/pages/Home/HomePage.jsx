@@ -192,7 +192,7 @@ export default function HomePage() {
   return (
     <main className="home-page">
       {/* 1. Hero Section */}
-      <section className="home-hero" aria-labelledby="home-hero-title">
+      <section className="home-hero responsive-banner-hero" aria-labelledby="home-hero-title">
         <div className="home-hero-photo" aria-hidden="true">
           <img src={heroManImage} alt="" />
         </div>

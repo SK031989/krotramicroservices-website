@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import heroImage from '../../assets/hero/education-loan-mockup-hero.png';
 import faqImage from '../../assets/hero/education-loan-mockup-faq.png';
@@ -65,7 +65,7 @@ export default function EducationLoanPage() {
 
   return (
     <main className="education-loan-landing">
-      <section className="education-loan-hero" aria-labelledby="education-title">
+      <section className="education-loan-hero responsive-banner-hero" aria-labelledby="education-title">
         <img className="education-loan-hero-art" src={heroImage} alt="Two students with books on a college campus" fetchPriority="high" />
         <div className="container">
           <div className="education-loan-hero-copy">
