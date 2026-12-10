@@ -17,3 +17,4 @@ createRoot(document.getElementById('root')).render(
     <PublicRoutes />
   </React.StrictMode>,
 );
+import './styles/responsive-hero.css';

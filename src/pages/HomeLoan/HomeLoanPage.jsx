@@ -45,7 +45,7 @@ export default function HomeLoanPage() {
 
   return (
     <main className="home-loan-page">
-      <section className="home-loan-hero position-relative">
+      <section className="home-loan-hero position-relative responsive-banner-hero">
         <div className="top-0 start-0 position-absolute w-100 h-100 d-flex align-items-center justify-content-center">
 
         

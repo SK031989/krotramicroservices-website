@@ -86,7 +86,7 @@ export default function EMICalculatorPage() {
 
   return (
     <main className="emi-page">
-      <section className="emi-hero" aria-labelledby="emi-page-title">
+      <section className="emi-hero responsive-banner-hero" aria-labelledby="emi-page-title">
         <img className="emi-hero-art" src={heroImage} alt="Weekly EMI calculator on a phone beside stacks of coins" fetchPriority="high" />
         <div className="container">
           <div className="emi-hero-copy">
@@ -104,7 +104,7 @@ export default function EMICalculatorPage() {
         <div className="container">
           <div className="emi-panels">
             <form className="emi-calc-card" onSubmit={(event) => { event.preventDefault(); summary.current.focus(); }}>
-              <h2 className="emi-card-heading"><Icon name="bi-calculator" /> Calculate Your Weekly EMI</h2>
+              <h2 className="emi-card-heading"><span><Icon name="bi-calculator" /> Calculate Your EMI</span></h2>
               <div className="emi-form-body">
                 <Slider id="emi-amount" icon="bi-cash-coin" label="Loan Amount" min={10000} max={1000000} step={5000} value={amount} format={formatRupees} onChange={setAmount} />
                 <Slider id="emi-rate" icon="bi-percent" label="Interest Rate (Per Annum)" min={8} max={36} step={0.5} value={rate} format={formatRate} display={formatRate(rate.toFixed(2))} onChange={setRate} />
@@ -114,7 +114,7 @@ export default function EMICalculatorPage() {
                   <select defaultValue="weekly"><option value="weekly">Weekly (Every 7 Days)</option></select>
                 </label>
                 <div className="emi-form-actions">
-                  <button className="emi-button emi-button-primary" type="submit"><Icon name="bi-calculator" /> Calculate Weekly EMI</button>
+                  <button className="emi-button emi-button-primary" type="submit"><Icon name="bi-calculator" /> Calculate EMI</button>
                   <button className="emi-button emi-button-outline" type="button" onClick={resetCalculator}><Icon name="bi-arrow-clockwise" /> Reset</button>
                 </div>
               </div>
@@ -142,7 +142,7 @@ export default function EMICalculatorPage() {
         <div className="container">
           <div className="emi-schedule-card">
             <div className="emi-card-heading emi-schedule-heading">
-              <div><Icon name="bi-calendar-week" /><div><h2 id="emi-schedule-title">Repayment Schedule (Weekly)</h2><p>A week-wise break-up of your loan repayment.</p></div></div>
+              <div><Icon name="bi-calendar-week" /><div><h2 id="emi-schedule-title"><span>Repayment Schedule (Weekly)</span></h2><p>A week-wise break-up of your loan repayment.</p></div></div>
               <div className="emi-export-actions">
                 <button className="emi-button emi-button-bright" type="button" onClick={() => window.print()}><Icon name="bi-download" /> Download Schedule (PDF)</button>
                 <button className="emi-button emi-button-csv" type="button" onClick={downloadCsv} aria-label="Download schedule as CSV">CSV</button>
@@ -182,7 +182,7 @@ export default function EMICalculatorPage() {
           <div className="emi-enquiry">
             <img src={enquiryImage} alt="" loading="lazy" />
             <div>
-              <h2 id="emi-enquiry-title">Ready to Apply for a Loan?</h2>
+              <h2 id="emi-enquiry-title"><span>Ready to Apply for a Loan?</span></h2>
               <p>Get started with a simple enquiry and our team will guide you through the next steps.</p>
             </div>
             <Link className="emi-button emi-button-bright" to="/contact">Loan Enquiry <Icon name="bi-arrow-right" /></Link>

@@ -81,7 +81,7 @@ export default function LoanProductsPage() {
 
   return (
     <main className="loan-products-page">
-      <section className="loan-products-hero pb-0" aria-labelledby="loan-products-title">
+      <section className="loan-products-hero pb-0 responsive-banner-hero" aria-labelledby="loan-products-title">
         <div className="container loan-products-hero-inner">
           <div className="loan-products-hero-copy">
             <p className="loan-products-badge">Loan Products</p>

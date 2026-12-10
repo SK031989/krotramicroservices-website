@@ -1,0 +1,98 @@
+/* Shared tablet/mobile hero treatment. Container sizing remains unchanged. */
+@media (max-width: 1024px) {
+  #root main .responsive-banner-hero {
+    position: relative !important;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 360px !important;
+    height: auto !important;
+    padding: 0 !important;
+    background-size: cover !important;
+    background-position: center !important;
+  }
+  #root main .responsive-banner-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(90deg, rgb(5 33 25 / 90%), rgb(5 33 25 / 73%) 55%, rgb(5 33 25 / 38%));
+    pointer-events: none;
+  }
+  html[data-theme="dark"] #root main .responsive-banner-hero::after {
+    background: linear-gradient(90deg, rgb(3 19 14 / 94%), rgb(3 19 14 / 80%) 55%, rgb(3 19 14 / 49%));
+  }
+  #root main .responsive-banner-hero :is(.about-hero-art,.personal-loan-hero-image,.how-reference-hero-image,.eligibility-hero-art,.loan-products-hero-art,.contact-hero-image-wrap,.home-hero-photo,.home-loan-hero-image-wrapper) {
+    display: block !important;
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    clip-path: none !important;
+    border: 0 !important;
+    z-index: 0 !important;
+    visibility: visible !important;
+  }
+  #root main .responsive-banner-hero :is(.about-hero-art,.personal-loan-hero-image,.how-reference-hero-image,.eligibility-hero-art,.loan-products-hero-art,.contact-hero-image-wrap,.home-hero-photo,.home-loan-hero-image-wrapper) img,
+  #root main .responsive-banner-hero > :is(.agriculture-loan-art,.wedding-loan-art,.education-loan-hero-art,.services-hero-art,.blog-hero-image,.emi-hero-art,.vehicle-loan-banner) {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    mix-blend-mode: normal !important;
+    border-radius: 0 !important;
+    transform: none !important;
+    z-index: 0 !important;
+  }
+  #root main .responsive-banner-hero :is(.about-hero-art,.eligibility-hero-art,.loan-products-hero-art)::before,
+  #root main .responsive-banner-hero :is(.about-hero-art,.eligibility-hero-art,.loan-products-hero-art)::after,
+  #root main .responsive-banner-hero :is(.home-hero-art,.home-hero-curve,.eligibility-hero-checklist,.apply-loan-hero-image,.women-loan-hero-image) { display: none !important; }
+  #root main .responsive-banner-hero :is(.about-hero-grid,.business-loan-hero-inner,.apply-loan-hero-inner,.personal-loan-hero-inner,.how-reference-hero-inner,.eligibility-hero-inner,.loan-products-hero-inner,.home-hero-inner,.vehicle-loan-editable-hero) {
+    display: block !important;
+    position: static !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding-block: 0 !important;
+    transform: none !important;
+  }
+  #root main .responsive-banner-hero :is(.about-hero,.contact-text-hero,.home-loan-hero > div.position-absolute,div.women-loan-hero) {
+    position: relative !important;
+    height: auto !important;
+    background: transparent !important;
+    z-index: auto;
+  }
+  #root main .responsive-banner-hero :is(.about-hero-copy,.business-loan-hero-copy,.apply-loan-hero-copy,.personal-loan-hero-copy,.how-reference-hero-copy,.eligibility-hero-copy,.loan-products-hero-copy,.home-hero-content,.home-loan-hero-inner,.hero-banner-content,.vehicle-loan-banner-copy,.agriculture-loan-hero-copy,.wedding-loan-hero-copy,.education-loan-hero-copy,.services-hero-copy,.blog-hero-copy,.emi-hero-copy,.contact-hero-copy) {
+    display: block !important;
+    position: relative !important;
+    z-index: 2 !important;
+    width: 100% !important;
+    max-width: 620px !important;
+    min-height: 360px;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 42px 0 !important;
+    visibility: visible !important;
+    transform: none !important;
+    background: transparent !important;
+  }
+  #root main .responsive-banner-hero :is(h1,h2,p,li,strong,small,label),
+  #root main .responsive-banner-hero :is(.women-loan-points,.apply-loan-points,.how-reference-hero-points) span { color: #fff !important; }
+  #root main .responsive-banner-hero :is(h1,h2) :is(span,em) { color: #ffd15a !important; }
+  #root main .responsive-banner-hero :is(.about-pill,.business-loan-pill,.apply-loan-pill,.personal-loan-pill,.eligibility-pill,.home-hero-label) { background: #164b35 !important; color: #ecf8e9 !important; }
+  #root main .responsive-banner-hero a { position: relative; z-index: 3; }
+  #root main .responsive-banner-hero a[class*="outline"],
+  #root main .responsive-banner-hero a[class*="secondary"] { color: white !important; border-color: #d8ecdf !important; background: #153e2dd9 !important; }
+  #root main .responsive-banner-hero :is(.eligibility-breadcrumbs,.contact-breadcrumbs) { position: relative; z-index: 2; top: auto; left: auto; color: #d9e9df; padding-top: 15px; margin: 0; }
+  #root main .responsive-banner-hero :is(.eligibility-breadcrumbs,.contact-breadcrumbs) a { color: #fff; }
+  #root main .responsive-banner-hero .home-loan-hero-image-dark { display: none; }
+  html[data-theme="dark"] #root main .responsive-banner-hero .home-loan-hero-image-light { display: none; }
+  html[data-theme="dark"] #root main .responsive-banner-hero .home-loan-hero-image-dark { display: block; }
+}
+@media (max-width: 575px) {
+  #root main .responsive-banner-hero { min-height: 330px !important; }
+  #root main .responsive-banner-hero :is(h1) { font-size: clamp(28px,8vw,38px) !important; line-height: 1.1; }
+  #root main .responsive-banner-hero p { font-size: 14px; line-height: 1.5; }
+}

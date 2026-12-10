@@ -637,3 +637,140 @@ html[data-theme="dark"] .business-loan-page .business-loan-form-card :is(input, 
   outline: 2px solid #9ce5b5;
   outline-offset: 1px;
 }
+
+/* Business loan reference layout; shared container sizing stays in common.css. */
+.business-loan-page { color: #062b22; }
+.business-loan-hero, .business-loan-hero-inner { min-height: clamp(330px, 32.5vw, 475px); }
+.business-loan-hero-copy { width: 47%; padding: 52px 18px 50px; }
+.business-loan-pill { font-size: 15px; padding: 5px 14px; }
+.business-loan-hero h1 { font-size: clamp(42px, 4.8vw, 66px); margin: 10px 0 12px; letter-spacing: -.045em; }
+.business-loan-hero p { max-width: 460px; color: #102c24; font-size: 20px; margin-bottom: 24px; }
+.business-loan-button { min-height: 46px; font-size: 16px; padding-inline: 24px; }
+.business-loan-heading p { color: #082e24; font-size: 28px; }
+.business-loan-heading p::before, .business-loan-heading p::after { width: 78px; }
+.business-loan-benefit-section { padding: 24px 0 32px; }
+.business-loan-benefits { gap: 18px; margin-top: 14px; }
+.business-loan-benefits article { min-height: 145px; padding: 14px 18px; border: 0; border-radius: 18px; }
+.business-loan-benefits i { font-size: 40px; }
+.business-loan-benefits h3 { font-size: 19px; margin: 5px 0; }
+.business-loan-benefits p { max-width: 205px; font-size: 14px; color: #102c24; }
+.business-loan-main-inner { grid-template-columns: minmax(0, 1.36fr) minmax(0, 1fr); gap: 26px; }
+.business-loan-form-card { padding: 8px; background: linear-gradient(120deg, #003d2b, #00623d); border-radius: 16px; scroll-margin-top: 110px; }
+.business-loan-form-card h2 { font-size: 24px; color: white !important; padding: 5px 12px 0; margin-bottom: 10px; }
+.business-loan-form-card h2 i { color: white; font-size: 34px; }
+.business-loan-form-card form { background: #fff; border-radius: 9px; padding: 12px 16px; }
+.business-loan-fields { padding: 0; gap: 10px 18px; background: transparent; }
+.business-input-wrap input, .business-input-wrap select { min-height: 40px; padding-left: 49px; font-size: 13px; border: 0; box-shadow: 0 3px 7px #123d311a; }
+.business-input-wrap > i { left: 16px; font-size: 19px; }
+.business-loan-submit { width: 100%; min-height: 40px; margin: 14px 0 0; font-size: 16px; background: linear-gradient(#ffe270, #ffbf00); }
+.business-field small { color: #b12b23; }
+.business-loan-success { color: #006541; }
+.business-loan-documents { padding: 23px 25px; border-radius: 16px; }
+.business-loan-documents h2 { font-size: 23px; margin-bottom: 23px; }
+.business-loan-documents h2 i { color: #087b31; font-size: 33px; }
+.business-loan-documents ul { gap: 17px; }
+.business-loan-documents li { font-size: 13px; font-weight: 400; }
+.business-loan-documents li::before { content: '\F38B'; font-size: 22px; line-height: 1; }
+.business-loan-process { padding: 9px 0 36px; }
+.business-loan-process-grid { grid-template-columns: minmax(0,1fr) 30px minmax(0,1fr) 30px minmax(0,1fr); gap: 15px; margin-top: 16px; }
+.business-loan-process-grid article { display: grid; grid-template-columns: 70px 1fr; column-gap: 15px; min-height: 98px; padding: 18px 22px; }
+.business-loan-process-grid article > i { grid-row: span 2; width: 66px; height: 66px; font-size: 39px; }
+.business-loan-process-grid article strong { font-size: 16px; margin: 0; align-self: end; }
+.business-loan-process-grid article p { font-size: 14px; margin: 5px 0 0; align-self: start; }
+.business-loan-cta { margin: 0 30px 32px; border-radius: 18px; padding: 22px 24px; }
+.business-loan-cta .common-cta-copy h2 { color: white !important; font-size: 24px; }
+.business-loan-cta .common-cta-icon { background: transparent; color: white; border-radius: 0; border-right: 1px solid white; padding-right: 22px; width: 110px; flex-basis: 110px; font-size: 49px; }
+.business-loan-cta p { font-size: 15px; }
+.business-loan-cta .common-cta-button { font-size: 16px; min-height: 48px; background: linear-gradient(#ffe270, #ffbf00); }
+@media (max-width: 991px) {
+.business-loan-hero-copy { padding-inline: 0; }
+.business-loan-button { font-size: 13px; padding-inline: 15px; }
+.business-loan-main-inner { grid-template-columns: 1fr; }
+.business-loan-process-grid article { padding: 15px; grid-template-columns: 50px 1fr; gap: 9px; }
+.business-loan-process-grid article > i { width: 48px; height: 48px; font-size: 29px; }
+.business-loan-cta .common-cta-content { grid-template-columns: 1fr; }
+.business-loan-cta .common-cta-button { margin: 0 auto; }
+}
+@media (max-width: 760px) {
+.business-loan-hero { background-size: auto 300px; background-position: right bottom; padding-bottom: 300px; background-color: #f1f7ed; }
+.business-loan-hero, .business-loan-hero-inner { min-height: 0; }
+.business-loan-hero-copy { width: 100%; padding: 30px 0; }
+.business-loan-hero h1 { font-size: 44px; }
+.business-loan-hero p { font-size: 18px; }
+.business-loan-benefits { grid-template-columns: repeat(2,1fr); }
+.business-loan-process-grid { grid-template-columns: 1fr; }
+.business-loan-process-grid article { grid-template-columns: 66px 1fr; }
+.business-loan-process-grid article > i { width: 60px; height: 60px; }
+.business-loan-form-card h2 { font-size: 20px; }
+.business-loan-cta { margin-inline: 15px; padding: 20px 0; }
+.business-loan-cta .common-cta-copy h2 { font-size: 20px; }
+.business-loan-cta .common-cta-icon { width: 65px; flex-basis: 65px; font-size: 36px; padding-right: 12px; }
+}
+@media (max-width: 460px) { .business-loan-fields { grid-template-columns: 1fr; }.business-loan-benefits { gap: 12px; }.business-loan-benefits article { padding: 14px 10px; }.business-loan-benefits h3 { font-size: 17px; }.business-loan-heading p::before, .business-loan-heading p::after { width: 28px; margin-inline: 8px; } }
+
+/* Final reference proportions and aligned closing banner. */
+.business-loan-page .business-loan-hero-inner { display: flex; align-items: center; }
+.business-loan-page .business-loan-hero-copy { padding-block: 40px; }
+.business-loan-page .business-loan-hero-copy > div { display: flex; flex-wrap: wrap; gap: 12px; }
+.business-loan-page .business-loan-button-secondary { margin-left: 0; }
+.business-loan-page .business-loan-main-inner { align-items: stretch; }
+.business-loan-page .business-loan-documents li { align-items: center; line-height: 1.45; }
+.business-loan-page .business-loan-documents li::before { flex: 0 0 29px; padding: 4px; background: #eaf4e3; border-radius: 50%; color: #087b31; }
+.business-loan-page .business-loan-process-grid article { grid-template-rows: auto auto; align-content: center; }
+.business-loan-page .business-loan-process-grid article > i { align-self: center; }
+.business-loan-closing { padding: 0 0 32px; }
+.business-loan-closing-inner { display: flex; align-items: center; gap: 30px; padding: 22px 40px; min-height: 100px; border-radius: 17px; background-color: #005139; background-size: 100% 100%; color: white; }
+.business-loan-closing-inner > i { flex: 0 0 110px; padding-right: 28px; border-right: 1px solid #ffffffb3; font-size: 52px; text-align: center; line-height: 1; }
+.business-loan-closing-inner > div { flex: 1; }
+.business-loan-closing-inner h2 { margin: 0 0 6px; color: white; font-size: clamp(20px, 2.3vw, 30px); font-weight: 800; letter-spacing: -.04em; }
+.business-loan-closing-inner p { margin: 0; font-size: 16px; }
+.business-loan-closing-inner .business-loan-button { flex-shrink: 0; background: linear-gradient(#ffe879, #ffc400); color: #052d20; }
+@media (min-width: 992px) {
+.business-loan-page .business-loan-form-card { min-height: 276px; }
+.business-loan-page .business-loan-documents { min-height: 272px; }
+.business-loan-page .business-loan-process-grid article { min-height: 98px; }
+}
+@media (max-width: 991px) {
+.business-loan-closing-inner { flex-wrap: wrap; padding: 22px; gap: 20px; }
+.business-loan-closing-inner > i { flex-basis: 75px; font-size: 42px; padding-right: 15px; }
+.business-loan-closing-inner .business-loan-button { margin-left: auto; }
+}
+@media (max-width: 460px) {
+.business-loan-closing-inner > i { display: none; }
+.business-loan-closing-inner > div { flex-basis: 100%; }
+.business-loan-closing-inner .business-loan-button { margin: 0; }
+.business-loan-page .business-loan-heading p { font-size: 25px; }
+}
+
+/* Keep all Business Loan surfaces and controls readable in dark mode. */
+html[data-theme="dark"] .business-loan-page {
+  --biz-green: #8ee0b1;
+  --biz-dark: #153a2c;
+  color: #edf7f0;
+  background: #101f19;
+}
+html[data-theme="dark"] .business-loan-page .business-loan-hero { background-color: #073d2b; }
+html[data-theme="dark"] .business-loan-page .business-loan-heading p { color: #edf7f0; }
+html[data-theme="dark"] .business-loan-page .business-loan-heading p::before,
+html[data-theme="dark"] .business-loan-page .business-loan-heading p::after { background: #79cba0; }
+html[data-theme="dark"] .business-loan-page .business-loan-button-primary { color: #fff; background: #087746; }
+html[data-theme="dark"] .business-loan-page .business-loan-button-secondary { color: #eefaf2; border-color: #9bdcb4; background: #123f2f; }
+html[data-theme="dark"] .business-loan-page .business-loan-button-secondary:hover { background: #20543e; }
+html[data-theme="dark"] .business-loan-page .business-loan-benefits article,
+html[data-theme="dark"] .business-loan-page .business-loan-documents,
+html[data-theme="dark"] .business-loan-page .business-loan-process-grid article { background: #19372c; border-color: #365a48; box-shadow: 0 5px 15px #0003; }
+html[data-theme="dark"] .business-loan-page .business-loan-form-card form { background: #142c22; }
+html[data-theme="dark"] .business-loan-page .business-input-wrap input,
+html[data-theme="dark"] .business-loan-page .business-input-wrap select { background: #203f31; color: #edf7f0; border: 1px solid #557562; color-scheme: dark; box-shadow: none; }
+html[data-theme="dark"] .business-loan-page .business-input-wrap select option { background: #203f31; color: #edf7f0; }
+html[data-theme="dark"] .business-loan-page .business-loan-documents h2 i { color: #9ce5b5; }
+html[data-theme="dark"] .business-loan-page .business-loan-documents li::before { background: #284d39; color: #9ce5b5; }
+html[data-theme="dark"] .business-loan-page .business-field small { color: #ffb4aa; }
+html[data-theme="dark"] .business-loan-page .business-loan-success { color: #a0e8b9; }
+html[data-theme="dark"] .business-loan-page .business-loan-closing-inner { color: #fff; }
+html[data-theme="dark"] .business-loan-page .business-loan-closing-inner p { color: #e2f3e8; }
+html[data-theme="dark"] .business-loan-page .business-loan-submit,
+html[data-theme="dark"] .business-loan-page .business-loan-button-gold { color: #102d20; }
+@media (max-width: 760px) {
+  html[data-theme="dark"] .business-loan-page .business-loan-hero { background-size: auto 300px; background-position: right bottom; }
+}

@@ -815,3 +815,9 @@ html[data-theme="dark"] .contact-button-primary:hover {
     animation-iteration-count: 1 !important;
   }
 }
+
+.contact-map-card .contact-map-address { color: inherit; font-size: 14px; line-height: 1.6; }
+.contact-office-map { display: block; width: 100%; min-height: 340px; border: 0; border-radius: 12px; margin: 16px 0; }
+.contact-map-card .contact-map-link { display: inline-flex; align-items: center; gap: 8px; color: #08633f; font-size: 14px; font-weight: 700; }
+html[data-theme="dark"] .contact-map-card .contact-map-link { color: #a5e0b6; }
+@media (max-width: 575px) { .contact-office-map { min-height: 280px; } }

@@ -1,4 +1,4 @@
-﻿import { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import weddingImage from '../../assets/hero/wedding-mockup-couple.png';
 import giftImage from '../../assets/hero/wedding-mockup-gift.png';
@@ -43,7 +43,7 @@ export default function WeddingLoanPage() {
 
   return (
     <main className="wedding-loan-landing">
-      <section className="wedding-loan-hero" aria-labelledby="wedding-title">
+      <section className="wedding-loan-hero responsive-banner-hero" aria-labelledby="wedding-title">
         <img className="wedding-loan-art" src={weddingImage} alt="Bride and groom celebrating their wedding" fetchPriority="high" />
         <div className="container">
           <div className="wedding-loan-hero-copy">

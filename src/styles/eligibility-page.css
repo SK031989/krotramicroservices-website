@@ -892,3 +892,94 @@ html[data-theme="dark"] .eligibility-note strong {
     transition: none;
   }
 }
+
+/* Eligibility dark palette, including artwork and interactive states. */
+html[data-theme="dark"] .eligibility-page .eligibility-pill {
+  background: #294b37;
+  color: #b4edc5;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-process-step h3 {
+  color: #edf6ef;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-process-arrow {
+  color: #9de0b5;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-note-icon {
+  background: #36583d;
+  color: #b4edc5;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-hero-art::before {
+  background: #304b38;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-hero-art::after {
+  border-color: #2b4634;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-hero-art img {
+  mix-blend-mode: normal;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-button-primary {
+  background: #08734d;
+  border-color: #69bb91;
+  color: #fff;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-button-primary:hover {
+  background: #095e41;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-button-secondary {
+  background: #203b2d;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-button-secondary:hover {
+  background: #31543e;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-contact-copy .eligibility-eyebrow {
+  color: #d6eb9d;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-contact-button {
+  background: #f4c20f;
+  color: #173d2e;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-contact-button:hover {
+  background: #ffda3b;
+  color: #173d2e;
+}
+html[data-theme="dark"] .eligibility-page .document-sheet,
+html[data-theme="dark"] .eligibility-page .document-clipboard {
+  fill: #294638;
+  stroke: #789b85;
+}
+html[data-theme="dark"] .eligibility-page .document-lines { stroke: #a9cbe5; }
+html[data-theme="dark"] .eligibility-page .document-check { stroke: #8be0a0; }
+html[data-theme="dark"] .eligibility-page .document-clip { fill: #74c59a; }
+html[data-theme="dark"] .eligibility-page :is(a, button):focus-visible {
+  outline: 3px solid #b5e6a5;
+  outline-offset: 4px;
+}
+
+/* Override shared light section backgrounds only on Eligibility in dark mode. */
+html[data-theme="dark"] .eligibility-page {
+  --refined-page: #101f19;
+  --refined-line: #365244;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-criteria-section,
+html[data-theme="dark"] .eligibility-page .eligibility-process-section,
+html[data-theme="dark"] .eligibility-page .eligibility-contact-section {
+  background: #101f19;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-documents-section,
+html[data-theme="dark"] .eligibility-page .eligibility-note-section {
+  background: #14271e;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-criteria-card,
+html[data-theme="dark"] .eligibility-page .eligibility-documents-panel,
+html[data-theme="dark"] .eligibility-page .eligibility-note {
+  background: #1c3529;
+  border-color: #365244;
+  box-shadow: 0 8px 24px #0003;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-criteria-card:hover {
+  border-color: #739b80;
+  box-shadow: 0 12px 28px #0004;
+}
+html[data-theme="dark"] .eligibility-page .eligibility-contact-panel {
+  background: radial-gradient(ellipse at 88% 90%, #176044 0 19%, transparent 19.5%), linear-gradient(110deg, #124531, #0b3326);
+}

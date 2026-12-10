@@ -322,6 +322,35 @@ html[data-theme="dark"] #root main h3 span {
    {
     font-size: 20px !important;
   }
+  #root h2 {
+    font-size: 16px !important;
+  }
 
+}
 
+#main-content + .site-footer .footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+#main-content + .site-footer .footer-socials > :is(a, span) {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #eef7f0;
+  color: #07543c;
+  font-size: 20px;
+  text-decoration: none;
+}
+#main-content + .site-footer .footer-socials > a:hover {
+  background: #ffd34d;
+  color: #073b2b;
+}
+#main-content + .site-footer .footer-socials > a:focus-visible {
+  outline: 3px solid #ffd34d;
+  outline-offset: 4px;
 }

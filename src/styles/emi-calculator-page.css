@@ -548,6 +548,22 @@ html[data-theme="dark"] .emi-page .emi-hero h1 span {
   .emi-benefits li:nth-child(3) {
     border-inline-start: 0;
   }
+     .emi-summary-card dl > div {
+  	font-size: 12px;
+  }
+  .emi-field-heading, .emi-select-field, .emi-select-field > span, .emi-limits {
+    font-size: 12px;
+  }
+  .emi-button {
+		font: 800 12px var(--font-body);
+	
+  }
+  .emi-schedule-card table {
+		font-size: 12px;
+  }
+  .emi-benefits p, .emi-enquiry p {
+		font-size: 12px;
+  }
 }
 
 @media (max-width: 767px) {
@@ -628,6 +644,7 @@ html[data-theme="dark"] .emi-page .emi-hero h1 span {
     grid-column: auto;
     justify-self: center;
   }
+
 }
 
 @media print {
@@ -661,4 +678,5 @@ html[data-theme="dark"] .emi-page .emi-hero h1 span {
   .emi-print-row {
     display: table-row;
   }
+ 
 }

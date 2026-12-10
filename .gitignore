@@ -3,3 +3,4 @@
 .env
 .env.*.local
 *.local
+/.codex-tmp/

@@ -6,7 +6,7 @@ import '../../styles/blog-page.css';
 export default function BlogPage() {
   return (
     <main className="blog-page">
-      <section className="blog-hero" aria-labelledby="blog-title">
+      <section className="blog-hero responsive-banner-hero" aria-labelledby="blog-title">
         <img className="blog-hero-image" src={heroImage} alt="" fetchPriority="high" />
         <div className="container">
           <div className="blog-hero-copy">

@@ -45,7 +45,7 @@ export default function VehicleLoanPage() {
   return (
     <main className="vehicle-loan-page">
       <section
-        className="vehicle-loan-hero vehicle-loan-banner-section"
+        className="vehicle-loan-hero vehicle-loan-banner-section responsive-banner-hero"
         aria-labelledby="vehicle-loan-title"
       >
         <img
