@@ -81,23 +81,25 @@ export default function ApplyLoanPage() {
   return (
     <main className="apply-loan-page">
       <section className="apply-loan-hero" aria-labelledby="apply-loan-title">
-        <div className="apply-loan-container apply-loan-hero-inner">
+        <div className="container"><div className="apply-loan-hero-inner">
           <div className="apply-loan-hero-copy"><span className="apply-loan-pill">Loan Enquiry</span><h1 id="apply-loan-title">Loan Enquiry</h1><h2>Let’s Plan a Better <span>Financial Future</span></h2><p>Fill in the form below and our team will get back to you with the best loan solution.</p><div className="apply-loan-points"><span><i className="bi bi-check-circle-fill" /> Quick Response</span><span><i className="bi bi-check-circle-fill" /> Secure &amp; Confidential</span><span><i className="bi bi-check-circle-fill" /> Hassle-Free Process</span></div></div>
           <div className="apply-loan-hero-image"><img src={coupleImage} alt="Couple discussing their financial future" /></div>
-        </div>
+        </div></div>
       </section>
 
-      <section className="apply-loan-container apply-loan-main">
+      <section className="apply-loan-main-section"><div className="container"><div className="apply-loan-main">
         <div className="apply-loan-form-card">
           <form onSubmit={handleSubmit} noValidate>
-            <div className="apply-loan-form-heading"><span><i className="bi bi-file-earmark-person" /></span><div><h2>Loan Enquiry Form</h2><p>Share your contact details and our team will follow up. Do not send sensitive identity documents here.</p></div></div>
+            <div className="apply-loan-form-heading"><span><i className="bi bi-file-earmark-text" /></span><div><h2>Loan Enquiry Form</h2><p>Please fill in your details and we will get back to you soon.</p></div></div>
             <div className="apply-loan-fields">
               <Field label="Full Name" name="name" icon="bi-person" placeholder="Enter your full name" value={values.name} error={errors.name} onChange={updateField} required />
               <Field label="Mobile Number" name="mobile" icon="bi-telephone" prefix="+91" placeholder="Enter mobile number" value={values.mobile} error={errors.mobile} onChange={updateField} required inputMode="numeric" />
               <Field label="Email Address" name="email" icon="bi-envelope" placeholder="Enter your email address" value={values.email} error={errors.email} onChange={updateField} type="email" required />
-              <Field label="Loan Type" name="purpose" icon="bi-signpost-split" value={values.purpose} error={errors.purpose} onChange={updateField} required select><option value="">Select loan type</option><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>Education Loan</option><option>Wedding Loan</option><option>Agriculture Loan</option></Field>
-              <Field label="Requested Amount (Optional)" name="amount" icon="bi-currency-rupee" placeholder="Enter requested amount" value={values.amount} error={errors.amount} onChange={updateField} type="number" min="1" step="0.01" />
+              <Field label="PAN Card Number" name="pan" icon="bi-credit-card" placeholder="ABCDE1234F" value={values.pan || ''} error={errors.pan} onChange={updateField} required maxLength={10} />
+              <Field label="Date of Birth" name="dob" icon="bi-calendar3" value={values.dob || ''} error={errors.dob} onChange={updateField} type="date" required />
+              <Field label="Loan Purpose" name="purpose" icon="bi-telephone" value={values.purpose} error={errors.purpose} onChange={updateField} required select><option value="">Select loan purpose</option><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>Education Loan</option><option>Wedding Loan</option><option>Agriculture Loan</option></Field>
             </div>
+            <label className="apply-loan-upload"><span className="apply-loan-upload-icon"><i className="bi bi-credit-card" /></span><span><strong>Upload PAN Card <b>*</b></strong><small>Upload clear image of your PAN Card<br />(JPG, PNG, PDF – Max 2 MB)</small></span><span className="apply-loan-file-button"><i className="bi bi-cloud-arrow-up" /> Choose File</span><input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={event => setValues(current => ({ ...current, panFile: event.target.files?.[0] || null }))} /><em>{values.panFile?.name || 'No file chosen'}</em></label>
             <label className="apply-loan-message"><span>Your Message <small>(Optional)</small></span><span className="apply-loan-textarea-wrap"><i className="bi bi-chat-square-text" /><textarea name="message" value={values.message} onChange={updateField} placeholder="Tell us more about your requirement..." /></span></label>
             <label className="apply-loan-terms"><input name="terms" type="checkbox" checked={values.terms} onChange={updateField} /><span>I agree to the <a href="/legal">Terms &amp; Conditions</a> and <a href="/legal">Privacy Policy</a>.</span></label>{errors.terms && <p className="apply-loan-error">{errors.terms}</p>}
             <button className="apply-loan-submit" type="submit" disabled={status.state === 'sending'}><i className="bi bi-send-fill" /> {status.state === 'sending' ? 'Submitting...' : 'Submit Enquiry'} <i className="bi bi-arrow-right" /></button>
@@ -105,9 +107,9 @@ export default function ApplyLoanPage() {
             {status.state === 'error' && <p className="apply-loan-error apply-loan-submit-error" role="alert">{status.message}</p>}
           </form>
         </div>
-        <aside className="apply-loan-benefits"><h2>Why Choose Krotra?</h2>{[['bi-shield-check', 'Secure & Trusted', 'Your data is safe with us.'], ['bi-lightning-charge', 'Quick Support', 'Get help from our team.'], ['bi-hand-thumbs-up', 'Inclusive Growth', 'Together for a financially stronger community.'], ['bi-heart-fill', 'Women Empowerment', 'Supporting women’s financial independence.']].map(([icon, title, copy]) => <div key={title}><span><i className={`bi ${icon}`} /></span><p><strong>{title}</strong><small>{copy}</small></p></div>)}<img src={supportImage} alt="Krotra support representative" /></aside>
-      </section>
-      <section className="apply-loan-trust"><div className="apply-loan-container"><div><i className="bi bi-shield-check" /><span><strong>Transparent Process</strong><small>Clear and simple</small></span></div><div><i className="bi bi-grid" /><span><strong>Flexible Options</strong><small>Built around your needs</small></span></div><div><i className="bi bi-people" /><span><strong>Community Focused</strong><small>Support that matters</small></span></div><div><i className="bi bi-graph-up-arrow" /><span><strong>Better Tomorrow</strong><small>Plan your next step</small></span></div></div></section>
+        <aside className="apply-loan-benefits"><h2>Why Choose Krotra?</h2>{[['bi-shield-check', 'Secure & Trusted', 'Your data is safe with us.'], ['bi-lightning-charge', 'Quick Support', 'Get help from our team.'], ['bi-hand-thumbs-up', 'Inclusive Growth', 'Together for a financially stronger community.'], ['bi-heart-fill', 'Women Empowerment', 'Supporting women’s financial independence.']].map(([icon, title, copy]) => <div key={title}><span><i className={`bi ${icon}`} /></span><p><strong>{title}</strong><small>{copy}</small></p></div>)}<p className="apply-loan-priority">Your Financial<br />Wellbeing is Our Priority</p></aside>
+      </div></div></section>
+      <section className="apply-loan-trust"><div className="container"><div className="apply-loan-trust-items"><div><i className="bi bi-shield-check" /><strong>Transparent Process</strong></div><div><i className="bi bi-grid" /><strong>Flexible Options</strong></div><div><i className="bi bi-people" /><strong>Community Focused</strong></div><div><i className="bi bi-graph-up-arrow" /><strong>Better Tomorrow</strong></div></div></div></section>
     </main>
   );
 }
