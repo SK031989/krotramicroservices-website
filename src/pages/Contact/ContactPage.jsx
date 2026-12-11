@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import contactHeroImage from '../../assets/home/contact-hero-reference.png';
 import facilityImage from '../../assets/about/facility.png';
@@ -28,14 +28,21 @@ function getFieldError(name, value) {
   if (name === 'name' && !trimmedValue) return 'Please enter your full name.';
   if (name === 'email') {
     if (!trimmedValue) return 'Please enter your email address.';
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(trimmedValue)) return 'Enter a valid email address.';
+    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trimmedValue)) return 'Enter a valid email address (e.g. name@example.com).';
   }
   if (name === 'phone') {
     if (!trimmedValue) return 'Please enter your phone number.';
-    if (!/^\+?\d{10,15}$/.test(trimmedValue.replace(/[\s()-]/g, ''))) return 'Enter a valid phone number with 10 to 15 digits.';
+    const digits = trimmedValue.replace(/\D/g, '');
+    const localDigits = digits.length === 12 && digits.startsWith('91') ? digits.slice(2) : digits;
+    if (!/^[6-9]\d{9}$/.test(localDigits) || /^(\d)\1+$/.test(localDigits)) {
+      return 'Enter a valid 10-digit mobile number starting with 6–9.';
+    }
   }
   if (name === 'topic' && !trimmedValue) return 'Please select a loan type.';
-  if (name === 'message' && !trimmedValue) return 'Please enter a message.';
+  if (name === 'message') {
+    if (!trimmedValue) return 'Please enter a message.';
+    if (trimmedValue.length < 10) return 'Please enter at least 10 characters.';
+  }
 
   return '';
 }
@@ -45,6 +52,26 @@ const formFields = ['name', 'email', 'phone', 'topic', 'message'];
 export default function ContactPage() {
   const [status, setStatus] = useState({ state: 'idle', message: '', reference: '' });
   const [fieldErrors, setFieldErrors] = useState({});
+  const [loanProducts, setLoanProducts] = useState([]);
+
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
+    ? 'http://localhost:8000/api/v1'
+    : 'https://api.krotramicroservices.com/api/v1')).replace(/\/$/, '');
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${apiBase}/website/loan-products`, { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((result) => {
+        if (!active) return;
+        const names = (result?.data?.loan_products || []).map((item) => item.name).filter(Boolean);
+        setLoanProducts(names);
+      })
+      .catch(() => {
+        if (active) setLoanProducts([]);
+      });
+    return () => { active = false; };
+  }, [apiBase]);
 
   function handleFieldBlur(event) {
     const { name, value } = event.target;
@@ -76,9 +103,8 @@ export default function ContactPage() {
       return;
     }
 
-    const apiBase = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
-      ? 'http://localhost:8000/api/v1'
-      : 'https://api.krotramicroservices.com/api/v1')).replace(/\/$/, '');
+    const selectedTopic = String(formData.get('topic') || '').trim();
+    const isGeneral = selectedTopic === 'general';
     setStatus({ state: 'sending', message: '', reference: '' });
 
     try {
@@ -89,8 +115,10 @@ export default function ContactPage() {
           name: String(formData.get('name')).trim(),
           email: String(formData.get('email')).trim(),
           phone: String(formData.get('phone')).trim(),
-          topic: formData.get('topic'),
+          topic: isGeneral ? 'general' : 'loan_information',
+          loan_product: isGeneral ? null : selectedTopic,
           message: String(formData.get('message')).trim(),
+          consent: true,
         }),
       });
       const result = await response.json().catch(() => ({}));
@@ -101,7 +129,11 @@ export default function ContactPage() {
 
       form.reset();
       setFieldErrors({});
-      setStatus({ state: 'sent', message: result.message || 'Your enquiry has been received.', reference: result.data?.reference || '' });
+      setStatus({
+        state: 'sent',
+        message: result.message || 'Thank you! Your enquiry has been received. Our team will contact you within 24 hours.',
+        reference: result.data?.lead_id || (result.data?.reference ? String(result.data.reference).replaceAll('-', '').slice(0, 8).toUpperCase() : ''),
+      });
     } catch (error) {
       setStatus({ state: 'error', message: error.message || 'We could not reach the enquiry service. Please try again.', reference: '' });
     }
@@ -181,12 +213,10 @@ export default function ContactPage() {
                       <ContactIcon name="list" className="contact-field-icon" />
                       <select name="topic" defaultValue="" required aria-label="Select Loan Type" aria-invalid={Boolean(fieldErrors.topic)} aria-describedby={fieldErrors.topic ? 'contact-topic-error' : undefined}>
                         <option value="" disabled>Select a loan type</option>
-                        <option value="home_loan">Home Loan</option>
-                        <option value="car_loan">Car Loan</option>
-                        <option value="personal_loan">Personal Loan</option>
-                        <option value="wedding_loan">Wedding Loan</option>
-                        <option value="business_loan">Business Loan</option>
-                        <option value="general_inquiry">General Inquiry</option>
+                        {loanProducts.map((productName) => (
+                          <option key={productName} value={productName}>{productName}</option>
+                        ))}
+                        <option value="general">General Inquiry</option>
                       </select>
                     </span>
                     {fieldErrors.topic && <span className="contact-field-error" id="contact-topic-error">{fieldErrors.topic}</span>}
@@ -209,7 +239,7 @@ export default function ContactPage() {
                 {status.message && (
                   <p className={`contact-form-status contact-form-status-${status.state}`} role={status.state === 'error' ? 'alert' : 'status'}>
                     {status.message}
-                    {status.reference && <> Reference: <strong>{status.reference}</strong></>}
+                    {status.reference && <> Lead ID: <strong>{status.reference}</strong></>}
                     {status.state === 'error' && <> You can also <a href="mailto:help@krotramicroservices.com">email us</a>.</>}
                   </p>
                 )}

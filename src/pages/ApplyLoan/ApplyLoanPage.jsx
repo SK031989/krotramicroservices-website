@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import coupleImage from '../../assets/hero/wedding-loan-photo.jpg';
 import supportImage from '../../assets/home/support-woman.png';
 import '../../styles/apply-loan-page.css';
@@ -8,8 +8,13 @@ const initialValues = { name: '', mobile: '', email: '', purpose: '', amount: ''
 function validate(values) {
   const errors = {};
   if (!values.name.trim()) errors.name = 'Full name is required.';
-  if (!/^\d{10}$/.test(values.mobile.replace(/\s+/g, ''))) errors.mobile = 'Enter a valid 10-digit mobile number.';
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) errors.email = 'Enter a valid email address.';
+  const digits = values.mobile.replace(/\D/g, '');
+  if (!/^[6-9]\d{9}$/.test(digits) || /^(\d)\1{9}$/.test(digits)) {
+    errors.mobile = 'Enter a valid 10-digit Indian mobile number starting with 6–9.';
+  }
+  if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(values.email.trim())) {
+    errors.email = 'Enter a valid email address (e.g. name@example.com).';
+  }
   if (!values.purpose) errors.purpose = 'Select a loan purpose.';
   if (values.amount && (!Number.isFinite(Number(values.amount)) || Number(values.amount) < 1)) errors.amount = 'Enter an amount greater than zero.';
   if (!values.terms) errors.terms = 'Please accept the Terms & Conditions and Privacy Policy.';
@@ -20,10 +25,39 @@ export default function ApplyLoanPage() {
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState({ state: 'idle', message: '', reference: '' });
+  const [loanProducts, setLoanProducts] = useState([]);
+  const [productsLoaded, setProductsLoaded] = useState(false);
+
+  const apiBase = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
+    ? 'http://localhost:8000/api/v1'
+    : 'https://api.krotramicroservices.com/api/v1')).replace(/\/$/, '');
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${apiBase}/website/loan-products`, { headers: { Accept: 'application/json' } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((result) => {
+        if (!active) return;
+        const names = (result?.data?.loan_products || []).map((item) => item.name).filter(Boolean);
+        setLoanProducts(names);
+      })
+      .catch(() => {
+        if (active) setLoanProducts([]);
+      })
+      .finally(() => {
+        if (active) setProductsLoaded(true);
+      });
+    return () => { active = false; };
+  }, [apiBase]);
 
   function updateField(event) {
     const { name, value, type, checked } = event.target;
-    setValues((current) => ({ ...current, [name]: type === 'checkbox' ? checked : value }));
+    const nextValue = name === 'mobile'
+      ? value.replace(/\D/g, '').slice(0, 10)
+      : type === 'checkbox'
+        ? checked
+        : value;
+    setValues((current) => ({ ...current, [name]: nextValue }));
     setErrors((current) => ({ ...current, [name]: '' }));
     if (status.state === 'error') setStatus({ state: 'idle', message: '', reference: '' });
   }
@@ -35,30 +69,26 @@ export default function ApplyLoanPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const apiBase = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
-      ? 'http://localhost:8000/api/v1'
-      : 'https://api.krotramicroservices.com/api/v1')).replace(/\/$/, '');
     setStatus({ state: 'sending', message: '', reference: '' });
 
     try {
-      const response = await fetch(`${apiBase}/contact/enquiries`, {
+      const response = await fetch(`${apiBase}/website/loan-applications`, {
         method: 'POST',
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: values.name.trim(),
           email: values.email.trim(),
-          phone: `+91${values.mobile.replace(/\s+/g, '')}`,
-          topic: 'loan_information',
-          message: values.message.trim() || `Loan enquiry for ${values.purpose}.`,
+          phone: `+91${values.mobile.replace(/\D/g, '')}`,
           loan_product: values.purpose,
           requested_amount: values.amount ? Number(values.amount) : null,
+          message: values.message.trim() || null,
           consent: values.terms,
         }),
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) {
         const firstError = Object.values(result.errors || {}).flat()[0];
-        throw new Error(firstError || result.message || 'We could not submit your loan enquiry. Please try again.');
+        throw new Error(firstError || result.message || 'We could not submit your loan application. Please try again.');
       }
 
       form.reset();
@@ -66,8 +96,8 @@ export default function ApplyLoanPage() {
       setErrors({});
       setStatus({
         state: 'sent',
-        message: 'Your loan enquiry has been sent to our team for review.',
-        reference: result.data?.reference || '',
+        message: result.message || 'Thank you! Your loan application has been received. Our team will contact you within 24 hours.',
+        reference: result.data?.application_id || (result.data?.reference ? String(result.data.reference).replaceAll('-', '').slice(0, 8).toUpperCase() : ''),
       });
     } catch (error) {
       setStatus({
@@ -93,17 +123,17 @@ export default function ApplyLoanPage() {
             <div className="apply-loan-form-heading"><span><i className="bi bi-file-earmark-text" /></span><div><h2>Loan Enquiry Form</h2><p>Please fill in your details and we will get back to you soon.</p></div></div>
             <div className="apply-loan-fields">
               <Field label="Full Name" name="name" icon="bi-person" placeholder="Enter your full name" value={values.name} error={errors.name} onChange={updateField} required />
-              <Field label="Mobile Number" name="mobile" icon="bi-telephone" prefix="+91" placeholder="Enter mobile number" value={values.mobile} error={errors.mobile} onChange={updateField} required inputMode="numeric" />
+              <Field label="Mobile Number" name="mobile" icon="bi-telephone" prefix="+91" placeholder="Enter 10-digit mobile number" value={values.mobile} error={errors.mobile} onChange={updateField} required inputMode="numeric" maxLength={10} />
               <Field label="Email Address" name="email" icon="bi-envelope" placeholder="Enter your email address" value={values.email} error={errors.email} onChange={updateField} type="email" required />
               <Field label="PAN Card Number" name="pan" icon="bi-credit-card" placeholder="ABCDE1234F" value={values.pan || ''} error={errors.pan} onChange={updateField} required maxLength={10} />
               <Field label="Date of Birth" name="dob" icon="bi-calendar3" value={values.dob || ''} error={errors.dob} onChange={updateField} type="date" required />
-              <Field label="Loan Purpose" name="purpose" icon="bi-telephone" value={values.purpose} error={errors.purpose} onChange={updateField} required select><option value="">Select loan purpose</option><option>Personal Loan</option><option>Business Loan</option><option>Home Loan</option><option>Education Loan</option><option>Wedding Loan</option><option>Agriculture Loan</option></Field>
+              <Field label="Loan Purpose" name="purpose" icon="bi-list-ul" value={values.purpose} error={errors.purpose} onChange={updateField} required select><option value="">{productsLoaded && loanProducts.length === 0 ? 'No active loan products available' : 'Select loan purpose'}</option>{loanProducts.map((productName) => <option key={productName} value={productName}>{productName}</option>)}</Field>
             </div>
             <label className="apply-loan-upload"><span className="apply-loan-upload-icon"><i className="bi bi-credit-card" /></span><span><strong>Upload PAN Card <b>*</b></strong><small>Upload clear image of your PAN Card<br />(JPG, PNG, PDF – Max 2 MB)</small></span><span className="apply-loan-file-button"><i className="bi bi-cloud-arrow-up" /> Choose File</span><input type="file" accept=".jpg,.jpeg,.png,.pdf" onChange={event => setValues(current => ({ ...current, panFile: event.target.files?.[0] || null }))} /><em>{values.panFile?.name || 'No file chosen'}</em></label>
             <label className="apply-loan-message"><span>Your Message <small>(Optional)</small></span><span className="apply-loan-textarea-wrap"><i className="bi bi-chat-square-text" /><textarea name="message" value={values.message} onChange={updateField} placeholder="Tell us more about your requirement..." /></span></label>
             <label className="apply-loan-terms"><input name="terms" type="checkbox" checked={values.terms} onChange={updateField} /><span>I agree to the <a href="/legal">Terms &amp; Conditions</a> and <a href="/legal">Privacy Policy</a>.</span></label>{errors.terms && <p className="apply-loan-error">{errors.terms}</p>}
             <button className="apply-loan-submit" type="submit" disabled={status.state === 'sending'}><i className="bi bi-send-fill" /> {status.state === 'sending' ? 'Submitting...' : 'Submit Enquiry'} <i className="bi bi-arrow-right" /></button>
-            {status.state === 'sent' && <p className="apply-loan-success" role="status">{status.message}{status.reference ? ` Reference: ${status.reference}` : ''}</p>}
+            {status.state === 'sent' && <p className="apply-loan-success" role="status">{status.message}{status.reference && <> Application ID: <strong>{status.reference}</strong></>}</p>}
             {status.state === 'error' && <p className="apply-loan-error apply-loan-submit-error" role="alert">{status.message}</p>}
           </form>
         </div>
