@@ -37,22 +37,21 @@ export default function Footer() {
           <div className="footer-explore">
             <p className="footer-heading">Explore</p>
             <div className="footer-links d-flex flex-column align-items-start gap-2">
-              <NavLink to="/loan-products">Loan options</NavLink>
+              <NavLink to="/apply-loan">Apply Loan</NavLink>
               <NavLink to="/how-it-works">How It Works</NavLink>
               <NavLink to="/faq">FAQs</NavLink>
               <NavLink to="/eligibility">Eligibility</NavLink>
-              <NavLink to="/legal">Legal information</NavLink>
-              <NavLink to="/terms-and-conditions">Terms &amp; Conditions</NavLink>
-              <NavLink to="/privacy-policy">Privacy Policy</NavLink>
             </div>
           </div>
 
           <div className="footer-navigation">
             <p className="footer-heading">Get in touch</p>
             <div className="footer-links d-flex flex-column align-items-start gap-2">
-              <NavLink to="/">Home</NavLink>
               <NavLink to="/about">About Us</NavLink>
               <NavLink to="/contact">Contact Us</NavLink>
+              <NavLink to="/legal">Legal information</NavLink>
+              <NavLink to="/terms-and-conditions">Terms &amp; Conditions</NavLink>
+              <NavLink to="/privacy-policy">Privacy Policy</NavLink>
             </div>
           </div>
 
