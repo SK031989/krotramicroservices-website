@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.png';
 import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.png';
+import '../../styles/site-footer.css';
 
 const socialLinks = [
   { name: 'Facebook', icon: 'facebook', href: import.meta.env.VITE_FACEBOOK_URL || 'https://www.facebook.com/' },
@@ -13,8 +14,8 @@ export default function Footer() {
   return (
     <footer className="site-footer mt-auto">
       <div className="container">
-        <div className="row g-4">
-          <div className="col-12 col-md-6 col-lg-4 footer-branding">
+        <div className="footer-grid">
+          <div className="footer-branding">
             <NavLink className="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none" to="/" aria-label="Krotra Micro Service Foundation home">
               <img className="footer-logo theme-logo-light" src={krotraLightLogo} alt="" />
               <img className="footer-logo theme-logo-dark" src={krotraDarkLogo} alt="" />
@@ -33,7 +34,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="col-6 col-md-6 col-lg-2">
+          <div className="footer-explore">
             <p className="footer-heading">Explore</p>
             <div className="footer-links d-flex flex-column align-items-start gap-2">
               <NavLink to="/loan-products">Loan options</NavLink>
@@ -41,10 +42,12 @@ export default function Footer() {
               <NavLink to="/faq">FAQs</NavLink>
               <NavLink to="/eligibility">Eligibility</NavLink>
               <NavLink to="/legal">Legal information</NavLink>
+              <NavLink to="/terms-and-conditions">Terms &amp; Conditions</NavLink>
+              <NavLink to="/privacy-policy">Privacy Policy</NavLink>
             </div>
           </div>
 
-          <div className="col-6 col-md-6 col-lg-3">
+          <div className="footer-navigation">
             <p className="footer-heading">Get in touch</p>
             <div className="footer-links d-flex flex-column align-items-start gap-2">
               <NavLink to="/">Home</NavLink>
@@ -53,11 +56,16 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="col-12 col-md-6 col-lg-3">
+          <div className="footer-contact">
             <p className="footer-heading">Address</p>
             <address className="footer-address mb-0">
-              Ward No. 06, Near Shaheedi Chowk, New Water Tank, Kathua, Jammu &amp; Kashmir – 184101, India.
-            </address><div className="footer-links d-flex flex-column align-items-start gap-2 mt-3"><a href="tel:+917051010122"><i className="bi bi-telephone-fill me-2" aria-hidden="true" />+91 7051010122</a><a href="mailto:help@krotramicroservices.com"><i className="bi bi-envelope-fill me-2" aria-hidden="true" />help@krotramicroservices.com</a></div>
+              Ward No. 09, Near TDS College, Kathua - 184101, India.
+            </address>
+            <div className="footer-links footer-contact-links d-flex flex-column align-items-start gap-2 mt-3">
+              <a href="tel:+917051010122"><i className="bi bi-telephone-fill" aria-hidden="true" />+91 7051010122</a>
+              <a href="tel:+919055710122"><i className="bi bi-telephone-fill" aria-hidden="true" />+91 9055710122</a>
+              <a href="mailto:help@krotramicroservices.com"><i className="bi bi-envelope-fill" aria-hidden="true" />help@krotramicroservices.com</a>
+            </div>
           </div>
         </div>
 

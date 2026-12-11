@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Footer from './footer.jsx';
 import Header from './header.jsx';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const pageTitles = {
   '/': 'Krotra | Financial Inclusion & Loan Support',
@@ -25,16 +26,19 @@ const pageTitles = {
   '/contact': 'Contact Us | Krotra',
   '/faq': 'FAQs | Krotra',
   '/legal': 'Legal Information | Krotra',
+  '/terms-and-conditions': 'Terms & Conditions | Krotra',
+  '/privacy-policy': 'Privacy Policy | Krotra',
 };
 
 export default function SiteLayout() {
+  const { language, t } = useLanguage();
   const { pathname } = useLocation();
   const isLoanProductsPage = pathname === '/loan-products';
 
   useEffect(() => {
     if (pathname.startsWith('/blog/')) return;
-    document.title = pageTitles[pathname] || 'Page Not Found | Krotra';
-  }, [pathname]);
+    document.title = t(pageTitles[pathname] || 'Page Not Found | Krotra');
+  }, [pathname, language]);
 
   return (
     <div className={`site-shell${isLoanProductsPage ? ' site-shell-loan-products' : ''}`}>

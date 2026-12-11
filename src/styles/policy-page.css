@@ -1,0 +1,19 @@
+.policy-page .legal-hero-copy { max-width: 620px; }
+.policy-page .legal-hero h1 { font-size: clamp(32px, 4vw, 54px); line-height: 1.2; }
+.policy-layout { display: grid; grid-template-columns: minmax(220px, .8fr) minmax(0, 2.2fr); gap: 32px; align-items: start; }
+.policy-sidebar { position: sticky; top: 110px; padding: 24px; border: 1px solid var(--legal-line); border-radius: 18px; background: var(--legal-soft); }
+.policy-sidebar h2 { font-size: 20px; font-weight: 800; margin: 16px 0; }
+.policy-sidebar nav { display: grid; gap: 4px; }
+.policy-sidebar nav a { display: flex; gap: 10px; padding: 10px 0; color: var(--legal-ink); text-decoration: none; font-size: 13px; line-height: 1.6; }
+.policy-sidebar nav a span { flex-shrink: 0; color: var(--legal-muted); font-size: 11px; }
+.policy-sidebar nav a:hover, .policy-related-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+.policy-related-link { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--legal-line); color: var(--legal-ink); font-weight: 700; font-size: 13px; text-decoration: none; }
+.policy-sections { display: grid; gap: 18px; }
+.policy-section { display: flex; gap: 18px; padding: clamp(20px, 2.5vw, 30px); border: 1px solid var(--legal-line); border-radius: 18px; background: var(--legal-surface); scroll-margin-top: 115px; }
+.policy-number { display: grid; place-items: center; flex: 0 0 38px; height: 38px; border-radius: 50%; background: var(--legal-soft); color: var(--legal-ink); font-size: 12px; font-weight: 800; }
+.policy-section h2 { font-size: clamp(18px, 2vw, 23px); font-weight: 800; line-height: 1.4; margin: 3px 0 12px; }
+.policy-section p { color: var(--legal-muted); font-size: 14px; line-height: 1.85; margin: 0; overflow-wrap: anywhere; }
+.policy-content-section { scroll-margin-top: 110px; }
+.policy-page .legal-contact div > a { overflow-wrap: anywhere; line-height: 1.8; }
+@media (max-width: 991px) { .policy-layout { grid-template-columns: 1fr; gap: 24px; }.policy-sidebar { position: static; }.policy-sidebar nav { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; } }
+@media (max-width: 599px) { .policy-sidebar { padding: 20px; }.policy-sidebar nav { grid-template-columns: 1fr; }.policy-section { gap: 12px; }.policy-number { flex-basis: 30px; height: 30px; }.policy-page .legal-contact { padding: 24px; }.policy-page .legal-contact div > a { display: block; margin: 0 0 6px; } }

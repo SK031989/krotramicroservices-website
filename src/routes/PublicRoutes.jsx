@@ -9,6 +9,7 @@ import HowItWorksPage from '../pages/HowItWorks/HowItWorksPage.jsx';
 import ContactPage from '../pages/Contact/ContactPage.jsx';
 import FAQPage from '../pages/FAQ/FAQPage.jsx';
 import LegalPage from '../pages/Legal/LegalPage.jsx';
+import PolicyPage from '../pages/Legal/PolicyPage.jsx';
 import EMICalculatorPage from '../pages/EMICalculator/EMICalculatorPage.jsx';
 import ApplyLoanPage from '../pages/ApplyLoan/ApplyLoanPage.jsx';
 import BusinessLoanPage from '../pages/BusinessLoan/BusinessLoanPage.jsx';
@@ -49,6 +50,8 @@ export default function PublicRoutes() {
           <Route path="contact" element={<ContactPage />} />
           <Route path="faq" element={<FAQPage />} />
           <Route path="legal" element={<LegalPage />} />
+          <Route path="terms-and-conditions" element={<PolicyPage type="terms" />} />
+          <Route path="privacy-policy" element={<PolicyPage type="privacy" />} />
           <Route path="*" element={<main className="container page"><h1>Page not found</h1><p>The page you requested is not available.</p></main>} />
         </Route>
       </Routes>

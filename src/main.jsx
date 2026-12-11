@@ -11,10 +11,11 @@ import './styles/site-container.css';
 import './styles/site-wide.css';
 import './styles/non-final-pages.css';
 import './styles/cta-section.css';
+import { LanguageProvider } from './i18n/LanguageContext.jsx';
 
 createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <PublicRoutes />
+    <LanguageProvider><PublicRoutes /></LanguageProvider>
   </React.StrictMode>,
 );
 import './styles/responsive-hero.css';

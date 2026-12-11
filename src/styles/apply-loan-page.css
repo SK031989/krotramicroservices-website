@@ -7,13 +7,24 @@
 @media (max-width: 480px) { .apply-loan-fields { grid-template-columns: 1fr; }.apply-loan-form-card { padding: 14px; }.apply-loan-upload { grid-template-columns: 34px 1fr; }.apply-loan-file-button { grid-column: 2; width: max-content; }.apply-loan-upload em { grid-column: 2; text-align: left; }.apply-loan-trust .apply-loan-container { grid-template-columns: 1fr; }.apply-loan-trust > .apply-loan-container > div { justify-content: flex-start; padding: 7px 15px; border-right: 0; border-bottom: 1px solid #ffffff35; }.apply-loan-trust > .apply-loan-container > div:last-child { border-bottom: 0; } }
 
 html[data-theme="dark"] .apply-loan-page { color: #e8f3eb; background: #101f19; }
-html[data-theme="dark"] .apply-loan-hero { background: linear-gradient(110deg, #142a21, #19372b 55%, #1b3027); }
+html[data-theme="dark"] .apply-loan-hero {
+  background-color: #142a21;
+  background-image: linear-gradient(90deg, #142a21 0%, #142a21f2 35%, #142a2180 50%, transparent 65%), url('../assets/hero/apply-loan-banner-clean.png');
+}
 html[data-theme="dark"] .apply-loan-hero-copy > p, html[data-theme="dark"] .apply-loan-form-heading p, html[data-theme="dark"] .apply-loan-upload small, html[data-theme="dark"] .apply-loan-benefits small { color: #b9cec0; }
 html[data-theme="dark"] .apply-loan-form-card { border-color: #345347; background: #19372c; box-shadow: 0 8px 22px rgb(0 0 0 / 18%); }
 html[data-theme="dark"] .apply-loan-input-wrap input, html[data-theme="dark"] .apply-loan-input-wrap select, html[data-theme="dark"] .apply-loan-textarea-wrap textarea { border-color: #456356; background: #142a21; color: #e8f3eb; color-scheme: dark; }
 html[data-theme="dark"] .apply-loan-upload { border-color: #456356; background: #19372c; }
 html[data-theme="dark"] .apply-loan-terms { color: #b9cec0; }
-html[data-theme="dark"] .apply-loan-benefits { border-color: #345347; background: linear-gradient(160deg, #203f31, #19372c); }
+html[data-theme="dark"] .apply-loan-benefits {
+  border-color: #345347;
+  background-color: #19372c;
+  background-image: linear-gradient(180deg, #203f31 0%, #203f31 55%, #203f31ed 63%, transparent 78%), url('../assets/hero/apply-loan-benefits-clean.png');
+}
+/* The shared mobile hero already supplies its own dark text overlay. */
+@media (max-width: 1024px) {
+  html[data-theme="dark"] .apply-loan-hero { background-image: url('../assets/hero/apply-loan-banner-clean.png'); }
+}
 html[data-theme="dark"] .apply-loan-benefits h2, html[data-theme="dark"] .apply-loan-benefits strong { color: #e8f3eb; }
 
 /* Apply loan layout follows the shared site container without changing its rules. */

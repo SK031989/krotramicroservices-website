@@ -354,3 +354,15 @@ html[data-theme="dark"] #root main h3 span {
   outline: 3px solid #ffd34d;
   outline-offset: 4px;
 }
+
+
+@media (max-width: 1199px) {
+  #main-content + .site-footer .footer-socials {
+    margin-top: 8px;
+  }
+  #main-content + .site-footer .footer-socials > :is(a, span) {
+    width: 32px;
+    height: 32px;
+    font-size: 16px;
+  }
+}

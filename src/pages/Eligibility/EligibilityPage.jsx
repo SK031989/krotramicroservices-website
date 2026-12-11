@@ -185,7 +185,11 @@ export default function EligibilityPage() {
             <div className="eligibility-contact-details">
               <a href="tel:+917051010122">
                 <span aria-hidden="true">☎</span>
-                <span><strong>Call Us</strong><br />7051010122</span>
+                <span><strong>Call Us</strong><br />+91 7051010122</span>
+              </a>
+              <a href="tel:+919055710122">
+                <span aria-hidden="true">☎</span>
+                <span><strong>Call Us</strong><br />+91 9055710122</span>
               </a>
               <a href="mailto:help@krotramicroservices.com">
                 <span aria-hidden="true">✉</span>

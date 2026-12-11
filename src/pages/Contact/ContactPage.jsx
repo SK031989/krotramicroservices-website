@@ -251,7 +251,12 @@ export default function ContactPage() {
                 <p className="contact-card-intro">Choose the best way to get in touch with our team.</p>
                 <a className="contact-detail" href="tel:+917051010122">
                   <span className="contact-detail-icon"><ContactIcon name="phone" /></span>
-                  <span><strong>Phone</strong><small>7051010122</small></span>
+                  <span><strong>Phone</strong><small>+91 7051010122</small></span>
+                  <span className="contact-detail-arrow" aria-hidden="true">↗</span>
+                </a>
+                <a className="contact-detail" href="tel:+919055710122">
+                  <span className="contact-detail-icon"><ContactIcon name="phone" /></span>
+                  <span><strong>Phone</strong><small>+91 9055710122</small></span>
                   <span className="contact-detail-arrow" aria-hidden="true">↗</span>
                 </a>
                 <a className="contact-detail" href="mailto:help@krotramicroservices.com">
@@ -278,7 +283,7 @@ export default function ContactPage() {
                 <img className="contact-address-photo" src={facilityImage} alt="Krotra Micro Service Foundation office" loading="lazy" decoding="async" />
                 <div className="contact-address-note">
                   <ContactIcon name="location" />
-                  <p>Ward No. 06, Near Shaheedi Chowk, New Water Tank, Kathua, Jammu & Kashmir – 184101, India.</p>
+                  <p>Ward No. 09, Near TDS College, Kathua - 184101, India.</p>
                 </div>
               </article>
 
@@ -286,9 +291,9 @@ export default function ContactPage() {
                 <p className="contact-eyebrow">Find our location</p>
                 
                 <h2 id="contact-map-title">Find Our Office</h2>
-                <p className="contact-map-address">Ward No. 06, Near Shaheedi Chowk, New Water Tank, Kathua, Jammu &amp; Kashmir – 184101, India.</p>
-                <iframe className="contact-office-map" title="Krotra office address in Kathua" src="https://www.google.com/maps?q=Ward+No+06+Near+Shaheedi+Chowk+New+Water+Tank+Kathua+Jammu+and+Kashmir+184101&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-                <a className="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ward+No+06+Near+Shaheedi+Chowk+New+Water+Tank+Kathua+184101" target="_blank" rel="noopener noreferrer">Open in Google Maps <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>
+                <p className="contact-map-address">Ward No. 09, Near TDS College, Kathua - 184101, India.</p>
+                <iframe className="contact-office-map" title="Krotra office address in Kathua" src="https://www.google.com/maps?q=Ward+No+09+Near+TDS+College+Kathua+184101&amp;output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+                <a className="contact-map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Ward+No+09+Near+TDS+College+Kathua+184101" target="_blank" rel="noopener noreferrer">Open in Google Maps <i className="bi bi-arrow-up-right" aria-hidden="true" /></a>
               </div>
             </div>
           </div>

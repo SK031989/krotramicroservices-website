@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import supportBanner from '../../assets/home/contact-hero-reference.png';
 import '../../styles/faq-page.css';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const questions = [
   { category: 'Loan Enquiry', question: 'Do you offer loans with Daily, Weekly and Monthly EMI options?', answer: 'Yes. We offer loans with Daily (per day), Weekly and Monthly EMI repayment options. Contact our team to discuss the repayment schedule suitable for your needs and confirm the applicable loan terms.' },
@@ -18,17 +19,18 @@ const questions = [
   { category: 'Eligibility & Documents', question: 'Should I send identity documents by email?', answer: 'For a general enquiry, share only your question and contact information. Ask our team to confirm the appropriate document submission process before sending identity documents or financial records.' },
   { category: 'EMI Calculator', question: 'How do I use the EMI calculator?', answer: 'Choose the loan amount, interest rate and tenure on the calculator page. The displayed results update using the selected inputs. Check the repayment frequency and labels on the calculator you are using.' },
   { category: 'EMI Calculator', question: 'Is the calculator result a loan offer?', answer: 'The calculator provides an illustration based on your inputs. It is not an approval or a confirmed offer. Actual repayment amounts may differ according to the lender’s terms, fees and repayment schedule.' },
-  { category: 'Support', question: 'How can I contact Krotra?', answer: 'Call +91 7051010122, email help@krotramicroservices.com or use the Contact page to send your question.' },
+  { category: 'Support', question: 'How can I contact Krotra?', answer: 'Call +91 7051010122 or +91 9055710122, email help@krotramicroservices.com or use the Contact page to send your question.' },
   { category: 'Support', question: 'When will I receive a reply?', answer: 'Our team will review your enquiry and follow up using the contact details you provide. A fixed response time is not confirmed on this website. You can call or email if you need to follow up.' },
   { category: 'Support', question: 'Does contacting Krotra trigger a credit check?', answer: 'A general enquiry through our contact form, phone or email does not itself constitute a loan application. Ask about the lender’s assessment and consent process before proceeding with an application.' },
 ];
 const categories = ['All Questions', ...new Set(questions.map(item => item.category))];
 
 export default function FAQPage() {
+  const { t } = useLanguage();
   const [category, setCategory] = useState('All Questions');
   const [search, setSearch] = useState('');
   const query = search.trim().toLowerCase();
-  const filtered = questions.filter(item => (category === 'All Questions' || item.category === category) && `${item.question} ${item.answer}`.toLowerCase().includes(query));
+  const filtered = questions.filter(item => (category === 'All Questions' || item.category === category) && `${item.question} ${item.answer} ${t(item.question)} ${t(item.answer)}`.toLowerCase().includes(query));
   return (
     <main className="faq-page">
       <section className="faq-hero responsive-banner-hero" aria-labelledby="faq-title" style={{ backgroundImage: `url(${supportBanner})` }}>

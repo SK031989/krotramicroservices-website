@@ -2,12 +2,14 @@ import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BlogCard } from './BlogPage.jsx';
 import { posts } from './posts.js';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 function BackToBlog() {
   return <Link className="blog-link" to="/blog"><i className="bi bi-arrow-left" aria-hidden="true" />Back to blog</Link>;
 }
 
 export default function BlogDetailPage() {
+  const { language, t } = useLanguage();
   const { slug } = useParams();
   const heading = useRef(null);
 
@@ -18,8 +20,8 @@ export default function BlogDetailPage() {
   const post = posts.find((entry) => entry.slug === slug);
 
   useEffect(() => {
-    document.title = post ? `${post.title} | Blog | Krotra` : 'Article Not Found | Blog | Krotra';
-  }, [post]);
+    document.title = t(post ? `${post.title} | Blog | Krotra` : 'Article Not Found | Blog | Krotra');
+  }, [post, language]);
 
   if (!post) {
     return (

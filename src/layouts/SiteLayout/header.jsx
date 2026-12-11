@@ -4,6 +4,7 @@ import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.png';
 import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.png';
 import krotraMark from '../../assets/logo/krotra-mark.svg';
 import '../../styles/header.css';
+import { useLanguage } from '../../i18n/LanguageContext.jsx';
 
 const portalUrl = import.meta.env.VITE_PORTAL_URL || '/login';
 
@@ -29,6 +30,7 @@ const links = [
 ];
 
 export default function Header() {
+    const { language, setLanguage } = useLanguage();
     const location = useLocation();
     const [menuOpen, setMenuOpen] = useState(false);
     const [servicesOpen, setServicesOpen] = useState(false);
@@ -99,7 +101,7 @@ export default function Header() {
             {/* ── Top bar ─────────────────────────────── */}
             <div className={`top-bar  py-md-0${scrolled ? ' top-bar-hidden' : ''}`}>
                 <div className='container'>
-                    <div className="top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-2">
+                    <div className="top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-0">
                         <div className="top-bar-contact d-flex flex-wrap align-items-center w-auto">
                             <a href="tel:+917051010122" className="d-inline-flex align-items-center gap-2 text-decoration-none">
                                 <i className="bi bi-telephone" aria-hidden="true" />
@@ -111,6 +113,19 @@ export default function Header() {
                             </a>
                         </div>
                         <div className="top-bar-tools ms-0">
+                            <button
+                                className="language-toggle"
+                                type="button"
+                                translate="no"
+                                aria-label={language === 'en' ? 'Switch website language to Hindi' : 'वेबसाइट की भाषा अंग्रेज़ी करें'}
+                                aria-pressed={language === 'hi'}
+                                onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
+                            >
+                                <i className="bi bi-translate" aria-hidden="true" />
+                                <span lang="en" className={language === 'en' ? 'selected-language' : ''}>EN</span>
+                                <span aria-hidden="true">/</span>
+                                <span lang="hi" className={language === 'hi' ? 'selected-language' : ''}>हिंदी</span>
+                            </button>
                             <button
                                 className="theme-toggle"
                                 type="button"
@@ -256,6 +271,7 @@ export default function Header() {
                 <div className="drawer-footer">
                     <div className="drawer-contacts">
                         <a href="tel:+917051010122">📞 +91 7051010122</a>
+                        <a href="tel:+919055710122">📞 +91 9055710122</a>
                         <a href="mailto:help@krotramicroservices.com">✉ help@krotramicroservices.com</a>
                     </div>
                 </div>
