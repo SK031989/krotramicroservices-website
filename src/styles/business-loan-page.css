@@ -226,6 +226,12 @@
     font-size: 12px;
     text-align: center;
 }
+.business-loan-error {
+    margin: 7px 0 0;
+    color: #b12b23;
+    font-size: 12px;
+    text-align: center;
+}
 .business-loan-documents {
     padding: 18px 22px;
     border: 1px solid #e1eae0;
