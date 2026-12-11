@@ -48,8 +48,8 @@ export default function Footer() {
             <p className="footer-heading">Get in touch</p>
             <div className="footer-links d-flex flex-column align-items-start gap-2">
               <NavLink to="/">Home</NavLink>
-              <NavLink to="/about">About</NavLink>
-              <NavLink to="/contact">Contact Krotra</NavLink>
+              <NavLink to="/about">About Us</NavLink>
+              <NavLink to="/contact">Contact Us</NavLink>
             </div>
           </div>
 

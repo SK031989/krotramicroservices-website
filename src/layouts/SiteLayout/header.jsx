@@ -20,11 +20,12 @@ const serviceItems = [
 
 const links = [
     ['Home', '/'],
-    ['About', '/about'],
-    ['Services', '/services'],
-    ['Blog', '/blog'],
     ['Loan', '/loan'],
-    ['Contact', '/contact'],
+    ['Services', '/services'],
+    ['EMI Calculator', '/emi-calculator'],
+    ['About Us', '/about'],
+    ['Blog', '/blog'],
+    ['Contact Us', '/contact'],
 ];
 
 export default function Header() {
@@ -141,9 +142,9 @@ export default function Header() {
                         {/* Desktop nav links — hidden on mobile */}
                         <div className="d-none d-lg-flex align-items-center gap-3 mx-auto">
                             <NavLink to="/" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>Home</NavLink>
-                            <NavLink to="/about" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>About</NavLink>
+                            <NavLink to="/loan" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>Loan</NavLink>
 
-                            {/* Features dropdown — desktop only */}
+                            {/* Services dropdown — desktop only */}
                             <div className={`features-dropdown${servicesOpen ? ' open' : ''}`} ref={desktopServicesRef}>
                                 <button
                                     type="button"
@@ -160,32 +161,8 @@ export default function Header() {
                                     ))}
                                 </ul>
                             </div>
-                            <NavLink to="/emi-calculator" className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>EMI Calculator</NavLink>
-                            {/*
-                            <div className={`features-dropdown${featuresOpen ? ' open' : ''}`} ref={featuresRef}>
-                                <button
-                                    type="button"
-                                    className="nav-link features-toggle d-inline-flex align-items-center gap-1"
-                                    onClick={() => setFeaturesOpen((o) => !o)}
-                                    aria-expanded={featuresOpen}
-                                >
-                                    Features
-                                    <svg className="features-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
-                                        <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-                                    </svg>
-                                </button>
-                                <ul className={`features-menu${featuresOpen ? ' show' : ''}`}>
-                                    {featureItems.map(([label, to]) => (
-                                        <li key={label}>
-                                            <NavLink to={to} className="features-menu-link" onClick={() => setFeaturesOpen(false)}>
-                                                {label}
-                                            </NavLink>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div> */}
 
-                            {links.filter(([, to]) => !['/', '/about', '/services'].includes(to)).map(([label, to]) => (
+                            {links.filter(([, to]) => !['/', '/loan', '/services'].includes(to)).map(([label, to]) => (
                                 <NavLink key={to} to={to} className={({ isActive }) => isActive ? 'nav-link active' : 'nav-link'}>
                                     {label}
                                 </NavLink>
@@ -247,7 +224,7 @@ export default function Header() {
                 {/* Drawer links */}
                 <ul className="drawer-nav">
                     <li><NavLink to="/" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>Home</NavLink></li>
-                    <li><NavLink to="/about" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>About</NavLink></li>
+                    <li><NavLink to="/loan" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>Loan</NavLink></li>
 
                     <li className="drawer-accordion" ref={mobileServicesRef}>
                         <button
@@ -266,9 +243,7 @@ export default function Header() {
                         </ul>
                     </li>
 
-                    <li><NavLink to="/emi-calculator" onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>EMI Calculator</NavLink></li>
-
-                    {links.filter(([, to]) => !['/', '/about', '/services'].includes(to)).map(([label, to]) => (
+                    {links.filter(([, to]) => !['/', '/loan', '/services'].includes(to)).map(([label, to]) => (
                         <li key={to}>
                             <NavLink to={to} onClick={closeDrawer} className={({ isActive }) => isActive ? 'drawer-link active' : 'drawer-link'}>
                                 {label}
