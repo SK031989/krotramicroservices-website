@@ -17,6 +17,10 @@ export default function BlogDetailPage() {
   }, [slug]);
   const post = posts.find((entry) => entry.slug === slug);
 
+  useEffect(() => {
+    document.title = post ? `${post.title} | Blog | Krotra` : 'Article Not Found | Blog | Krotra';
+  }, [post]);
+
   if (!post) {
     return (
       <main className="blog-page blog-posts">
