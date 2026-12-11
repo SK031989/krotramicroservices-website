@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import contactHeroImage from '../../assets/home/contact-hero-reference.png';
-import facilityImage from '../../assets/about/facility.png';
+import contactHeroImage from '../../assets/home/contact-hero-reference.webp';
+import facilityImage from '../../assets/about/facility.webp';
 import '../../styles/contact-page.css';
 
 const contactIcons = {
@@ -143,7 +143,7 @@ export default function ContactPage() {
     <main className="contact-design">
       <div className="contact-hero responsive-banner-hero" aria-labelledby="contact-hero-title">
          <div className="contact-hero-image-wrap">
-            <img src={contactHeroImage} alt="Customer support representative with a headset and laptop" fetchPriority="high" />
+            <img decoding="async" src={contactHeroImage} alt="Customer support representative with a headset and laptop" fetchPriority="high" />
           </div>
           <div className="contact-text-hero">
             <div className="container contact-hero-inner">

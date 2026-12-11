@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import defaultCtaBackground from '../../assets/about/cta-background.jpg';
+import defaultCtaBackground from '../../assets/about/cta-background.webp';
 
 export default function CTASection({ icon = 'bi-hand-heart-fill', title, description, buttonText, to = '/contact', className = '', backgroundImage = defaultCtaBackground }) {
   return (

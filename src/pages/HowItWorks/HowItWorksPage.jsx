@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import coupleImage from '../../assets/hero/wedding-loan-photo.jpg';
+import coupleImage from '../../assets/hero/wedding-loan-photo.webp';
 import '../../styles/how-reference-page.css';
 
 const steps = [
@@ -28,7 +28,7 @@ export default function HowItWorksPage() {
             <Link className="how-reference-button how-reference-button-light" to="/contact">Loan Enquiry <i className="bi bi-arrow-right" /></Link>
             <div className="how-reference-hero-points"><span><i className="bi bi-check-circle-fill" /> Simple Steps</span><span><i className="bi bi-check-circle-fill" /> Transparent Process</span><span><i className="bi bi-check-circle-fill" /> Quick Response</span></div>
           </div>
-          <div className="how-reference-hero-image"><img src={coupleImage} alt="Couple reviewing their financial plans" /></div>
+          <div className="how-reference-hero-image"><img decoding="async" src={coupleImage} alt="Couple reviewing their financial plans" /></div>
         </div>
       </section>
 

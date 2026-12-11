@@ -1,23 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import facilityImage from '../../assets/about/facility.png';
-import aboutHeroBanner from '../../assets/about/about-hero-banner.png';
-import ctaBackgroundImage from '../../assets/about/cta-background.jpg';
-import missionMountainImage from '../../assets/about/mission-mountain.png';
-import visionMountainImage from '../../assets/about/vision-mountain.png';
-import simranImage from '../../assets/home/review-deepika.jpg';
-import rakeshImage from '../../assets/home/hero-man.jpg';
-import rahulImage from '../../assets/home/review-imran.jpg';
-import nehaImage from '../../assets/home/support-woman.png';
-import deepikaImage from '../../assets/home/review-deepika.jpg';
-import imranImage from '../../assets/home/review-imran.jpg';
+import facilityImage from '../../assets/about/facility.webp';
+import aboutHeroBanner from '../../assets/about/about-hero-banner.webp';
+import ctaBackgroundImage from '../../assets/about/cta-background.webp';
+import missionMountainImage from '../../assets/about/mission-mountain.webp';
+import visionMountainImage from '../../assets/about/vision-mountain.webp';
+import simranImage from '../../assets/home/review-deepika.webp';
+import rakeshImage from '../../assets/home/hero-man.webp';
+import rahulImage from '../../assets/home/review-imran.webp';
+import nehaImage from '../../assets/home/support-woman.webp';
+import deepikaImage from '../../assets/home/review-deepika.webp';
+import imranImage from '../../assets/home/review-imran.webp';
 import '../../styles/about-page.css';
 
-import ownerPortrait from '../../assets/about/company-owner-formal-v2.png';
-import teamPortrait2 from '../../assets/about/team-member-2-formal.png';
-import teamPortrait3 from '../../assets/about/team-member-3-formal.png';
-import teamPortrait4 from '../../assets/about/team-member-4-formal.png';
-import teamPortrait5 from '../../assets/about/team-member-5-formal.png';
+import ownerPortrait from '../../assets/about/company-owner-formal-v2.webp';
+import teamPortrait2 from '../../assets/about/team-member-2-formal.webp';
+import teamPortrait3 from '../../assets/about/team-member-3-formal.webp';
+import teamPortrait4 from '../../assets/about/team-member-4-formal.webp';
+import teamPortrait5 from '../../assets/about/team-member-5-formal.webp';
 
 const team = [
   { name: 'Neeraj Krotra', role: 'Co-Founder', image: ownerPortrait, copy: 'Guides Krotra?s vision and growth, with a focus on financial inclusion, responsible service and community development.' },
@@ -74,7 +74,7 @@ export default function AboutPage() {
         </div>
         </div><div className="about-hero-art">
           <span className="about-hero-swoosh" aria-hidden="true" />
-          <img src={aboutHeroBanner} alt="Krotra team member in the Krotra office" />
+          <img decoding="async" src={aboutHeroBanner} alt="Krotra team member in the Krotra office" />
         </div>
 
       </section>
@@ -83,7 +83,7 @@ export default function AboutPage() {
         <section className="about-story py-5" id="journey" aria-labelledby="journey-title">
           <div className="container"><div className="about-story-inner">
             <div className="about-story-visual">
-              <img src={facilityImage} alt="Krotra Micro Service Foundation office building" />
+              <img decoding="async" src={facilityImage} alt="Krotra Micro Service Foundation office building" />
             </div>
             <div className="about-story-copy">
               <p className="about-kicker">Our Story</p>

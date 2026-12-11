@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import womenHeroImage from '../../assets/home/women-loan-banner.jpg';
-import womenFaqImage from '../../assets/home/women-loan-left.png';
-import womenFaqDarkImage from '../../assets/home/women-loan-faq-dark.png';
+import womenHeroImage from '../../assets/home/women-loan-banner.webp';
+import womenFaqImage from '../../assets/home/women-loan-left.webp';
+import womenFaqDarkImage from '../../assets/home/women-loan-faq-dark.webp';
 import '../../styles/women-loan-page.css';
 import CTASection from '../../components/common/CTASection.jsx';
 
@@ -220,12 +220,12 @@ export default function WomenLoanPage() {
         <div className="container">
           <div className="women-loan-faq-inner">
             <div className="women-loan-faq-image">
-              <img
+              <img loading="lazy" decoding="async"
                 className="women-loan-faq-image-light"
                 src={womenFaqImage}
                 alt="Woman entrepreneur working with sewing equipment"
               />
-              <img
+              <img loading="lazy" decoding="async"
                 className="women-loan-faq-image-dark"
                 src={womenFaqDarkImage}
                 alt="Indian woman entrepreneur with a sewing machine"

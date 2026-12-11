@@ -1,23 +1,23 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import heroManImage from '../../assets/home/hero-man.jpg';
-import supportWomanImage from '../../assets/home/support-woman.png';
-import serviceMicrofinanceImg from '../../assets/home/service-microfinance.jpg';
-import serviceWomenImg from '../../assets/home/review-deepika.jpg';
-import serviceBusinessImg from '../../assets/home/service-business.png';
-import serviceEducationImg from '../../assets/home/service-education.png';
-import serviceRuralImg from '../../assets/home/service-rural.jpg';
-import homeCardImage from '../../assets/home/home-card.png';
-import carCardImage from '../../assets/home/car-card.png';
-import reviewRakeshImg from '../../assets/home/review-rakesh.jpg';
-import reviewDeepikaImg from '../../assets/home/review-deepika.jpg';
-import reviewImranImg from '../../assets/home/review-imran.jpg';
-import partnerSbi from '../../assets/home/partner-sbi.png';
-import partnerHdfc from '../../assets/home/partner-hdfc.png';
-import partnerIcici from '../../assets/home/partner-icici.png';
-import partnerAxis from '../../assets/home/partner-axis.png';
-import partnerKotak from '../../assets/home/partner-kotak.png';
-import partnerPnb from '../../assets/home/partner-pnb.png';
+import heroManImage from '../../assets/home/hero-man.webp';
+import supportWomanImage from '../../assets/home/support-woman.webp';
+import serviceMicrofinanceImg from '../../assets/home/service-microfinance.webp';
+import serviceWomenImg from '../../assets/home/review-deepika.webp';
+import serviceBusinessImg from '../../assets/home/service-business.webp';
+import serviceEducationImg from '../../assets/home/service-education.webp';
+import serviceRuralImg from '../../assets/home/service-rural.webp';
+import homeCardImage from '../../assets/home/home-card.webp';
+import carCardImage from '../../assets/home/car-card.webp';
+import reviewRakeshImg from '../../assets/home/review-rakesh.webp';
+import reviewDeepikaImg from '../../assets/home/review-deepika.webp';
+import reviewImranImg from '../../assets/home/review-imran.webp';
+import partnerSbi from '../../assets/home/partner-sbi.webp';
+import partnerHdfc from '../../assets/home/partner-hdfc.webp';
+import partnerIcici from '../../assets/home/partner-icici.webp';
+import partnerAxis from '../../assets/home/partner-axis.webp';
+import partnerKotak from '../../assets/home/partner-kotak.webp';
+import partnerPnb from '../../assets/home/partner-pnb.webp';
 import '../../styles/home-hero.css';
 import '../../styles/home-sections.css';
 
@@ -194,7 +194,7 @@ export default function HomePage() {
       {/* 1. Hero Section */}
       <section className="home-hero responsive-banner-hero" aria-labelledby="home-hero-title">
         <div className="home-hero-photo" aria-hidden="true">
-          <img src={heroManImage} alt="" />
+          <img fetchPriority="high" decoding="async" src={heroManImage} alt="" />
         </div>
 
         <svg className="home-hero-curve" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true">
@@ -253,7 +253,7 @@ export default function HomePage() {
           </div>
 
           <div className="home-hero-art">
-            <img className="home-hero-mobile-photo" src={heroManImage} alt="Krotra representative smiling in dark green blazer" />
+            <img fetchPriority="high" decoding="async" className="home-hero-mobile-photo" src={heroManImage} alt="Krotra representative smiling in dark green blazer" />
             <aside className="home-impact-card" aria-label="Our Impact">
               <p><span className="impact-dot" aria-hidden="true">✦</span> Our Impact</p>
               {impactStats.map((stat, idx) => (
@@ -314,7 +314,7 @@ export default function HomePage() {
                   <span aria-hidden="true">→</span>
                 </Link>
                 <div className="home-service-portrait">
-                  <img src={service.image} alt={service.title} loading="lazy" />
+                  <img decoding="async" src={service.image} alt={service.title} loading="lazy" />
                 </div>
               </article>
             ))}
@@ -433,7 +433,7 @@ export default function HomePage() {
               </ul>
             </div>
             <div className="home-why-art">
-              <img src={supportWomanImage} alt="Krotra customer support representative" loading="lazy" />
+              <img decoding="async" src={supportWomanImage} alt="Krotra customer support representative" loading="lazy" />
             </div>
           </div>
           </div>
@@ -475,7 +475,7 @@ export default function HomePage() {
               <div className="home-app-phone home-app-phone-back">
                 <div className="phone-topbar">krotra</div>
                 <div className="phone-screen-body">
-                  <img src={carCardImage} alt="" />
+                  <img loading="lazy" decoding="async" src={carCardImage} alt="" />
                   <div className="phone-tile"><b>EMI Schedule</b><span>Weekly On Track</span></div>
                   <div className="phone-tile"><b>Make Payment</b><span>UPI / Auto Debit</span></div>
                   <div className="phone-tile"><b>Statements</b><span>Download PDF</span></div>
@@ -488,7 +488,7 @@ export default function HomePage() {
                   <strong>₹50,000</strong>
                 </div>
                 <div className="phone-screen-body">
-                  <img src={homeCardImage} alt="" />
+                  <img loading="lazy" decoding="async" src={homeCardImage} alt="" />
                   <div className="phone-tile"><b>EMI Schedule</b><span>Next: ₹1,115</span></div>
                   <div className="phone-tile"><b>Make Payment</b><span>Instant Pay</span></div>
                 </div>
@@ -548,7 +548,7 @@ export default function HomePage() {
                   <p className="testimonial-quote">{item.quote}</p>
                   <div className="testimonial-footer">
                     <div className="testimonial-author">
-                      <img src={item.avatar} alt={item.name} loading="lazy" />
+                      <img decoding="async" src={item.avatar} alt={item.name} loading="lazy" />
                       <div>
                         <strong>{item.name}</strong>
                         <small>{item.role}</small>
@@ -587,7 +587,7 @@ export default function HomePage() {
             <div className="home-partners-grid">
               {[...partners, ...partners].map((partner, index) => (
                 <div className="home-partner-card" key={`${partner.name}-${index}`}>
-                  <img src={partner.logo} alt={partner.name} loading="lazy" />
+                  <img decoding="async" src={partner.logo} alt={partner.name} loading="lazy" />
                 </div>
               ))}
             </div>

@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import weddingImage from '../../assets/hero/wedding-mockup-couple.png';
-import giftImage from '../../assets/hero/wedding-mockup-gift.png';
+import weddingImage from '../../assets/hero/wedding-mockup-couple.webp';
+import giftImage from '../../assets/hero/wedding-mockup-gift.webp';
 import '../../styles/wedding-loan-page.css';
 
 const minAmount = 50000;
@@ -44,7 +44,7 @@ export default function WeddingLoanPage() {
   return (
     <main className="wedding-loan-landing">
       <section className="wedding-loan-hero responsive-banner-hero" aria-labelledby="wedding-title">
-        <img className="wedding-loan-art" src={weddingImage} alt="Bride and groom celebrating their wedding" fetchPriority="high" />
+        <img decoding="async" className="wedding-loan-art" src={weddingImage} alt="Bride and groom celebrating their wedding" fetchPriority="high" />
         <div className="container">
           <div className="wedding-loan-hero-copy">
             <h1 id="wedding-title" className="text-white">
@@ -158,7 +158,7 @@ export default function WeddingLoanPage() {
       <section className="wedding-loan-cta-section" aria-labelledby="wedding-cta-title">
         <div className="container">
           <div className="wedding-loan-cta">
-            <img src={giftImage} alt="" loading="lazy" />
+            <img decoding="async" src={giftImage} alt="" loading="lazy" />
             <div>
               <h2 id="wedding-cta-title"><span>Make Your Wedding Dreams a Reality</span></h2>
               <p>Apply for a Wedding Loan today and celebrate your special day with peace of mind.</p>

@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import heroImage from '../../assets/hero/agriculture-loan-mockup-hero.png';
-import faqImage from '../../assets/hero/agriculture-loan-mockup-faq.png';
-import eligibilityImage from '../../assets/hero/agriculture-loan-mockup-eligibility.png';
-import documentsImage from '../../assets/hero/agriculture-loan-mockup-documents.png';
+import heroImage from '../../assets/hero/agriculture-loan-mockup-hero.webp';
+import faqImage from '../../assets/hero/agriculture-loan-mockup-faq.webp';
+import eligibilityImage from '../../assets/hero/agriculture-loan-mockup-eligibility.webp';
+import documentsImage from '../../assets/hero/agriculture-loan-mockup-documents.webp';
 import '../../styles/agriculture-loan-page.css';
 
 const steps = [
@@ -66,7 +66,7 @@ export default function AgricultureLoanPage() {
   return (
     <main className="agriculture-loan-landing">
       <section className="agriculture-loan-hero responsive-banner-hero" aria-labelledby="agriculture-title">
-        <img className="agriculture-loan-art" src={heroImage} alt="Farmer standing in a field with a tractor in the background" fetchPriority="high" />
+        <img decoding="async" className="agriculture-loan-art" src={heroImage} alt="Farmer standing in a field with a tractor in the background" fetchPriority="high" />
         <div className="container">
           <div className="agriculture-loan-hero-copy">
             <span className="agriculture-loan-kicker"><Icon name="bi-leaf" /> Agriculture Loan</span>
@@ -154,7 +154,7 @@ export default function AgricultureLoanPage() {
                 </details>
               ))}
             </div>
-            <img src={faqImage} alt="Farmer looking across a green field at sunset" loading="lazy" />
+            <img decoding="async" src={faqImage} alt="Farmer looking across a green field at sunset" loading="lazy" />
           </div>
         </div>
       </section>
@@ -194,7 +194,7 @@ function Info({ title, icon, items, image }) {
       <h2><Icon name={icon} />{title}</h2>
       <div className="agriculture-loan-info-body">
         <ul>{items.map((item) => <li key={item}><Icon name="bi-check-circle-fill" />{item}</li>)}</ul>
-        <img src={image} alt="" loading="lazy" />
+        <img decoding="async" src={image} alt="" loading="lazy" />
       </div>
     </article>
   );

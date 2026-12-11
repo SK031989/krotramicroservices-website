@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import homeLightBanner from '../../assets/home/home-loan-banner.jpg';
-import homeDarkBanner from '../../assets/home/home-loan-banner-dark.jpg';
+import homeLightBanner from '../../assets/home/home-loan-banner.webp';
+import homeDarkBanner from '../../assets/home/home-loan-banner-dark.webp';
 import '../../styles/home-loan-page.css';
 import '../../styles/service-loan-pages-ui.css';
 import CTASection from '../../components/common/CTASection.jsx';
@@ -71,12 +71,12 @@ export default function HomeLoanPage() {
             </div>
         </div>
         <div className="home-loan-hero-image-wrapper">
-             <img
+             <img decoding="async"
               className="home-loan-hero-image-light"
               src={homeLightBanner}
               alt="Modern home and happy homeowners"
             />
-            <img
+            <img decoding="async"
               className="home-loan-hero-image-dark"
               src={homeDarkBanner}
               alt="Modern home and happy homeowners"

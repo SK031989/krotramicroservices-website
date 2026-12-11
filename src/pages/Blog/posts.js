@@ -1,6 +1,6 @@
-import planningImage from '../../assets/home/business-owner-online.jpg';
-import businessImage from '../../assets/home/women-loan-banner.jpg';
-import ruralImage from '../../assets/home/service-rural.jpg';
+import planningImage from '../../assets/home/business-owner-online.webp';
+import businessImage from '../../assets/home/women-loan-banner.webp';
+import ruralImage from '../../assets/home/service-rural.webp';
 
 export const posts = [
   {

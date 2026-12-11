@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import teamImage from '../../assets/about/team.png';
-import supportWoman from '../../assets/home/support-woman.png';
+import teamImage from '../../assets/about/team.webp';
+import supportWoman from '../../assets/home/support-woman.webp';
 import '../../styles/eligibility-page.css';
 
 const criteria = [
@@ -70,7 +70,7 @@ export default function EligibilityPage() {
           </div>
 
           <div className="eligibility-hero-art">
-            <img src={teamImage} alt="People reviewing information together on a laptop" />
+            <img decoding="async" src={teamImage} alt="People reviewing information together on a laptop" />
             <div className="eligibility-hero-checklist" aria-hidden="true">
               <span><b>✓</b> Basic Criteria</span>
               <span><b>✓</b> Documents</span>
@@ -197,7 +197,7 @@ export default function EligibilityPage() {
               </a>
               <Link className="eligibility-contact-button" to="/contact">Contact Krotra <span aria-hidden="true">›</span></Link>
             </div>
-            <img className="eligibility-contact-image" src={supportWoman} alt="" />
+            <img loading="lazy" decoding="async" className="eligibility-contact-image" src={supportWoman} alt="" />
           </div>
         </div>
       </section>

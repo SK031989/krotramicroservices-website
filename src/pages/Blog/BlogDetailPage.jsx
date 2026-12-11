@@ -54,7 +54,7 @@ export default function BlogDetailPage() {
       <section className="blog-article-section" aria-labelledby="blog-article-title">
         <div className="container">
           <article className="blog-article">
-            <img src={post.image} alt="" style={{ objectPosition: post.imagePosition }} fetchPriority="high" />
+            <img decoding="async" src={post.image} alt="" style={{ objectPosition: post.imagePosition }} fetchPriority="high" />
             <div className="blog-article-copy">
               {post.sections.map(({ heading, text }) => (
                 <div key={heading}>

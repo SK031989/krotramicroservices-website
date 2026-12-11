@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import supportBanner from '../../assets/home/contact-hero-reference.png';
+import supportBanner from '../../assets/home/contact-hero-reference.webp';
 import '../../styles/faq-page.css';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
 

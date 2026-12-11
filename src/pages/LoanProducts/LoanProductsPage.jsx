@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import businessImage from '../../assets/home/business-card.png';
-import carImage from '../../assets/home/car-card.png';
-import homeImage from '../../assets/home/home-card.png';
-import personalImage from '../../assets/home/personal-card.png';
-import supportImage from '../../assets/home/support-woman.png';
+import businessImage from '../../assets/home/business-card.webp';
+import carImage from '../../assets/home/car-card.webp';
+import homeImage from '../../assets/home/home-card.webp';
+import personalImage from '../../assets/home/personal-card.webp';
+import supportImage from '../../assets/home/support-woman.webp';
 import '../../styles/loan-products.css';
 
 const products = [
@@ -102,7 +102,7 @@ export default function LoanProductsPage() {
           </div>
           <div className="loan-products-hero-art">
             
-            <img src={supportImage} alt="Krotra customer support representative" />
+            <img decoding="async" src={supportImage} alt="Krotra customer support representative" />
           </div>
         </div>
       </section>
@@ -117,7 +117,7 @@ export default function LoanProductsPage() {
           <div className="loan-products-grid">
             {products.map((product) => (
               <article className="loan-product-card" key={product.title}>
-                <img className="loan-product-image" src={product.image} alt={product.alt} />
+                <img loading="lazy" decoding="async" className="loan-product-image" src={product.image} alt={product.alt} />
                 <div className="loan-product-content">
                   <h3>{product.title}</h3>
                   <p>{product.copy}</p>

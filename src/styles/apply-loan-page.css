@@ -9,7 +9,7 @@
 html[data-theme="dark"] .apply-loan-page { color: #e8f3eb; background: #101f19; }
 html[data-theme="dark"] .apply-loan-hero {
   background-color: #142a21;
-  background-image: linear-gradient(90deg, #142a21 0%, #142a21f2 35%, #142a2180 50%, transparent 65%), url('../assets/hero/apply-loan-banner-clean.png');
+  background-image: linear-gradient(90deg, #142a21 0%, #142a21f2 35%, #142a2180 50%, transparent 65%), url('../assets/hero/apply-loan-banner-clean.webp');
 }
 html[data-theme="dark"] .apply-loan-hero-copy > p, html[data-theme="dark"] .apply-loan-form-heading p, html[data-theme="dark"] .apply-loan-upload small, html[data-theme="dark"] .apply-loan-benefits small { color: #b9cec0; }
 html[data-theme="dark"] .apply-loan-form-card { border-color: #345347; background: #19372c; box-shadow: 0 8px 22px rgb(0 0 0 / 18%); }
@@ -19,11 +19,11 @@ html[data-theme="dark"] .apply-loan-terms { color: #b9cec0; }
 html[data-theme="dark"] .apply-loan-benefits {
   border-color: #345347;
   background-color: #19372c;
-  background-image: linear-gradient(180deg, #203f31 0%, #203f31 55%, #203f31ed 63%, transparent 78%), url('../assets/hero/apply-loan-benefits-clean.png');
+  background-image: linear-gradient(180deg, #203f31 0%, #203f31 55%, #203f31ed 63%, transparent 78%), url('../assets/hero/apply-loan-benefits-clean.webp');
 }
 /* The shared mobile hero already supplies its own dark text overlay. */
 @media (max-width: 1024px) {
-  html[data-theme="dark"] .apply-loan-hero { background-image: url('../assets/hero/apply-loan-banner-clean.png'); }
+  html[data-theme="dark"] .apply-loan-hero { background-image: url('../assets/hero/apply-loan-banner-clean.webp'); }
 }
 html[data-theme="dark"] .apply-loan-benefits h2, html[data-theme="dark"] .apply-loan-benefits strong { color: #e8f3eb; }
 
@@ -59,10 +59,10 @@ html[data-theme="dark"] .apply-loan-benefits h2, html[data-theme="dark"] .apply-
 @media (max-width: 767px) { .apply-loan-hero-inner { grid-template-columns: 1fr; }.apply-loan-hero-copy { padding-inline: 0; }.apply-loan-hero-image { min-height: 240px; border-left: 0; border-top: 8px solid #f8bc1b; clip-path: none; }.apply-loan-form-card { padding: 20px; }.apply-loan-fields { grid-template-columns: 1fr; }.apply-loan-upload { grid-template-columns: 50px 1fr; }.apply-loan-file-button, .apply-loan-upload em { grid-column: 2; }.apply-loan-trust-items { grid-template-columns: 1fr 1fr; }.apply-loan-trust-items > div { justify-content: flex-start; border: 0; } }
 
 /* Exact artwork supplied in the apply-loan mockup. */
-.apply-loan-hero { background: url('../assets/hero/apply-loan-reference-banner.png') center / 100% 100% no-repeat; }
+.apply-loan-hero { background: url('../assets/hero/apply-loan-reference-banner.webp') center / 100% 100% no-repeat; }
 .apply-loan-hero-inner { min-height: 0; height: clamp(280px, 29.785vw, 450px); }
 .apply-loan-hero-copy, .apply-loan-hero-image { visibility: hidden; }
-.apply-loan-benefits { background: url('../assets/hero/apply-loan-reference-benefits.png') center / 100% 100% no-repeat; min-height: 692px; padding: 0; }
+.apply-loan-benefits { background: url('../assets/hero/apply-loan-reference-benefits.webp') center / 100% 100% no-repeat; min-height: 692px; padding: 0; }
 .apply-loan-benefits > * { visibility: hidden; }
 .apply-loan-main { grid-template-columns: minmax(0, 2.12fr) minmax(0, 1fr); }
 .apply-loan-form-card { padding: 16px 26px; }
@@ -73,11 +73,11 @@ html[data-theme="dark"] .apply-loan-benefits h2, html[data-theme="dark"] .apply-
 @media (max-width: 767px) { .apply-loan-hero { background-size: auto 100%; background-position: left center; }.apply-loan-hero-inner { height: 260px; } }
 
 /* Text remains selectable HTML over text-free artwork. */
-.apply-loan-hero { background-image: url('../assets/hero/apply-loan-banner-clean.png'); }
+.apply-loan-hero { background-image: url('../assets/hero/apply-loan-banner-clean.webp'); }
 .apply-loan-hero-copy { visibility: visible; position: relative; z-index: 1; }
 .apply-loan-hero-inner { height: auto; min-height: clamp(305px, 29.785vw, 450px); }
 .apply-loan-hero-image { display: none; }
-.apply-loan-benefits { background-image: url('../assets/hero/apply-loan-benefits-clean.png'); padding: 32px 28px 265px; position: relative; }
+.apply-loan-benefits { background-image: url('../assets/hero/apply-loan-benefits-clean.webp'); padding: 32px 28px 265px; position: relative; }
 .apply-loan-benefits > * { visibility: visible; }
 .apply-loan-benefits h2 { margin: 4px 0 32px; font-size: clamp(22px, 2vw, 29px); }
 .apply-loan-benefits > div { margin-bottom: 14px; }

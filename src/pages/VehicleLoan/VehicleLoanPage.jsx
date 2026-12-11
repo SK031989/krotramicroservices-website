@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import vehicleScene from '../../assets/hero/car-bike-loan-faq-hd.png';
-import heroBanner from '../../assets/hero/car-bike-loan-banner-hd.png';
+import vehicleScene from '../../assets/hero/car-bike-loan-faq-hd.webp';
+import heroBanner from '../../assets/hero/car-bike-loan-banner-hd.webp';
 import '../../styles/vehicle-loan-page.css';
 
 const faqs = [
@@ -48,7 +48,7 @@ export default function VehicleLoanPage() {
         className="vehicle-loan-hero vehicle-loan-banner-section responsive-banner-hero"
         aria-labelledby="vehicle-loan-title"
       >
-        <img
+        <img decoding="async"
           className="vehicle-loan-banner"
           src={heroBanner}
           alt="White SUV and motorbike on a tree-lined road"
@@ -219,7 +219,7 @@ export default function VehicleLoanPage() {
         <div className="container">
           <div className="vehicle-loan-faq">
             <div className="vehicle-loan-faq-image">
-              <img src={vehicleScene} alt="Vehicle loan illustration" />
+              <img loading="lazy" decoding="async" src={vehicleScene} alt="Vehicle loan illustration" />
             </div>
             <div>
               <h2>

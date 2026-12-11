@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import coupleImage from '../../assets/hero/wedding-loan-photo.jpg';
-import supportImage from '../../assets/home/support-woman.png';
+import coupleImage from '../../assets/hero/wedding-loan-photo.webp';
+import supportImage from '../../assets/home/support-woman.webp';
 import '../../styles/apply-loan-page.css';
 
 const initialValues = { name: '', mobile: '', email: '', purpose: '', amount: '', message: '', terms: false };
@@ -113,7 +113,7 @@ export default function ApplyLoanPage() {
       <section className="apply-loan-hero responsive-banner-hero" aria-labelledby="apply-loan-title">
         <div className="container"><div className="apply-loan-hero-inner">
           <div className="apply-loan-hero-copy"><span className="apply-loan-pill">Loan Enquiry</span><h1 id="apply-loan-title">Loan Enquiry</h1><h2>Let’s Plan a Better <span>Financial Future</span></h2><p>Fill in the form below and our team will get back to you with the best loan solution.</p><div className="apply-loan-points"><span><i className="bi bi-check-circle-fill" /> Quick Response</span><span><i className="bi bi-check-circle-fill" /> Secure &amp; Confidential</span><span><i className="bi bi-check-circle-fill" /> Hassle-Free Process</span></div></div>
-          <div className="apply-loan-hero-image"><img src={coupleImage} alt="Couple discussing their financial future" /></div>
+          <div className="apply-loan-hero-image"><img decoding="async" src={coupleImage} alt="Couple discussing their financial future" /></div>
         </div></div>
       </section>
 

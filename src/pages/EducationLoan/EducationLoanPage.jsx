@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import heroImage from '../../assets/hero/education-loan-mockup-hero.png';
-import faqImage from '../../assets/hero/education-loan-mockup-faq.png';
+import heroImage from '../../assets/hero/education-loan-mockup-hero.webp';
+import faqImage from '../../assets/hero/education-loan-mockup-faq.webp';
 import '../../styles/education-loan-page.css';
 
 const highlights = [
@@ -66,7 +66,7 @@ export default function EducationLoanPage() {
   return (
     <main className="education-loan-landing">
       <section className="education-loan-hero responsive-banner-hero" aria-labelledby="education-title">
-        <img className="education-loan-hero-art" src={heroImage} alt="Two students with books on a college campus" fetchPriority="high" />
+        <img decoding="async" className="education-loan-hero-art" src={heroImage} alt="Two students with books on a college campus" fetchPriority="high" />
         <div className="container">
           <div className="education-loan-hero-copy">
             <h1 id="education-title">Education Loan</h1>
@@ -136,7 +136,7 @@ export default function EducationLoanPage() {
       <section className="education-loan-faq" aria-labelledby="education-faq-title">
         <div className="container">
           <div className="education-loan-faq-layout">
-            <img src={faqImage} alt="Graduation cap, books, globe and diploma" loading="lazy" />
+            <img decoding="async" src={faqImage} alt="Graduation cap, books, globe and diploma" loading="lazy" />
             <div>
               <h2 id="education-faq-title">Frequently Asked Questions (FAQ)</h2>
               {faqs.map(([question, answer]) => (

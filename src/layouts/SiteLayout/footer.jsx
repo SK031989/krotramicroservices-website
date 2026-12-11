@@ -1,6 +1,6 @@
 import { NavLink } from 'react-router-dom';
-import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.png';
-import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.png';
+import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.webp';
+import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.webp';
 import '../../styles/site-footer.css';
 
 const socialLinks = [
@@ -17,8 +17,8 @@ export default function Footer() {
         <div className="footer-grid">
           <div className="footer-branding">
             <NavLink className="footer-brand d-inline-flex align-items-center gap-2 text-decoration-none" to="/" aria-label="Krotra Micro Service Foundation home">
-              <img className="footer-logo theme-logo-light" src={krotraLightLogo} alt="" />
-              <img className="footer-logo theme-logo-dark" src={krotraDarkLogo} alt="" />
+              <img decoding="async" className="footer-logo theme-logo-light" src={krotraLightLogo} alt="" />
+              <img decoding="async" className="footer-logo theme-logo-dark" src={krotraDarkLogo} alt="" />
             </NavLink>
             <p className="footer-blurb">A little more room to move. Get in touch.</p>
             <div className="footer-socials" aria-label="Social media">

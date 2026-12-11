@@ -1,7 +1,7 @@
 import { Fragment, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import heroImage from '../../assets/hero/emi-calculator-mockup-hero.png';
-import enquiryImage from '../../assets/hero/emi-calculator-mockup-enquiry.png';
+import heroImage from '../../assets/hero/emi-calculator-mockup-hero.webp';
+import enquiryImage from '../../assets/hero/emi-calculator-mockup-enquiry.webp';
 import '../../styles/emi-calculator-page.css';
 
 const defaults = { amount: 100000, rate: 18, weeks: 52 };
@@ -87,7 +87,7 @@ export default function EMICalculatorPage() {
   return (
     <main className="emi-page">
       <section className="emi-hero responsive-banner-hero" aria-labelledby="emi-page-title">
-        <img className="emi-hero-art" src={heroImage} alt="Weekly EMI calculator on a phone beside stacks of coins" fetchPriority="high" />
+        <img decoding="async" className="emi-hero-art" src={heroImage} alt="Weekly EMI calculator on a phone beside stacks of coins" fetchPriority="high" />
         <div className="container">
           <div className="emi-hero-copy">
             <span className="emi-pill">Loan Calculator</span>
@@ -180,7 +180,7 @@ export default function EMICalculatorPage() {
       <section className="emi-section emi-enquiry-section" aria-labelledby="emi-enquiry-title">
         <div className="container">
           <div className="emi-enquiry">
-            <img src={enquiryImage} alt="" loading="lazy" />
+            <img decoding="async" src={enquiryImage} alt="" loading="lazy" />
             <div>
               <h2 id="emi-enquiry-title"><span>Ready to Apply for a Loan?</span></h2>
               <p>Get started with a simple enquiry and our team will guide you through the next steps.</p>

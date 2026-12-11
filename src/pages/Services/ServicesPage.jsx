@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import heroImage from '../../assets/hero/our-loan-mockup-hero.png';
-import weddingImage from '../../assets/hero/our-loan-mockup-wedding.png';
-import businessImage from '../../assets/hero/our-loan-mockup-business.png';
-import homeImage from '../../assets/hero/our-loan-mockup-home.png';
-import educationImage from '../../assets/hero/our-loan-mockup-education.png';
-import agricultureImage from '../../assets/hero/our-loan-mockup-agriculture.png';
-import womenImage from '../../assets/hero/our-loan-mockup-women.png';
+import heroImage from '../../assets/hero/our-loan-mockup-hero.webp';
+import weddingImage from '../../assets/hero/our-loan-mockup-wedding.webp';
+import businessImage from '../../assets/hero/our-loan-mockup-business.webp';
+import homeImage from '../../assets/hero/our-loan-mockup-home.webp';
+import educationImage from '../../assets/hero/our-loan-mockup-education.webp';
+import agricultureImage from '../../assets/hero/our-loan-mockup-agriculture.webp';
+import womenImage from '../../assets/hero/our-loan-mockup-women.webp';
 import '../../styles/services-page.css';
 
 const products = [
@@ -42,7 +42,7 @@ export default function ServicesPage() {
   return (
     <main className="services-design">
       <section className="services-hero responsive-banner-hero" aria-labelledby="services-title">
-        <img className="services-hero-art" src={heroImage} alt="Couple smiling as they look at a phone" fetchPriority="high" />
+        <img decoding="async" className="services-hero-art" src={heroImage} alt="Couple smiling as they look at a phone" fetchPriority="high" />
         <div className="container">
           <div className="services-hero-copy">
             <span className="services-pill">Our Loan</span>
@@ -75,7 +75,7 @@ export default function ServicesPage() {
           <div className="services-product-grid">
             {products.map(([title, image, copy, icon]) => (
               <article className="services-product-card" key={title}>
-                <img src={image} alt="" loading="lazy" />
+                <img decoding="async" src={image} alt="" loading="lazy" />
                 <div className="services-product-body">
                   <Icon name={icon} />
                   <h3>{title}</h3>

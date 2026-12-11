@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import heroImage from '../../assets/about/about-hero-banner.png';
+import heroImage from '../../assets/about/about-hero-banner.webp';
 import '../../styles/legal-page.css';
 import '../../styles/policy-page.css';
 

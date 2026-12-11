@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import lightHeroBanner from '../../assets/home/business-loan-light-banner.jpg';
-import darkHeroBanner from '../../assets/home/business-loan-dark-banner.jpg';
+import lightHeroBanner from '../../assets/home/business-loan-light-banner.webp';
+import darkHeroBanner from '../../assets/home/business-loan-dark-banner.webp';
 import '../../styles/business-loan-page.css';
-import ctaBackground from '../../assets/about/cta-background.jpg';
+import ctaBackground from '../../assets/about/cta-background.webp';
 
 const initialForm = { name: '', mobile: '', email: '', type: '', amount: '', tenure: '' };
 

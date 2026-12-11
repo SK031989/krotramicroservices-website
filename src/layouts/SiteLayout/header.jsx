@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.png';
-import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.png';
+import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.webp';
+import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.webp';
 import krotraMark from '../../assets/logo/krotra-mark.svg';
 import '../../styles/header.css';
 import { useLanguage } from '../../i18n/LanguageContext.jsx';
@@ -146,12 +146,12 @@ export default function Header() {
                     <div className="container">
                         {/* Logo */}
                         <NavLink className="my-brand d-inline-flex align-items-center gap-2 m-0 text-decoration-none" to="/" aria-label="Krotra home">
-                            <img
+                            <img decoding="async"
                                 className="brand-logo brand-logo-full w-100 h-100 object-fit-contain"
                                 src={brandLogo}
                                 alt="Krotra Micro Service Foundation"
                             />
-                            <img className="brand-logo brand-logo-mark" src={krotraMark} alt="Krotra" />
+                            <img decoding="async" className="brand-logo brand-logo-mark" src={krotraMark} alt="Krotra" />
                         </NavLink>
 
                         {/* Desktop nav links — hidden on mobile */}
@@ -228,8 +228,8 @@ export default function Header() {
                 {/* Drawer header */}
                 <div className="drawer-head">
                     <NavLink to="/" onClick={closeDrawer} aria-label="Krotra home">
-                        <img className="drawer-brand-logo drawer-brand-logo-full" src={brandLogo} alt="Krotra Micro Service Foundation" />
-                        <img className="drawer-brand-logo drawer-brand-logo-mark" src={krotraMark} alt="Krotra" />
+                        <img decoding="async" className="drawer-brand-logo drawer-brand-logo-full" src={brandLogo} alt="Krotra Micro Service Foundation" />
+                        <img decoding="async" className="drawer-brand-logo drawer-brand-logo-mark" src={krotraMark} alt="Krotra" />
                     </NavLink>
                     <button className="drawer-close" type="button" onClick={closeDrawer} aria-label="Close menu">
                         <i className="bi bi-x-lg" aria-hidden="true" />
