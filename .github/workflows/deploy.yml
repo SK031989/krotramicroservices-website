@@ -57,6 +57,7 @@ jobs:
           install -m 600 /dev/null "$RUNNER_TEMP/deploy_key"
           printf '%s\n' "$SSH_KEY" > "$RUNNER_TEMP/deploy_key"
           rsync -az --delete \
+            --exclude='admin/' \
             --exclude='api/' \
             --exclude='.htaccess' \
             --exclude='.well-known/' \
