@@ -179,7 +179,7 @@ export default function EligibilityPage() {
           <div className="eligibility-contact-panel">
             <div className="eligibility-contact-copy">
               <p className="eligibility-eyebrow">Need a little help?</p>
-              <h2>Still Have Questions<br />About Eligibility?</h2>
+              <h2><span>Still Have Questions<br />About Eligibility?</span></h2>
               <p>Our team is here to guide you with the right information and next steps.</p>
             </div>
             <div className="eligibility-contact-details">
