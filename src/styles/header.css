@@ -23,7 +23,7 @@ html[lang="hi"] body { font-family: "Nirmala UI", "Mangal", system-ui, sans-seri
 html[lang="hi"] .nav-link { white-space: nowrap; }
 html[lang="hi"] .header-actions > .header-apply { width: auto; min-width: 108px; }
 @media (max-width: 575px) {
-  .site-header-wrap .top-bar:not(.top-bar-hidden) { max-height: 140px; }
+  .site-header-wrap .top-bar { max-height: 140px; }
   .top-bar .top-bar-inner { row-gap: 5px !important; }
   .top-bar .top-bar-tools { margin-left: auto !important; padding: 3px 0; }
   .language-toggle { font-size: 11px; gap: 4px; padding: 3px 8px; }
@@ -115,7 +115,7 @@ html[data-theme="dark"] .theme-logo-dark {
    ══════════════════════════════════════════════════════════ */
 .site-header-wrap {
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--header-top-bar-height, 0px));
   z-index: 1030;         /* above Bootstrap z-index stack   */
   width: 100%;
   transition: box-shadow 0.25s ease, background 0.25s ease;
@@ -125,16 +125,6 @@ html[data-theme="dark"] .theme-logo-dark {
 .top-bar {
   overflow: hidden;
   max-height: 60px;
-  transition: max-height 0.3s ease, padding 0.3s ease, opacity 0.25s ease;
-  opacity: 1;
-}
-
-.top-bar.top-bar-hidden {
-  max-height: 0;
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-  opacity: 0;
-  pointer-events: none;
 }
 
 /* Navbar strip */
@@ -731,7 +721,7 @@ html[data-theme="dark"] .features-menu-link.active {
   .header-actions {
     gap: 6px !important;
   }
-  .site-header-wrap .top-bar:not(.top-bar-hidden) {
+  .site-header-wrap .top-bar {
     max-height: 84px;
   }
 

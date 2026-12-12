@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
 import krotraLightLogo from '../../assets/logo/krotra-horizontal-light.webp';
 import krotraDarkLogo from '../../assets/logo/krotra-horizontal-dark.webp';
@@ -35,6 +35,8 @@ export default function Header() {
     const [menuOpen, setMenuOpen] = useState(false);
     const [servicesOpen, setServicesOpen] = useState(false);
     const [scrolled, setScrolled] = useState(false);
+    const headerRef = useRef(null);
+    const topBarRef = useRef(null);
     const drawerRef = useRef(null);
     const desktopServicesRef = useRef(null);
     const mobileServicesRef = useRef(null);
@@ -53,11 +55,24 @@ export default function Header() {
         return () => document.removeEventListener('click', handleOutsideClick, true);
     }, [servicesOpen, menuOpen]);
 
-    // Fix header on scroll & hide top-bar
+    // Scroll the contact bar away without changing the page's layout height.
+    useLayoutEffect(() => {
+        const topBar = topBarRef.current;
+        const updateTopBarHeight = () => {
+            headerRef.current.style.setProperty('--header-top-bar-height', `${topBar.getBoundingClientRect().height}px`);
+        };
+        updateTopBarHeight();
+        const observer = new ResizeObserver(updateTopBarHeight);
+        observer.observe(topBar);
+        return () => observer.disconnect();
+    }, []);
+
+    // Scrolling only changes the shadow, so it cannot trigger a layout loop.
     useEffect(() => {
         function handleScroll() {
             setScrolled(window.scrollY > 10);
         }
+        handleScroll();
         window.addEventListener('scroll', handleScroll, { passive: true });
         return () => window.removeEventListener('scroll', handleScroll);
     }, []);
@@ -97,9 +112,9 @@ export default function Header() {
     const closeDrawer = () => { setMenuOpen(false); setServicesOpen(false); };
 
     return (
-        <header className={`site-header-wrap${scrolled ? ' scrolled' : ''}`}>
+        <header ref={headerRef} className={`site-header-wrap${scrolled ? ' scrolled' : ''}`}>
             {/* ── Top bar ─────────────────────────────── */}
-            <div className={`top-bar  py-md-0${scrolled ? ' top-bar-hidden' : ''}`}>
+            <div ref={topBarRef} className="top-bar py-md-0">
                 <div className='container'>
                     <div className="top-bar-inner d-flex flex-wrap align-items-center justify-content-between gap-0">
                         <div className="top-bar-contact d-flex flex-wrap align-items-center w-auto">
