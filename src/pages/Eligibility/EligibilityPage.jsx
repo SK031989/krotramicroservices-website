@@ -84,7 +84,7 @@ export default function EligibilityPage() {
         <div className="container">
           <div className="eligibility-section-heading">
             <p className="eligibility-eyebrow">Eligibility Criteria</p>
-            <h2>General Eligibility Requirements</h2>
+            <h2><span>General Eligibility Requirements</span></h2>
             <p>Eligibility may vary based on the type of loan, lender and other factors.</p>
           </div>
           <div className="eligibility-criteria-grid">
