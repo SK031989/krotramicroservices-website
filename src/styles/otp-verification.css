@@ -1,0 +1,195 @@
+.krotra-otp-input-host {
+  position: relative;
+}
+
+.krotra-otp-input-host input {
+  padding-right: 112px !important;
+}
+
+.krotra-otp-inline-slot {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transform: translateY(-50%);
+}
+
+.krotra-otp-inline-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid #0b4f3a;
+  border-radius: 7px;
+  background: #0b4f3a;
+  color: #fff;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.krotra-otp-inline-btn.is-optional {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+  color: #334155;
+}
+
+.krotra-otp-inline-btn:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.krotra-otp-inline-btn.is-optional:hover:not(:disabled) {
+  border-color: #0b4f3a;
+  background: #0b4f3a;
+  color: #fff;
+}
+
+.krotra-otp-inline-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.krotra-otp-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.krotra-otp-change-btn {
+  padding: 0 2px;
+  border: 0;
+  background: transparent;
+  color: #64748b;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.krotra-otp-change-btn:hover {
+  color: #0f172a;
+}
+
+.krotra-otp-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid #bbf7d0;
+  border-radius: 10px;
+  background: #f0fdf4;
+}
+
+.krotra-otp-verify-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.krotra-otp-input {
+  width: 128px;
+  min-height: 34px !important;
+  height: 34px !important;
+  padding: 0 10px !important;
+  border: 1px solid #86efac !important;
+  border-radius: 8px !important;
+  background: #fff !important;
+  color: #0f172a !important;
+  font-family: inherit;
+  font-size: 14px !important;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.krotra-otp-input:focus {
+  outline: none;
+  border-color: #0b4f3a !important;
+  box-shadow: 0 0 0 3px rgba(11, 79, 58, 0.12) !important;
+}
+
+.krotra-otp-verify-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 8px;
+  background: #0b4f3a;
+  color: #fff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: filter 0.15s ease, opacity 0.15s ease;
+}
+
+.krotra-otp-verify-btn:hover:not(:disabled) {
+  filter: brightness(1.12);
+}
+
+.krotra-otp-verify-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.krotra-otp-resend-btn {
+  margin-left: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0b4f3a;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.krotra-otp-resend-btn:disabled {
+  color: #64748b;
+  cursor: default;
+  text-decoration: none;
+}
+
+.krotra-otp-info {
+  margin: 0;
+  color: #166534;
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.krotra-otp-error {
+  margin: 4px 0 0;
+  color: #b91c1c;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.krotra-submit-hint {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 12.5px;
+  font-weight: 550;
+}

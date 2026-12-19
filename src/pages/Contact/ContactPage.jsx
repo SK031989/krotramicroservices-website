@@ -27,8 +27,9 @@ function getFieldError(name, value) {
 
   if (name === 'name' && !trimmedValue) return 'Please enter your full name.';
   if (name === 'email') {
-    if (!trimmedValue) return 'Please enter your email address.';
-    if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trimmedValue)) return 'Enter a valid email address (e.g. name@example.com).';
+    if (trimmedValue && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(trimmedValue)) {
+      return 'Enter a valid email address (e.g. name@example.com).';
+    }
   }
   if (name === 'phone') {
     if (!trimmedValue) return 'Please enter your phone number.';
@@ -53,6 +54,8 @@ export default function ContactPage() {
   const [status, setStatus] = useState({ state: 'idle', message: '', reference: '' });
   const [fieldErrors, setFieldErrors] = useState({});
   const [loanProducts, setLoanProducts] = useState([]);
+  const [emailValue, setEmailValue] = useState('');
+  const [phoneValue, setPhoneValue] = useState('');
 
   const apiBase = (import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV
     ? 'http://localhost:8000/api/v1'
@@ -82,6 +85,13 @@ export default function ContactPage() {
   function handleFieldChange(event) {
     const { name, value } = event.target;
     if (!formFields.includes(name)) return;
+    if (name === 'email') {
+      setEmailValue(value);
+    }
+    if (name === 'phone') {
+      const digits = value.replace(/\D/g, '').slice(0, 10);
+      setPhoneValue(digits);
+    }
     setFieldErrors((current) => {
       if (!(name in current)) return current;
       return { ...current, [name]: getFieldError(name, value) };
@@ -113,8 +123,8 @@ export default function ContactPage() {
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: String(formData.get('name')).trim(),
-          email: String(formData.get('email')).trim(),
-          phone: String(formData.get('phone')).trim(),
+          email: emailValue.trim() || null,
+          phone: `+91${phoneValue.replace(/\D/g, '')}`,
           topic: isGeneral ? 'general' : 'loan_information',
           loan_product: isGeneral ? null : selectedTopic,
           message: String(formData.get('message')).trim(),
@@ -128,6 +138,8 @@ export default function ContactPage() {
       }
 
       form.reset();
+      setEmailValue('');
+      setPhoneValue('');
       setFieldErrors({});
       setStatus({
         state: 'sent',
@@ -189,23 +201,50 @@ export default function ContactPage() {
                     {fieldErrors.name && <span className="contact-field-error" id="contact-name-error">{fieldErrors.name}</span>}
                   </label>
 
-                  <label className="contact-field">
-                    <span>Email Address <b aria-hidden="true">*</b></span>
+                  <div className="contact-field">
+                    <label htmlFor="contact-email-input">Email Address <small>(Optional)</small></label>
                     <span className="contact-input-wrap">
                       <ContactIcon name="email" className="contact-field-icon" />
-                      <input name="email" type="email" autoComplete="email" maxLength="254" placeholder="you@example.com" required aria-invalid={Boolean(fieldErrors.email)} aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined} />
+                      <input
+                        id="contact-email-input"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        maxLength="254"
+                        placeholder="you@example.com"
+                        value={emailValue}
+                        onChange={(e) => setEmailValue(e.target.value)}
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={fieldErrors.email ? 'contact-email-error' : undefined}
+                      />
                     </span>
                     {fieldErrors.email && <span className="contact-field-error" id="contact-email-error">{fieldErrors.email}</span>}
-                  </label>
+                  </div>
 
-                  <label className="contact-field">
-                    <span>Phone Number <b aria-hidden="true">*</b></span>
-                    <span className="contact-input-wrap">
-                      <ContactIcon name="phone" className="contact-field-icon" />
-                      <input name="phone" type="tel" autoComplete="tel" maxLength="20" placeholder="+91 70510 10122" required aria-invalid={Boolean(fieldErrors.phone)} aria-describedby={fieldErrors.phone ? 'contact-phone-error' : undefined} />
+                  <div className="contact-field">
+                    <label htmlFor="contact-phone-input">Mobile Number <b aria-hidden="true">*</b></label>
+                    <span className="contact-input-wrap has-prefix">
+                      <span className="contact-phone-prefix" aria-hidden="true">+91</span>
+                      <span className="contact-phone-inner">
+                        <ContactIcon name="phone" className="contact-field-icon" />
+                        <input
+                          id="contact-phone-input"
+                          name="phone"
+                          type="tel"
+                          inputMode="numeric"
+                          autoComplete="tel-national"
+                          maxLength={10}
+                          placeholder="Enter 10-digit mobile number"
+                          value={phoneValue}
+                          onChange={(e) => setPhoneValue(e.target.value.replace(/\D/g, '').slice(0, 10))}
+                          required
+                          aria-invalid={Boolean(fieldErrors.phone)}
+                          aria-describedby={fieldErrors.phone ? 'contact-phone-error' : undefined}
+                        />
+                      </span>
                     </span>
                     {fieldErrors.phone && <span className="contact-field-error" id="contact-phone-error">{fieldErrors.phone}</span>}
-                  </label>
+                  </div>
 
                   <label className="contact-field">
                     <span>Select Loan Type <b aria-hidden="true">*</b></span>

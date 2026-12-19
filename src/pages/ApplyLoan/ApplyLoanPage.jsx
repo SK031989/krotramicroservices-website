@@ -12,7 +12,7 @@ function validate(values) {
   if (!/^[6-9]\d{9}$/.test(digits) || /^(\d)\1{9}$/.test(digits)) {
     errors.mobile = 'Enter a valid 10-digit Indian mobile number starting with 6–9.';
   }
-  if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(values.email.trim())) {
+  if (values.email.trim() && !/^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(values.email.trim())) {
     errors.email = 'Enter a valid email address (e.g. name@example.com).';
   }
   if (!values.purpose) errors.purpose = 'Select a loan purpose.';
@@ -77,7 +77,7 @@ export default function ApplyLoanPage() {
         headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: values.name.trim(),
-          email: values.email.trim(),
+          email: values.email.trim() || null,
           phone: `+91${values.mobile.replace(/\D/g, '')}`,
           loan_product: values.purpose,
           requested_amount: values.amount ? Number(values.amount) : null,
@@ -123,8 +123,29 @@ export default function ApplyLoanPage() {
             <div className="apply-loan-form-heading"><span><i className="bi bi-file-earmark-text" /></span><div><h2>Loan Enquiry Form</h2><p>Please fill in your details and we will get back to you soon.</p></div></div>
             <div className="apply-loan-fields">
               <Field label="Full Name" name="name" icon="bi-person" placeholder="Enter your full name" value={values.name} error={errors.name} onChange={updateField} required />
-              <Field label="Mobile Number" name="mobile" icon="bi-telephone" prefix="+91" placeholder="Enter 10-digit mobile number" value={values.mobile} error={errors.mobile} onChange={updateField} required inputMode="numeric" maxLength={10} />
-              <Field label="Email Address" name="email" icon="bi-envelope" placeholder="Enter your email address" value={values.email} error={errors.email} onChange={updateField} type="email" required />
+              <Field
+                label="Mobile Number"
+                name="mobile"
+                icon="bi-telephone"
+                prefix="+91"
+                placeholder="Enter 10-digit mobile number"
+                value={values.mobile}
+                error={errors.mobile}
+                onChange={updateField}
+                required
+                inputMode="numeric"
+                maxLength={10}
+              />
+              <Field
+                label="Email Address (Optional)"
+                name="email"
+                icon="bi-envelope"
+                placeholder="Enter your email address"
+                value={values.email}
+                error={errors.email}
+                onChange={updateField}
+                type="email"
+              />
               <Field label="PAN Card Number" name="pan" icon="bi-credit-card" placeholder="ABCDE1234F" value={values.pan || ''} error={errors.pan} onChange={updateField} required maxLength={10} />
               <Field label="Date of Birth" name="dob" icon="bi-calendar3" value={values.dob || ''} error={errors.dob} onChange={updateField} type="date" required />
               <Field label="Loan Purpose" name="purpose" icon="bi-list-ul" value={values.purpose} error={errors.purpose} onChange={updateField} required select><option value="">{productsLoaded && loanProducts.length === 0 ? 'No active loan products available' : 'Select loan purpose'}</option>{loanProducts.map((productName) => <option key={productName} value={productName}>{productName}</option>)}</Field>
@@ -144,6 +165,6 @@ export default function ApplyLoanPage() {
   );
 }
 
-function Field({ label, name, icon, prefix, placeholder, value, error, onChange, required, type = 'text', select, children, ...props }) {
-  return <label className={`apply-loan-field${error ? ' has-error' : ''}`}><span>{label}{required && <b>*</b>}</span><span className="apply-loan-input-wrap"><i className={`bi ${icon}`} />{prefix && <em>{prefix}</em>}{select ? <select name={name} value={value} onChange={onChange} {...props}>{children}</select> : <input name={name} type={type} value={value} onChange={onChange} placeholder={placeholder} required={required} {...props} />}</span>{error && <small className="apply-loan-error">{error}</small>}</label>;
+function Field({ label, name, icon, prefix, placeholder, value, error, onChange, required, type = 'text', select, children, inlineAction, extra, ...props }) {
+  return <div className={`apply-loan-field${error ? ' has-error' : ''}`}><span><label htmlFor={`apply-${name}`}>{label}{required && <b>*</b>}</label></span><span className={`apply-loan-input-wrap${inlineAction ? ' krotra-otp-input-host' : ''}`}><i className={`bi ${icon}`} />{prefix && <em>{prefix}</em>}{select ? <select id={`apply-${name}`} name={name} value={value} onChange={onChange} {...props}>{children}</select> : <input id={`apply-${name}`} name={name} type={type} value={value} onChange={onChange} placeholder={placeholder} required={required} {...props} />}{inlineAction}</span>{error && <small className="apply-loan-error">{error}</small>}{extra}</div>;
 }

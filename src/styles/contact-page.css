@@ -284,6 +284,51 @@
   display: block;
 }
 
+.contact-input-wrap.has-prefix {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--contact-border);
+  border-radius: 10px;
+  background: var(--contact-page);
+  overflow: hidden;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.contact-input-wrap.has-prefix:focus-within {
+  border-color: var(--contact-secondary);
+  box-shadow: 0 0 0 3px rgba(27, 94, 58, 0.12);
+}
+
+.contact-phone-prefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14px;
+  border-right: 1px solid var(--contact-border);
+  color: var(--contact-muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.contact-phone-inner {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.contact-input-wrap.has-prefix input {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.contact-input-wrap.has-prefix input:focus {
+  box-shadow: none;
+}
+
 .contact-field-icon {
   position: absolute;
   top: 50%;
