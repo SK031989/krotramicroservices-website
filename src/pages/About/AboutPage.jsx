@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import facilityImage from '../../assets/about/facility.webp';
 import aboutHeroBanner from '../../assets/about/about-hero-banner.webp';
@@ -21,10 +21,10 @@ import teamPortrait5 from '../../assets/about/team-member-5-formal.webp';
 
 const team = [
   { name: 'Neeraj Krotra', role: 'Co-Founder', image: ownerPortrait, copy: 'Guides Krotra?s vision and growth, with a focus on financial inclusion, responsible service and community development.' },
-  { name: 'Team Member 2', role: 'Sale Manager', image: teamPortrait2, copy: 'Supports customer enquiries, explains available services and coordinates with the team to help customers take the next step.' },
-  { name: 'Team Member 3', role: 'Junior Collection Collector', image: teamPortrait3, copy: 'Assists with payment follow-ups, maintains collection records and helps customers with routine repayment queries under senior guidance.' },
-  { name: 'Team Member 4', role: 'Admin', image: teamPortrait4, copy: 'Coordinates day-to-day office administration, documentation and internal communication to keep team operations organised.' },
-  { name: 'Team Member 5', role: 'Senior Collection Collector', image: teamPortrait5, copy: 'Coordinates collection follow-ups, reviews payment records and guides junior staff in clear and respectful customer communication.' },
+  { name: 'Satinder kour', role: 'Sale Manager', image: teamPortrait2, copy: 'Supports customer enquiries, explains available services and coordinates with the team to help customers take the next step.' },
+  { name: 'Davinder kumar', role: 'Junior Collection Collector', image: teamPortrait3, copy: 'Assists with payment follow-ups, maintains collection records and helps customers with routine repayment queries under senior guidance.' },
+  { name: 'Suraj parkash', role: 'Admin', image: teamPortrait4, copy: 'Coordinates day-to-day office administration, documentation and internal communication to keep team operations organised.' },
+  { name: 'Raman kunar', role: 'Senior Collection Collector', image: teamPortrait5, copy: 'Coordinates collection follow-ups, reviews payment records and guides junior staff in clear and respectful customer communication.' },
 ];
 
 const Icon = ({ children }) => <span className="about-icon" aria-hidden="true">{children}</span>;
@@ -32,6 +32,7 @@ const Icon = ({ children }) => <span className="about-icon" aria-hidden="true">{
 export default function AboutPage() {
   const [activeTeam, setActiveTeam] = useState(0);
   const [visibleTeam, setVisibleTeam] = useState(() => window.innerWidth <= 480 ? 1 : window.innerWidth <= 991 ? 2 : 4);
+  const teamTouch = useRef(null);
   const slideCount = Math.max(1, team.length - visibleTeam + 1);
 
   useEffect(() => {
@@ -44,9 +45,30 @@ export default function AboutPage() {
   }, []);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setActiveTeam((current) => (current + 1) % slideCount), 4200);
+    const timer = window.setInterval(() => {
+      if (!teamTouch.current) setActiveTeam((current) => (current + 1) % slideCount);
+    }, 4200);
     return () => window.clearInterval(timer);
-  }, [slideCount]);
+  }, [slideCount, activeTeam]);
+
+  const handleTeamTouchStart = (event) => {
+    teamTouch.current = event.touches.length === 1
+      ? { x: event.touches[0].clientX, y: event.touches[0].clientY }
+      : null;
+  };
+
+  const handleTeamTouchEnd = (event) => {
+    const start = teamTouch.current;
+    teamTouch.current = null;
+    if (!start || event.touches.length > 0) return;
+
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - start.x;
+    const deltaY = touch.clientY - start.y;
+    if (Math.abs(deltaX) < 40 || Math.abs(deltaX) <= Math.abs(deltaY)) return;
+
+    setActiveTeam((current) => Math.max(0, Math.min(slideCount - 1, current + (deltaX < 0 ? 1 : -1))));
+  };
 
 
   return (
@@ -122,7 +144,7 @@ export default function AboutPage() {
 
         <section className="about-values py-5" aria-label="Our mission, vision and values"><div className="container"><div className="about-values-grid"><article className="about-value-card mission" style={{ '--about-card-image': `url(${missionMountainImage})` }}><Icon><i className="bi bi-bullseye" /></Icon><div><h3>Our Mission</h3><p>To provide accessible and responsible financial support, promote livelihood opportunities and enable economic empowerment in the communities we serve.</p></div></article><article className="about-value-card vision" style={{ '--about-card-image': `url(${visionMountainImage})` }}><Icon><i className="bi bi-eye-fill" /></Icon><div><h3>Our Vision</h3><p>To build a financially inclusive and self-reliant society where every individual has the opportunity to grow with dignity.</p></div></article><article className="about-value-card values"><Icon><i className="bi bi-gem" /></Icon><div><h3>Our Values</h3><ul><li><i className="bi bi-check-circle-fill" />People First</li><li><i className="bi bi-check-circle-fill" />Transparency &amp; Trust</li><li><i className="bi bi-check-circle-fill" />Ethical Practices</li><li><i className="bi bi-check-circle-fill" />Community Impact</li><li><i className="bi bi-check-circle-fill" />Sustainable Development</li></ul></div></article></div></div></section>
         <section className="about-impact py-5" aria-label="Krotra impact statistics"><div className="container"><div className="about-impact-grid"><div><Icon><i className="bi bi-people-fill" /></Icon><strong>10,000+</strong><span>People Supported</span></div><div><Icon><i className="bi bi-wallet2" /></Icon><strong>2,500+</strong><span>Micro Loans Facilitated</span></div><div><Icon><i className="bi bi-shop" /></Icon><strong>850+</strong><span>Small Businesses Enabled</span></div><div><Icon><i className="bi bi-geo-alt-fill" /></Icon><strong>50+</strong><span>Communities Reached</span></div></div></div></section>
-        <section className="about-team" id="team" aria-labelledby="team-title"><div className="container"><p className="about-kicker">Our Team</p><h2 id="team-title">Meet Our Leadership Team</h2><p className="about-section-intro">A dedicated team of professionals committed to financial inclusion and community development.</p><div className="about-team-viewport"><div className="about-team-track" style={{ '--team-index': activeTeam, '--team-visible': visibleTeam }}>{team.map((member, index) => <article className={`about-team-card team-card-${index + 1}`} key={member.name}><div className="about-team-card-image"><img src={member.image} alt={member.name} loading="lazy" decoding="async" /></div><div className="about-team-card-body"><h3>{member.name}</h3>{member.role && <strong>{member.role}</strong>}{member.copy && <p>{member.copy}</p>}</div></article>)}</div></div><div className="about-slider-dots" aria-label="Team slider controls">{Array.from({ length: slideCount }, (_, dot) => dot).map((dot) => <button type="button" key={dot} className={activeTeam === dot ? 'active' : ''} onClick={() => setActiveTeam(dot)} aria-label={`Show team slide ${dot + 1}`} />)}</div></div></section>
+        <section className="about-team" id="team" aria-labelledby="team-title"><div className="container"><p className="about-kicker">Our Team</p><h2 id="team-title">Meet Our Leadership Team</h2><p className="about-section-intro">A dedicated team of professionals committed to financial inclusion and community development.</p><div className="about-team-viewport" onTouchStart={handleTeamTouchStart} onTouchEnd={handleTeamTouchEnd} onTouchCancel={() => { teamTouch.current = null; }}><div className="about-team-track" style={{ '--team-index': activeTeam, '--team-visible': visibleTeam }}>{team.map((member, index) => <article className={`about-team-card team-card-${index + 1}`} key={member.name}><div className="about-team-card-image"><img src={member.image} alt={member.name} loading="lazy" decoding="async" /></div><div className="about-team-card-body"><h3>{member.name}</h3>{member.role && <strong>{member.role}</strong>}{member.copy && <p>{member.copy}</p>}</div></article>)}</div></div><div className="about-slider-dots" aria-label="Team slider controls">{Array.from({ length: slideCount }, (_, dot) => dot).map((dot) => <button type="button" key={dot} className={activeTeam === dot ? 'active' : ''} onClick={() => setActiveTeam(dot)} aria-label={`Show team slide ${dot + 1}`} />)}</div></div></section>
         <section className="about-closing"><div className="container"><div className="about-closing-inner" style={{ backgroundImage: `url(${ctaBackgroundImage})` }}><Icon><i className="bi bi-people" /></Icon><div><h2><span>Be a Part of Our Journey</span></h2><p>Partner with Krotra to create lasting financial and social impact in our communities.</p></div><Link to="/contact">Get in Touch <i className="bi bi-arrow-right" /></Link></div></div></section>
       </div>
     </main>
